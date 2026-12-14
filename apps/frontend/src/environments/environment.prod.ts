@@ -1,0 +1,50 @@
+export const environment = {
+  production: true,
+  development: false,
+  staging: false,
+  appName: 'RUTAPULSO',
+  version: '0.0.1',
+  apiUrl: 'https://api.rutapulso.com/api',
+  wsUrl: 'wss://api.rutapulso.com/ws',
+  auth: {
+    issuer: 'https://auth.rutapulso.com/realms/rutapulso',
+    clientId: 'rutapulso-frontend',
+    redirectUri: 'https://app.rutapulso.com/auth/callback',
+    scope: 'openid profile email roles',
+    requireHttps: true,
+  },
+  features: {
+    telemetry: true,
+    whatsapp: true,
+    telegram: true,
+    n8n: true,
+    pwa: true,
+    offline: true,
+    darkMode: true,
+  },
+  maps: {
+    provider: 'maplibre',
+    style: 'https://tiles.rutapulso.com/style.json',
+    defaultCenter: [-74.0721, 4.7110],
+    defaultZoom: 10,
+  },
+  files: {
+    maxSize: 10 * 1024 * 1024,
+    allowedTypes: ['image/jpeg', 'image/png', 'image/webp', 'application/pdf', 'text/csv'],
+  },
+  pagination: {
+    defaultPageSize: 20,
+    maxPageSize: 100,
+  },
+  date: {
+    locale: 'es-CO',
+    timezone: 'America/Bogota',
+    format: 'DD/MM/YYYY',
+    datetimeFormat: 'DD/MM/YYYY HH:mm',
+  },
+  currency: {
+    default: 'COP',
+    supported: ['COP', 'CLP', 'MXN', 'ARS', 'USD'],
+    locale: 'es-CO',
+  },
+};

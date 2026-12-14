@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- Hexagon background -->
+  <path d="M16 2 L30 8 L30 24 L16 30 L2 24 L2 8 Z" fill="#0F172A"/>
+  <!-- Wheel circle -->
+  <circle cx="16" cy="16" r="8" fill="#F59E0B"/>
+  <!-- Pulse line -->
+  <path d="M8 16 Q12 10 16 16 Q20 22 24 16" stroke="#0F172A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center dot -->
+  <circle cx="16" cy="16" r="2" fill="#0F172A"/>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "dom"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@rutapulso/frontend/*": ["src/*"],
+      "@rutapulso/frontend/core": ["src/app/core"],
+      "@rutapulso/frontend/shared": ["src/app/shared"],
+      "@rutapulso/frontend/features": ["src/app/features"],
+      "@rutapulso/frontend/layout": ["src/app/layout"],
+      "@rutapulso/frontend/routing": ["src/app/routing"],
+      "@rutapulso/types": ["../../packages/types/src"],
+      "@rutapulso/schemas": ["../../packages/schemas/src"],
+      "@rutapulso/ui": ["../../packages/ui/src"],
+      "@rutapulso/design-tokens": ["../../packages/design-tokens/src"],
+      "@rutapulso/testing": ["../../packages/testing/src"]
+    },
+    "types": ["node", "jest", "@angular/localize"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "*.config.ts",
+    "*.config.js"
+  ],
+  "exclude": ["node_modules", "dist", "**/*.spec.ts", "**/*.test.ts", "**/*.e2e.ts"]
+}

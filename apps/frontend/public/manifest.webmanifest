@@ -1,0 +1,142 @@
+{
+  "name": "RUTAPULSO - Gestión de Flotas y Mantenimiento",
+  "short_name": "RUTAPULSO",
+  "description": "Plataforma integral para gestión de flotas de transporte: mantenimiento predictivo, telemetría en tiempo real, control de combustible, neumáticos, repuestos y CRM.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "es-CO",
+  "dir": "ltr",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/dashboard-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Dashboard principal de RUTAPULSO"
+    },
+    {
+      "src": "/screenshots/dashboard-narrow.png",
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Dashboard en móvil"
+    },
+    {
+      "src": "/screenshots/live-map.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Mapa en vivo de telemetría"
+    },
+    {
+      "src": "/screenshots/maintenance-kanban.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Kanban de órdenes de mantenimiento"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nuevo Vehículo",
+      "short_name": "Nuevo Vehículo",
+      "description": "Registrar un nuevo vehículo en la flota",
+      "url": "/fleet/vehicles/new",
+      "icons": [{ "src": "/icons/truck-plus.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Nueva Orden de Mantenimiento",
+      "short_name": "Nueva OT",
+      "description": "Crear una nueva orden de mantenimiento",
+      "url": "/maintenance/orders/new",
+      "icons": [{ "src": "/icons/wrench-plus.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Registrar Tanqueo",
+      "short_name": "Tanqueo",
+      "description": "Registrar un nuevo tanqueo de combustible",
+      "url": "/fuel/transactions/new",
+      "icons": [{ "src": "/icons/fuel-plus.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Mapa en Vivo",
+      "short_name": "Mapa",
+      "description": "Ver la flota en tiempo real",
+      "url": "/telemetry/live",
+      "icons": [{ "src": "/icons/map-live.png", "sizes": "192x192" }]
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.rutapulso.app",
+      "id": "com.rutapulso.app"
+    },
+    {
+      "platform": "itunes",
+      "url": "https://apps.apple.com/app/rutapulso/id1234567890"
+    }
+  ],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
+}
