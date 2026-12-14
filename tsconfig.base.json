@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@rutapulso/*": ["packages/*/src"],
+      "@rutapulso/types": ["packages/types/src"],
+      "@rutapulso/schemas": ["packages/schemas/src"],
+      "@rutapulso/ui": ["packages/ui/src"],
+      "@rutapulso/design-tokens": ["packages/design-tokens/src"],
+      "@rutapulso/testing": ["packages/testing/src"],
+      "@rutapulso/eslint-config": ["packages/eslint-config"]
+    },
+    "typeRoots": ["./node_modules/@types", "./types"]
+  },
+  "exclude": ["node_modules", "dist", "build", ".turbo", "**/*.spec.ts", "**/*.test.ts", "**/*.e2e.ts"]
+}

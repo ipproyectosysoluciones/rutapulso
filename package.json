@@ -1,0 +1,53 @@
+{
+  "name": "rutapulso",
+  "version": "0.0.1",
+  "private": true,
+  "description": "RUTAPULSO - Fleet Management Platform for Heavy & Light Cargo Transport",
+  "author": "RUTAPULSO Team",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "build:prod": "turbo run build:prod",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:watch": "turbo run test:watch",
+    "test:e2e": "turbo run test:e2e",
+    "test:ci": "turbo run test --filter=!mobile",
+    "db:migrate": "turbo run db:migrate",
+    "db:seed": "turbo run db:seed",
+    "db:studio": "turbo run db:studio",
+    "docker:build": "turbo run docker:build",
+    "docker:push": "turbo run docker:push",
+    "format": "turbo run format",
+    "format:check": "turbo run format:check",
+    "prepare": "husky install",
+    "changeset": "changeset",
+    "version": "changeset version && pnpm install",
+    "release": "changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.7",
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.8.0",
+    "eslint-config-prettier": "^9.1.0",
+    "husky": "^9.1.4",
+    "lint-staged": "^15.2.7",
+    "prettier": "^3.3.3",
+    "turbo": "^2.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.4.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

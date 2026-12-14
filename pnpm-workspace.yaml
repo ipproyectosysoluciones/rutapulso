@@ -1,0 +1,40 @@
+# pnpm Workspace Configuration
+# RUTAPULSO - Fleet Management Platform
+
+packages:
+  # Applications
+  - 'apps/*'
+  
+  # Shared Packages
+  - 'packages/*'
+
+# Hoist configuration for better deduplication
+hoist:
+  - '**/types/**'
+  - '**/schemas/**'
+
+# Never hoist these (keep in each package)
+neverHoist:
+  - '@angular/**'
+  - '@nestjs/**'
+  - 'rxjs/**'
+  - 'zone.js/**'
+  - 'typescript/**'
+
+# Override peer dependency resolution
+packageExtensions:
+  # Angular peer deps
+  '@angular/common@*':
+    peerDependencies:
+      rxjs: '*'
+      zone.js: '*'
+  '@angular/core@*':
+    peerDependencies:
+      rxjs: '*'
+      zone.js: '*'
+  '@angular/forms@*':
+    peerDependencies:
+      rxjs: '*'
+  '@angular/router@*':
+    peerDependencies:
+      rxjs: '*'

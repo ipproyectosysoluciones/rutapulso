@@ -1,0 +1,141 @@
+# RUTAPULSO - .gitignore
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# Turbo
+.turbo/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+*.lcov
+
+# Docker
+.docker/
+
+# Database
+*.sqlite
+*.db
+
+# Secrets (never commit)
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+.vault/
+
+# Temporary
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Generated
+*.generated.ts
+*.gen.ts
+
+# Local AI runtime state
+.atl/
+
+# IDE/Editor specific
+*.code-workspace
+*.sublime-*
+
+# pnpm
+pnpm-lock.yaml (only ignore if you want to allow different lockfiles per workspace)
+
+# Turbo remote cache
+.turbo/
+
+# Changesets
+.changeset/*.md
+!.changeset/README.md
+
+# Cargo (Rust)
+target/
+Cargo.lock
+
+# Go
+bin/
+vendor/
+*.exe
+*.test
+*.prof
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.venv/
+venv/
+ENV/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+*.tfplan
+
+# Kubernetes
+kubeconfig
+*.kubeconfig
+
+# Helm
+charts/
+*.tgz
+
+# Logs
+logs/
+*.log
+
+# IDE specific
+*.swp
+*.swo
+*~
+
+# Misc
+*.local
+.local/
