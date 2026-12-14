@@ -223,15 +223,97 @@ RUTAPULSO es una plataforma unificada, offline-first, multi-país/multi-moneda q
 - **S7.4.3** Cobro: Estado cuenta, Recordatorios automáticos (WhatsApp/Email), Conciliación pagos, Cartera vencida
 - **S7.4.4** Reportes: Ventas por taller/cliente/servicio, Rentabilidad por OS, Cartera por antigüedad
 
+#### S7.5 Facturación Electrónica por País (Específico)
+- **S7.5.1** Colombia (DIAN - Resolución 000042/2020):
+  - Formato: UBL 2.1 (Factura, Nota Crédito, Nota Débito, Documento Soporte)
+  - Firma digital: Certificado digital (software/hardware) + Timestamp Authority
+  - Envío: Paquete ZIP (XML + PDF + Gráfica) → DIAN vía API REST
+  - Validación: CUFE (Código Único de Factura Electrónica) + QR código
+  - Eventos: Recibido, Aceptado, Rechazado, Anulado — Webhook DIAN
+  - Contingencia: Facturación offline (Resolución 000030) → Envío posterior 72h
+  - Retenciones: ICA, IVA, Renta, Timbre — según municipio y régimen
+  - Proveedor certificado: Carvajal, Tecnoimpresores, FacturaTech, etc.
+
+- **S7.5.2** Chile (SII - DTE):
+  - Formato: XML DTE (Tipo 33 Factura, 34 Factura Exenta, 56 Nota Débito, 61 Nota Crédito)
+  - Firma digital: Certificado SII (software) + Algoritmo RSA-SHA1
+  - Envío: Web Service SII (EnvioDTE, ConsultaEstado, ConsultaTimbraje)
+  - Validación: TrackID + Timbraje electrónico (CAF - Código de Autorización de Folios)
+  - Eventos: Aceptado, Rechazado, Anulado, Reparado — Email SII + Webhook
+  - Contingencia: Folios de contingencia (Resolución Exenta) → Timbraje posterior
+  - Retenciones: IVA, Impuesto Único (Ley 21.210) — Según giro y régimen
+  - Proveedor certificado: E-Factura, FacturaMóvil, SimpleFactura, etc.
+
+- **S7.5.3** México (SAT - CFDI 4.0):
+  - Formato: CFDI 4.0 XML (Complemento Carta Porte 3.0 para transporte)
+  - Firma digital: e.firma (FIEL) + Sello digital (CSD) + Cadena original
+  - Envío: PAC (Proveedor Autorizado de Certificación) → Timbrado → SAT
+  - Validación: UUID + Sello SAT + Código QR + Cadena original
+  - Complemento Carta Porte 3.0: Ubicaciones, Mercancías, Autotransporte, Figuras
+  - Eventos: Timbrado, Cancelación (acuse SAT), Rechazo — Webhook PAC
+  - Contingencia: No aplica (timbrado en tiempo real obligatorio)
+  - Retenciones: IVA, ISR, IEPS — Según régimen fiscal y actividad
+  - Proveedor certificado (PAC): Factura.com, SW, Facturalia, Solución Factible, etc.
+
+- **S7.5.4** Argentina (AFIP - RG 5629/2024):
+  - Formato: XML AFIP (Factura A/B/C/M, Nota Crédito A/B/C, Nota Débito A/B/C)
+  - Firma digital: Certificado AFIP (software) + WSAA (Autenticación) + WSFE (Facturación)
+  - Envío: Web Service AFIP (FECAESolicitar, FEConsultar, FECompConsultar)
+  - Validación: CAE (Código de Autorización Electrónico) + QR código AFIP
+  - Eventos: Autorizado, Rechazado, Anulado, Observado — Consulta periódica AFIP
+  - Contingencia: Facturación en contingencia (RG 1415) → CAE posterior 10 días
+  - Retenciones: IVA, Ganancias, Ingresos Brutos, SUSS — Según jurisdicción
+  - Proveedor certificado: Factura.com.ar, Xubio, Contabilium, etc.
+
+#### S7.6 Configuración de Facturación por Tenant
+- **S7.6.1** Onboarding: Selección país → Configuración automática (Formato, Certificado, PAC/Proveedor)
+- **S7.6.2** Certificados: Gestión segura (Vault) — Renovación automática 30 días antes
+- **S7.6.3** Numeración: Rangos por serie/sucursal (CAF Chile, Resolución DIAN, CFDI México, CAE Argentina)
+- **S7.6.4** Plantillas PDF: Personalizables por país (Logo, Datos fiscales, QR, CAE/CUFE/UUID/CAE)
+- **S7.6.5** Webhooks: Recepción eventos (Aceptado/Rechazado/Anulado) → Actualización estado interno
+- **S7.6.6** Contingencia: Modo offline automático → Cola de envío → Reintento exponencial
+- **S7.6.7** Reportes fiscales: Libro IVA Ventas/Compras, Libro Diario, Balances — Exportación SIRE/SII/SAT/AFIP
+
 ---
 
 ### S8 — Finance & Payments (Finanzas y Pagos)
 
 #### S8.1 Cuentas y Plan Contable
 - **S8.1.1** Multi-moneda: COP, MXN, CLP, ARS, USD — Tasas de cambio diarias (API Banxico/BCCh/BCRA/BCC)
-- **S8.1.2** Plan contable configurable por país (NIIF/ColGAAP/IFRS/GAAP local)
+- **S8.1.2** Plan contable configurable por país:
+  - **Colombia:** NIIF Plenas (Grupo 1) / NIIF para PYMES (Grupo 2) — DUR 2420/2015, Ley 1314/2009
+  - **Chile:** IFRS (Normas Internacionales) — NCG 461 CMF, Ley 18.046
+  - **México:** NIF (Normas de Información Financiera) — CINIF, Código de Comercio
+  - **Argentina:** RT (Resoluciones Técnicas) FACPCE — RT 26, RT 48, Ley 19.550
+  - **Internacional:** IFRS completo — Para consolidación multi-país
+  - Catálogo unificado: Cuentas mapeadas por país + Cuentas de consolidación
 - **S8.1.3** Centros de costo: Por vehículo, Por flota, Por ruta, Por taller, Por proyecto
 - **S8.1.4** Presupuestos: Anual/Mensual, Por centro de costo, Alertas desviación (>10%, >20%)
+
+#### S8.5 Cumplimiento Fiscal por País
+- **S8.5.1** Colombia (DIAN):
+  - Declaraciones: IVA (bimestral), Renta (anual), ICA (municipal), Retenciones (mensual)
+  - Exógena: Información exógena (anual) — Formato 1001, 1002, 1003
+  - ReteFuente: Certificados retención — Entrega a proveedores/empleados
+  - Conciliación: Conciliación fiscal (Anexo 1) — Diferencias contables vs fiscales
+
+- **S8.5.2** Chile (SII):
+  - Declaraciones: IVA (mensual F29), Renta (anual F22), PPM (mensual)
+  - Libros: Compra/Venta (electrónicos), Remuneraciones, Activos Fijos
+  - Retenciones: Certificados F50 (honorarios), F29 (IVA crédito/débito)
+  - Conciliación: Conciliación tributaria — Gastos rechazados, Diferencias temporales
+
+- **S8.5.3** México (SAT):
+  - Declaraciones: IVA (mensual), ISR (mensual/provisional + anual), IEPS (mensual)
+  - Complementos: Nómina 1.2, Comercio Exterior, Carta Porte 3.0
+  - DIOT: Declaración Informativa de Operaciones con Terceros (mensual)
+  - Conciliación: Conciliación fiscal (Art. 33 CFF) — Deducciones no permitidas
+
+- **S8.5.4** Argentina (AFIP):
+  - Declaraciones: IVA (mensual F2002), Ganancias (anual F730), IIBB (jurisdiccional)
+  - Régimen de Información: RG 3685 (compras/ventas), RG 4597 (retenciones)
+  - Retenciones: Certificados (F1114 Ganancias, F1115 IVA, F1116 IIBB)
+  - Conciliación: Conciliación impositiva — Ajustes por inflación (Ley 27.430)
 
 #### S8.2 Cuentas por Pagar
 - **S8.2.1** Proveedores: Facturas por recibir, Facturas recibidas, Aprobación 3-way matching (OC + Recepción + Factura)
