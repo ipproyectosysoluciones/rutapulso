@@ -5,9 +5,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/rutapulso/backend-go/internal/fleet/domain"
-	"github.com/rutapulso/backend-go/internal/fleet/interfaces"
-	"github.com/rutapulso/backend-go/internal/shared"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/domain"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/interfaces"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
 )
 
 // VehicleUseCase handles vehicle-related business logic
