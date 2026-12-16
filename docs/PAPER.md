@@ -1,7 +1,7 @@
 # PAPER — Project Architecture & Planning Execution Reference
 **Proyecto:** RUTAPULSO — Plataforma de Gestión de Flotas y Mantenimiento
 **Versión:** 1.0.0
-**Fecha:** 2025-01-13
+**Fecha:** 2024-12-14
 **Estado:** Borrador inicial — Pendiente de aprobación
 
 ---
