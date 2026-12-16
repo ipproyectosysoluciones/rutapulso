@@ -1,7 +1,7 @@
 # SECURITY — Modelo de Amenazas y Seguridad
 **Proyecto:** RUTAPULSO
 **Versión:** 1.0.0
-**Fecha:** 2025-01-13
+**Fecha:** 2024-12-14
 **Clasificación:** INTERNO — Confidencial
 
 ---
@@ -448,7 +448,7 @@ func EncryptPII(ctx context.Context, plaintext string, tenantID string) (string,
 
 ```json
 {
-  "timestamp": "2025-01-13T10:30:45.123Z",
+  "timestamp": "2024-12-14T10:30:45.123Z",
   "level": "WARN",
   "service": "auth-service",
   "trace_id": "abc123-def456",
