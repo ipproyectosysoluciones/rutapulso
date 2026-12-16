@@ -1,0 +1,86 @@
+name: "Quality Gates"
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+
+jobs:
+  quality-check:
+    name: Quality Gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check conventional commits
+        run: |
+          echo "Verifying conventional commit messages..."
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            COMMIT_RANGE="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          else
+            COMMIT_RANGE="${{ github.event.before }}..${{ github.event.after }}"
+          fi
+          INVALID=$(git log --format="%s" $COMMIT_RANGE | grep -vE "^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\(.+\))?: .+" || true)
+          if [ -n "$INVALID" ]; then
+            echo "::error::Non-conventional commit messages found:"
+            echo "$INVALID"
+            exit 1
+          fi
+          echo "All commit messages follow conventional commits."
+
+      - name: Check file size limits
+        run: |
+          echo "Checking file size limits (max 400 lines per file)..."
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            DIFF_RANGE="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          else
+            DIFF_RANGE="${{ github.event.before }}..${{ github.event.after }}"
+          fi
+          OVERSIZED=$(git diff --stat $DIFF_RANGE | awk -F'|' '{print $1}' | sed 's/^[[:space:]]*//' | while read -r file; do
+            lines=$(git show $DIFF_RANGE:"$file" 2>/dev/null | wc -l)
+            if [ "$lines" -gt 400 ]; then
+              echo "$file: $lines lines"
+            fi
+          done || true)
+          if [ -n "$OVERSIZED" ]; then
+            echo "::error::Files exceeding 400 lines limit:"
+            echo "$OVERSIZED"
+            exit 1
+          fi
+          echo "All files within size limits."
+
+      - name: Check for hardcoded secrets
+        run: |
+          echo "Checking for hardcoded secrets..."
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            DIFF_RANGE="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          else
+            DIFF_RANGE="${{ github.event.before }}..${{ github.event.after }}"
+          fi
+          SECRETS=$(git diff $DIFF_RANGE | grep -iE '(password|secret|api[_-]?key|token|credential)\s*[:=]\s*["'"'"'][^"'"'"']{8,}' || true)
+          if [ -n "$SECRETS" ]; then
+            echo "::warning::Potential hardcoded secrets detected:"
+            echo "$SECRETS" | head -20
+          fi
+          echo "Secret scan completed."
+
+      - name: Verify PR size limit
+        if: github.event_name == 'pull_request'
+        run: |
+          echo "Verifying PR size limit (~400 lines per PR)..."
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            TOTAL=$(git diff --stat ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }} | tail -1 | awk '{print $4}' | tr -d '+')
+            echo "Total changed lines: $TOTAL"
+            if [ "$TOTAL" -gt 400 ]; then
+              echo "::warning::PR exceeds ~400 lines limit. Consider splitting into chained PRs."
+            fi
+          fi
+          echo "PR size check completed."
