@@ -1,6 +1,6 @@
 # BRAND DESIGN — RUTAPULSO
 **Versión:** 1.0.0
-**Fecha:** 2025-01-13
+**Fecha:** 2024-12-14
 **Estado:** Borrador inicial — Pendiente de aprobación
 
 ---
@@ -637,7 +637,7 @@ design/
 
 | Versión | Fecha | Cambios | Autor |
 |---------|-------|---------|-------|
-| 1.0.0 | 2025-01-13 | Versión inicial completa | el Gentleman |
+| 1.0.0 | 2024-12-14 | Versión inicial completa | el Gentleman |
 
 ### 8.1 Proceso de Cambio
 1. **Propuesta:** Issue tipo `design:` con mockups/razones
