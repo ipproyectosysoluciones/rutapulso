@@ -1,7 +1,7 @@
 # COMPLIANCE — Cumplimiento Legal y Regulatorio por País
 **Proyecto:** RUTAPULSO
 **Versión:** 1.0.0
-**Fecha:** 2025-01-13
+**Fecha:** 2024-12-14
 
 ---
 
