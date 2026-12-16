@@ -13,6 +13,11 @@ env:
   GO_VERSION: '1.22'
   PNPM_VERSION: '9'
 
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+
 jobs:
   # =============================================================================
   # FRONTEND JOBS
