@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rutapulso-test-postgres
+    environment:
+      POSTGRES_DB: rutapulso_test
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+    ports:
+      - "5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test -d rutapulso_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Run migrations
+  migrate:
+    image: migrate/migrate:v4.17.0
+    container_name: rutapulso-test-migrate
+    command: ["-path", "/migrations", "-database", "postgres://test:test@postgres:5432/rutapulso_test?sslmode=disable", "up"]
+    volumes:
+      - ./apps/backend-go/internal/fleet/infrastructure/migrations:/migrations
+    depends_on:
+      postgres:
+        condition: service_healthy
