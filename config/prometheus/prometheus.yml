@@ -1,0 +1,59 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'rutapulso-dev'
+    environment: 'development'
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+rule_files: []
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'api-gateway'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['api-gateway:8080']
+        labels:
+          service: 'api-gateway'
+
+  - job_name: 'fleet-service'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['fleet-service:8080']
+        labels:
+          service: 'fleet-service'
+
+  - job_name: 'maintenance-service'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['maintenance-service:8080']
+        labels:
+          service: 'maintenance-service'
+
+  - job_name: 'telemetry-service'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['telemetry-service:8080']
+        labels:
+          service: 'telemetry-service'
+
+  - job_name: 'otel-collector'
+    static_configs:
+      - targets: ['otel-collector:8888']
+        labels:
+          service: 'otel-collector'
+
+  - job_name: 'keycloak'
+    metrics_path: '/realms/rutapulso/metrics'
+    static_configs:
+      - targets: ['keycloak:8080']
+        labels:
+          service: 'keycloak'

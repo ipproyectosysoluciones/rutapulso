@@ -1,0 +1,78 @@
+# API Gateway Configuration
+# Copy to config.yaml and customize for your environment
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  read_timeout: "30s"
+  write_timeout: "30s"
+  idle_timeout: "120s"
+
+auth:
+  enabled: true
+  jwks_url: "http://keycloak:8080/realms/rutapulso/protocol/openid-connect/certs"
+  issuer: "http://keycloak:8080/realms/rutapulso"
+  audience: "rutapulso-api"
+  token_header: "Authorization"
+
+proxy:
+  routes:
+    fleet:
+      target: "http://fleet-service:8080"
+      path_prefix: "/api/v1/fleet"
+      strip_prefix: true
+      timeout: "30s"
+      retry_enabled: true
+      max_retries: 3
+      headers:
+        X-Forwarded-Service: "fleet"
+    maintenance:
+      target: "http://maintenance-service:8080"
+      path_prefix: "/api/v1/maintenance"
+      strip_prefix: true
+      timeout: "30s"
+      retry_enabled: true
+      max_retries: 3
+      headers:
+        X-Forwarded-Service: "maintenance"
+    telemetry:
+      target: "http://telemetry-service:8080"
+      path_prefix: "/api/v1/telemetry"
+      strip_prefix: true
+      timeout: "30s"
+      retry_enabled: true
+      max_retries: 3
+      headers:
+        X-Forwarded-Service: "telemetry"
+
+otel:
+  enabled: true
+  endpoint: "http://otel-collector:4317"
+  service_name: "api-gateway"
+  sampler: "parentbased_traceidratio"
+
+metrics:
+  enabled: true
+  path: "/metrics"
+
+cors:
+  enabled: true
+  allowed_origins:
+    - "*"
+  allowed_methods:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "PATCH"
+    - "DELETE"
+    - "OPTIONS"
+  allowed_headers:
+    - "Accept"
+    - "Authorization"
+    - "Content-Type"
+    - "X-Correlation-ID"
+    - "X-Request-ID"
+  exposed_headers:
+    - "X-Correlation-ID"
+    - "X-Request-ID"
+  max_age: 86400

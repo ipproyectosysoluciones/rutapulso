@@ -1,0 +1,53 @@
+# Build artifacts
+bin/
+*.exe
+*.test
+
+# Dependencies
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+docs/
+*.md
+
+# Test files
+*_test.go
+testdata/
+
+# Config files (will be overridden by environment)
+config.yaml
+*.yaml
+*.yml
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Coverage
+coverage.out
+coverage.html
+
+# Vendor directory (if using)
+vendor/
+
+# Migration files
+migrations/
