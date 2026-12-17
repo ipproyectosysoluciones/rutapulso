@@ -32,7 +32,12 @@ lint: ## Run golangci-lint
 
 .PHONY: generate
 generate: ## Generate code (sqlc, protobuf, mocks)
-	sqlc generate
+	@for config in internal/*/infrastructure/sqlc.yaml; do \
+		if [ -f "$$config" ]; then \
+			echo "Generating sqlc for $$config"; \
+			sqlc generate -f "$$config"; \
+		fi; \
+	done
 	go generate ./...
 
 # =============================================================================
@@ -94,12 +99,22 @@ db-seed: ## Run seed data
 # SQLC
 # =============================================================================
 .PHONY: sqlc
-sqlc: ## Generate sqlc code
-	sqlc generate
+sqlc: ## Generate sqlc code for all domains
+	@for config in internal/*/infrastructure/sqlc.yaml; do \
+		if [ -f "$$config" ]; then \
+			echo "Generating sqlc for $$config"; \
+			sqlc generate -f "$$config"; \
+		fi; \
+	done
 
 .PHONY: sqlc-verify
 sqlc-verify: ## Verify sqlc generates without changes
-	sqlc generate
+	@for config in internal/*/infrastructure/sqlc.yaml; do \
+		if [ -f "$$config" ]; then \
+			echo "Verifying sqlc for $$config"; \
+			sqlc generate -f "$$config"; \
+		fi; \
+	done
 	git diff --exit-code
 
 # =============================================================================
