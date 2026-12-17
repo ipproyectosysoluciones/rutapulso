@@ -1,0 +1,75 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+  prometheus:
+    config:
+      scrape_configs:
+        - job_name: 'otel-collector'
+          static_configs:
+            - targets: ['localhost:8888']
+        - job_name: 'api-gateway'
+          static_configs:
+            - targets: ['api-gateway:8080']
+        - job_name: 'fleet-service'
+          static_configs:
+            - targets: ['fleet-service:8080']
+        - job_name: 'maintenance-service'
+          static_configs:
+            - targets: ['maintenance-service:8080']
+        - job_name: 'telemetry-service'
+          static_configs:
+            - targets: ['telemetry-service:8080']
+
+processors:
+  batch:
+    timeout: 10s
+    send_batch_size: 1000
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 512
+    spike_limit_mib: 128
+  resource:
+    attributes:
+      - key: service.name
+        value: "rutapulso"
+        action: upsert
+      - key: deployment.environment
+        value: "development"
+        action: upsert
+
+exporters:
+  prometheus:
+    endpoint: "0.0.0.0:8888"
+    namespace: "rutapulso"
+  logging:
+    loglevel: debug
+    sampling_initial: 5
+    sampling_thereafter: 100
+
+  # Jaeger for trace visualization (optional)
+  jaeger:
+    endpoint: jaeger:14250
+    tls:
+      insecure: true
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch, resource]
+      exporters: [logging, jaeger]
+    metrics:
+      receivers: [otlp, prometheus]
+      processors: [memory_limiter, batch, resource]
+      exporters: [prometheus, logging]
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: basic
+      address: "0.0.0.0:8888"
