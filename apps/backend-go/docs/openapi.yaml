@@ -1,0 +1,406 @@
+openapi: 3.0.3
+info:
+  title: RUTAPULSO API Gateway
+  version: 1.0.0
+  description: |
+    API Gateway for RUTAPULSO platform.
+    Routes requests to backend microservices with authentication, rate limiting, and observability.
+  contact:
+    name: RUTAPULSO Team
+    email: dev@rutapulso.com
+  license:
+    name: Proprietary
+servers:
+  - url: http://localhost:8080
+    description: Local development
+  - url: https://api.rutapulso.com
+    description: Production
+security:
+  - BearerAuth: []
+tags:
+  - name: System
+    description: System health and version endpoints
+  - name: Fleet
+    description: Fleet management operations
+  - name: Maintenance
+    description: Maintenance operations
+  - name: Telemetry
+    description: Telemetry data ingestion and queries
+paths:
+  /health:
+    get:
+      tags:
+        - System
+      summary: Health check
+      description: Returns the health status of the API Gateway
+      operationId: healthCheck
+      security: []
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+        '503':
+          description: Service unhealthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: unhealthy
+  /ready:
+    get:
+      tags:
+        - System
+      summary: Readiness check
+      description: Returns the readiness status of the API Gateway
+      operationId: readyCheck
+      security: []
+      responses:
+        '200':
+          description: Service is ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ready
+        '503':
+          description: Service not ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: not ready
+  /version:
+    get:
+      tags:
+        - System
+      summary: Version information
+      description: Returns build version, commit, and date information
+      operationId: versionInfo
+      security: []
+      responses:
+        '200':
+          description: Version information
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version:
+                    type: string
+                    example: "1.0.0"
+                  commit:
+                    type: string
+                    example: "abc1234"
+                  date:
+                    type: string
+                    example: "2026-12-17T10:00:00Z"
+  /metrics:
+    get:
+      tags:
+        - System
+      summary: Prometheus metrics
+      description: Returns Prometheus metrics in text format
+      operationId: prometheusMetrics
+      security: []
+      responses:
+        '200':
+          description: Prometheus metrics
+          content:
+            text/plain:
+              schema:
+                type: string
+  /api/v1/fleet/{path}:
+    parameters:
+      - name: path
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Fleet service path
+    get:
+      tags:
+        - Fleet
+      summary: Proxy to Fleet Service
+      description: Forwards request to Fleet Service backend
+      operationId: fleetProxyGet
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Fleet Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+    post:
+      tags:
+        - Fleet
+      summary: Proxy to Fleet Service
+      description: Forwards request to Fleet Service backend
+      operationId: fleetProxyPost
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Fleet Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+    put:
+      tags:
+        - Fleet
+      summary: Proxy to Fleet Service
+      description: Forwards request to Fleet Service backend
+      operationId: fleetProxyPut
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Fleet Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+    patch:
+      tags:
+        - Fleet
+      summary: Proxy to Fleet Service
+      description: Forwards request to Fleet Service backend
+      operationId: fleetProxyPatch
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Fleet Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+    delete:
+      tags:
+        - Fleet
+      summary: Proxy to Fleet Service
+      description: Forwards request to Fleet Service backend
+      operationId: fleetProxyDelete
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Fleet Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+  /api/v1/maintenance/{path}:
+    parameters:
+      - name: path
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Maintenance service path
+    get:
+      tags:
+        - Maintenance
+      summary: Proxy to Maintenance Service
+      description: Forwards request to Maintenance Service backend
+      operationId: maintenanceProxyGet
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Maintenance Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+    post:
+      tags:
+        - Maintenance
+      summary: Proxy to Maintenance Service
+      description: Forwards request to Maintenance Service backend
+      operationId: maintenanceProxyPost
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Maintenance Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+    put:
+      tags:
+        - Maintenance
+      summary: Proxy to Maintenance Service
+      description: Forwards request to Maintenance Service backend
+      operationId: maintenanceProxyPut
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Maintenance Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+    patch:
+      tags:
+        - Maintenance
+      summary: Proxy to Maintenance Service
+      description: Forwards request to Maintenance Service backend
+      operationId: maintenanceProxyPatch
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Maintenance Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+    delete:
+      tags:
+        - Maintenance
+      summary: Proxy to Maintenance Service
+      description: Forwards request to Maintenance Service backend
+      operationId: maintenanceProxyDelete
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Maintenance Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+  /api/v1/telemetry/{path}:
+    parameters:
+      - name: path
+        in: path
+        required: true
+        schema:
+          type: string
+        description: Telemetry service path
+    get:
+      tags:
+        - Telemetry
+      summary: Proxy to Telemetry Service
+      description: Forwards request to Telemetry Service backend
+      operationId: telemetryProxyGet
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Telemetry Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+    post:
+      tags:
+        - Telemetry
+      summary: Proxy to Telemetry Service
+      description: Forwards request to Telemetry Service backend
+      operationId: telemetryProxyPost
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Successful response from Telemetry Service
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token obtained from Keycloak
+  responses:
+    Unauthorized:
+      description: Unauthorized - Invalid or missing token
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "invalid token"
+    Forbidden:
+      description: Forbidden - Insufficient permissions
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "access denied"
+    BadGateway:
+      description: Bad Gateway - Backend service unavailable
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: "bad gateway"
+  headers:
+    X-Correlation-ID:
+      description: Correlation ID for request tracing
+      schema:
+        type: string
+        format: uuid
+      example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    X-Request-ID:
+      description: Unique request identifier
+      schema:
+        type: string
+        format: uuid
+      example: "req_a1b2c3d4e5f6"
