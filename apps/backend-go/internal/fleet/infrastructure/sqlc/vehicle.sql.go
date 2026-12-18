@@ -3,7 +3,7 @@
 //   sqlc v1.31.1
 // source: vehicle.sql
 
-package infrastructure
+package sqlc
 
 import (
 	"context"

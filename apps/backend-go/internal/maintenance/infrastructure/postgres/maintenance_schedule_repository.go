@@ -303,7 +303,7 @@ func toDBSchedule(s *domain.MaintenanceSchedule, itemsJSON []byte) *infrastructu
 		Interval:    s.Interval,
 		Type:        infrastructure.MaintenanceType(s.Type),
 		Priority:    infrastructure.MaintenancePriority(s.Priority),
-		Items:       string(itemsJSON),
+		Items:       itemsJSON,
 		IsActive:    s.IsActive,
 		LastRunAt:   pgLastRunAt,
 		NextDueAt:   pgNextDueAt,
@@ -328,8 +328,8 @@ func toDomainSchedule(s *infrastructure.MaintenanceSchedule) *domain.Maintenance
 	}
 
 	var items []domain.ScheduleItem
-	if s.Items != "" {
-		_ = json.Unmarshal([]byte(s.Items), &items)
+	if len(s.Items) > 0 {
+		_ = json.Unmarshal(s.Items, &items)
 	}
 
 	var lastRunAt *time.Time
