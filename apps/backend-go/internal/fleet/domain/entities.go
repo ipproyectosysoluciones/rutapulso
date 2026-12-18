@@ -4,7 +4,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/rutapulso/backend-go/internal/shared"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
 )
 
 // =============================================================================
@@ -144,7 +144,7 @@ func (d *Driver) FullName() string {
 
 // IsActive returns true if the driver is active
 func (d *Driver) IsActive() bool {
-	return d.Status == "active" && d.DeletedAt == nil
+	return d.Status == "active" && d.DeletedAt == nil && d.License.Valid()
 }
 
 // CanDriveVehicle returns true if the driver can drive the given vehicle type
