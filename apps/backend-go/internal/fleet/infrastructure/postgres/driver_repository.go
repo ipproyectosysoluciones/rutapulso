@@ -263,7 +263,7 @@ func toDBDriver(d *domain.Driver) *infrastructure.Driver {
 		LicenseRestrictions: pgtype.Text{String: d.License.Restrictions, Valid: d.License.Restrictions != ""},
 		Status:              d.Status,
 		HireDate:            pgtype.Date{Time: d.HireDate, Valid: !d.HireDate.IsZero()},
-		TerminationDate:     pgtype.Date{Time: *d.TerminationDate, Valid: d.TerminationDate != nil && !d.TerminationDate.IsZero()},
+		TerminationDate:     pgtype.Date{Time: func() time.Time { if d.TerminationDate != nil { return *d.TerminationDate }; return time.Time{} }(), Valid: d.TerminationDate != nil && !d.TerminationDate.IsZero()},
 		EmergencyContact:    pgtype.Text{String: d.EmergencyContact, Valid: d.EmergencyContact != ""},
 		EmergencyPhone:      pgtype.Text{String: d.EmergencyPhone, Valid: d.EmergencyPhone != ""},
 		Address:             pgtype.Text{String: d.Address, Valid: d.Address != ""},

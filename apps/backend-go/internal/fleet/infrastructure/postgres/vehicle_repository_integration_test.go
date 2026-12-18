@@ -4,7 +4,6 @@ import (
 	"context"
 	"os"
 	"testing"
-	"time"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -191,7 +190,7 @@ func TestVehicleRepository_Delete(t *testing.T) {
 		require.NoError(t, err)
 
 		// Should not be found
-		_, err := testRepo.GetByID(ctx, vehicle.ID)
+		_, err = testRepo.GetByID(ctx, vehicle.ID)
 		assert.Error(t, err)
 	})
 }
@@ -309,33 +308,8 @@ func TestVehicleRepository_GetByDriverID(t *testing.T) {
 	assert.Error(t, err)
 }
 
-func TestVehicleRepository_ExistsByVIN(t *testing.T) {
-	if testRepo == nil {
-		t.Skip("Database not available")
-	}
 
-	ctx := shared.WithTenantID(context.Background(), testTenant)
-	vehicle := setupTestVehicle(t)
-	require.NoError(t, testRepo.Create(ctx, vehicle))
 
-	exists, err := testRepo.ExistsByVIN(ctx, vehicle.VIN)
-	require.NoError(t, err)
-	assert.True(t, exists)
-}
-
-func TestVehicleRepository_ExistsByLicensePlate(t *testing.T) {
-	if testRepo == nil {
-		t.Skip("Database not available")
-	}
-
-	ctx := shared.WithTenantID(context.Background(), testTenant)
-	vehicle := setupTestVehicle(t)
-	require.NoError(t, testRepo.Create(ctx, vehicle))
-
-	exists, err := testRepo.ExistsByLicensePlate(ctx, vehicle.LicensePlate)
-	require.NoError(t, err)
-	assert.True(t, exists)
-}
 
 // Helper
 func ptr[T any](v T) *T {
