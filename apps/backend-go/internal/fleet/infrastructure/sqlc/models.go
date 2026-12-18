@@ -2,7 +2,7 @@
 // versions:
 //   sqlc v1.31.1
 
-package infrastructure
+package sqlc
 
 import (
 	"database/sql/driver"
