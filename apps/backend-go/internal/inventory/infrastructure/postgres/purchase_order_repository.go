@@ -6,13 +6,13 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/domain"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/infrastructure/sqlc"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/interfaces"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/domain"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/interfaces"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/infrastructure/sqlc"
 )
 
 type DBTX interface {
@@ -74,23 +74,23 @@ func (r *PurchaseOrderRepository) Create(ctx context.Context, po *domain.Purchas
 
 	for _, line := range po.Lines {
 		_, err = qtx.CreatePurchaseOrderLine(ctx, sqlc.CreatePurchaseOrderLineParams{
-			ID:                   line.ID,
-			PurchaseOrderID:      po.ID.UUID(),
-			PartID:               line.PartID.UUID(),
-			SupplierPartNumber:   pgtype.Text{String: line.SupplierPartNumber.String(), Valid: line.SupplierPartNumber.String() != ""},
-			Description:          pgtype.Text{String: line.Description, Valid: line.Description != ""},
-			QuantityOrdered:      DecimalToNumeric(line.QuantityOrdered.Value()),
-			QuantityReceived:     DecimalToNumeric(line.QuantityReceived.Value()),
-			QuantityInvoiced:     DecimalToNumeric(line.QuantityInvoiced.Value()),
-			UnitCost:             DecimalToNumeric(line.UnitCost.Value()),
-			TotalCost:            DecimalToNumeric(line.TotalCost),
-			TaxRate:              DecimalToNumeric(line.TaxRate),
-			TaxAmount:            DecimalToNumeric(line.TaxAmount),
-			ExpectedDate:         NullTimeToPgTimestamptz(line.ExpectedDate),
-			ReceivedDate:         NullTimeToPgTimestamptz(line.ReceivedDate),
-			WarehouseID:          line.WarehouseID.UUID(),
-			LocationCode:         line.LocationCode.String(),
-			Notes:                pgtype.Text{String: line.Notes, Valid: line.Notes != ""},
+			ID:                 line.ID,
+			PurchaseOrderID:    po.ID.UUID(),
+			PartID:             line.PartID.UUID(),
+			SupplierPartNumber: pgtype.Text{String: line.SupplierPartNumber.String(), Valid: line.SupplierPartNumber.String() != ""},
+			Description:        pgtype.Text{String: line.Description, Valid: line.Description != ""},
+			QuantityOrdered:    DecimalToNumeric(line.QuantityOrdered.Value()),
+			QuantityReceived:   DecimalToNumeric(line.QuantityReceived.Value()),
+			QuantityInvoiced:   DecimalToNumeric(line.QuantityInvoiced.Value()),
+			UnitCost:           DecimalToNumeric(line.UnitCost.Value()),
+			TotalCost:          DecimalToNumeric(line.TotalCost),
+			TaxRate:            DecimalToNumeric(line.TaxRate),
+			TaxAmount:          DecimalToNumeric(line.TaxAmount),
+			ExpectedDate:       NullTimeToPgTimestamptz(line.ExpectedDate),
+			ReceivedDate:       NullTimeToPgTimestamptz(line.ReceivedDate),
+			WarehouseID:        line.WarehouseID.UUID(),
+			LocationCode:       line.LocationCode.String(),
+			Notes:              pgtype.Text{String: line.Notes, Valid: line.Notes != ""},
 		})
 		if err != nil {
 			return err

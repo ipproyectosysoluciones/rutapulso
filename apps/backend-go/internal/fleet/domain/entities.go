@@ -12,29 +12,29 @@ import (
 // =============================================================================
 
 type Vehicle struct {
-	ID              uuid.UUID       `json:"id"`
-	TenantID        uuid.UUID       `json:"tenant_id"`
-	FleetID         *uuid.UUID      `json:"fleet_id,omitempty"`
-	VIN             VIN             `json:"vin"`
-	LicensePlate    LicensePlate    `json:"license_plate"`
-	VehicleType     VehicleType     `json:"vehicle_type"`
-	Brand           string          `json:"brand"`
-	Model           string          `json:"model"`
-	Year            int             `json:"year"`
-	Engine          string          `json:"engine,omitempty"`
-	Transmission    string          `json:"transmission,omitempty"`
-	TareWeight      int64           `json:"tare_weight,omitempty"`       // kg
-	PayloadCapacity int64           `json:"payload_capacity,omitempty"`  // kg
-	AxleConfig      string          `json:"axle_config,omitempty"`
-	Status          VehicleStatus   `json:"status"`
-	Odometer        int64           `json:"odometer"`                    // km
-	EngineHours     int64           `json:"engine_hours,omitempty"`
-	FuelType        string          `json:"fuel_type,omitempty"`         // diesel, gasoline, electric, hybrid, CNG, LNG
-	Color           string          `json:"color,omitempty"`
-	Notes           string          `json:"notes,omitempty"`
-	CreatedAt       time.Time       `json:"created_at"`
-	UpdatedAt       time.Time       `json:"updated_at"`
-	DeletedAt       *time.Time      `json:"deleted_at,omitempty"`
+	ID              uuid.UUID     `json:"id"`
+	TenantID        uuid.UUID     `json:"tenant_id"`
+	FleetID         *uuid.UUID    `json:"fleet_id,omitempty"`
+	VIN             VIN           `json:"vin"`
+	LicensePlate    LicensePlate  `json:"license_plate"`
+	VehicleType     VehicleType   `json:"vehicle_type"`
+	Brand           string        `json:"brand"`
+	Model           string        `json:"model"`
+	Year            int           `json:"year"`
+	Engine          string        `json:"engine,omitempty"`
+	Transmission    string        `json:"transmission,omitempty"`
+	TareWeight      int64         `json:"tare_weight,omitempty"`      // kg
+	PayloadCapacity int64         `json:"payload_capacity,omitempty"` // kg
+	AxleConfig      string        `json:"axle_config,omitempty"`
+	Status          VehicleStatus `json:"status"`
+	Odometer        int64         `json:"odometer"` // km
+	EngineHours     int64         `json:"engine_hours,omitempty"`
+	FuelType        string        `json:"fuel_type,omitempty"` // diesel, gasoline, electric, hybrid, CNG, LNG
+	Color           string        `json:"color,omitempty"`
+	Notes           string        `json:"notes,omitempty"`
+	CreatedAt       time.Time     `json:"created_at"`
+	UpdatedAt       time.Time     `json:"updated_at"`
+	DeletedAt       *time.Time    `json:"deleted_at,omitempty"`
 }
 
 // NewVehicle creates a new vehicle with validation
@@ -49,19 +49,19 @@ func NewVehicle(tenantID uuid.UUID, vin VIN, licensePlate LicensePlate, vehicleT
 
 	now := time.Now().UTC()
 	return &Vehicle{
-		ID:              uuid.New(),
-		TenantID:        tenantID,
-		VIN:             vin,
-		LicensePlate:    licensePlate,
-		VehicleType:     vehicleType,
-		Brand:           brand,
-		Model:           model,
-		Year:            year,
-		Status:          VehicleStatusAvailable,
-		Odometer:        0,
-		FuelType:        "diesel",
-		CreatedAt:       now,
-		UpdatedAt:       now,
+		ID:           uuid.New(),
+		TenantID:     tenantID,
+		VIN:          vin,
+		LicensePlate: licensePlate,
+		VehicleType:  vehicleType,
+		Brand:        brand,
+		Model:        model,
+		Year:         year,
+		Status:       VehicleStatusAvailable,
+		Odometer:     0,
+		FuelType:     "diesel",
+		CreatedAt:    now,
+		UpdatedAt:    now,
 	}, nil
 }
 
@@ -118,23 +118,23 @@ func (v *Vehicle) CanBeAssigned() bool {
 // =============================================================================
 
 type Driver struct {
-	ID            uuid.UUID       `json:"id"`
-	TenantID      uuid.UUID       `json:"tenant_id"`
-	FirstName     string          `json:"first_name"`
-	LastName      string          `json:"last_name"`
-	Email         string          `json:"email,omitempty"`
-	Phone         string          `json:"phone,omitempty"`
-	License       DriverLicense   `json:"license"`
-	Status        string          `json:"status"` // active, inactive, suspended
-	HireDate      time.Time       `json:"hire_date"`
-	TerminationDate *time.Time    `json:"termination_date,omitempty"`
+	ID               uuid.UUID     `json:"id"`
+	TenantID         uuid.UUID     `json:"tenant_id"`
+	FirstName        string        `json:"first_name"`
+	LastName         string        `json:"last_name"`
+	Email            string        `json:"email,omitempty"`
+	Phone            string        `json:"phone,omitempty"`
+	License          DriverLicense `json:"license"`
+	Status           string        `json:"status"` // active, inactive, suspended
+	HireDate         time.Time     `json:"hire_date"`
+	TerminationDate  *time.Time    `json:"termination_date,omitempty"`
 	EmergencyContact string        `json:"emergency_contact,omitempty"`
-	EmergencyPhone string          `json:"emergency_phone,omitempty"`
-	Address       string          `json:"address,omitempty"`
-	Notes         string          `json:"notes,omitempty"`
-	CreatedAt     time.Time       `json:"created_at"`
-	UpdatedAt     time.Time       `json:"updated_at"`
-	DeletedAt     *time.Time      `json:"deleted_at,omitempty"`
+	EmergencyPhone   string        `json:"emergency_phone,omitempty"`
+	Address          string        `json:"address,omitempty"`
+	Notes            string        `json:"notes,omitempty"`
+	CreatedAt        time.Time     `json:"created_at"`
+	UpdatedAt        time.Time     `json:"updated_at"`
+	DeletedAt        *time.Time    `json:"deleted_at,omitempty"`
 }
 
 // FullName returns the driver's full name
@@ -162,7 +162,7 @@ type Fleet struct {
 	ParentID    *uuid.UUID `json:"parent_id,omitempty"`
 	Name        string     `json:"name"`
 	Description string     `json:"description,omitempty"`
-	Code        string     `json:"code"` // short code for reference
+	Code        string     `json:"code"`    // short code for reference
 	Country     string     `json:"country"` // CO, CL, MX, AR
 	Timezone    string     `json:"timezone"`
 	Currency    string     `json:"currency"`
@@ -185,17 +185,17 @@ func NewFleet(tenantID uuid.UUID, name, code, country string, parentID *uuid.UUI
 
 	now := time.Now().UTC()
 	return &Fleet{
-		ID:          uuid.New(),
-		TenantID:    tenantID,
-		ParentID:    parentID,
-		Name:        name,
-		Code:        code,
-		Country:     country,
-		Timezone:    getTimezoneForCountry(country),
-		Currency:    getCurrencyForCountry(country),
-		IsActive:    true,
-		CreatedAt:   now,
-		UpdatedAt:   now,
+		ID:        uuid.New(),
+		TenantID:  tenantID,
+		ParentID:  parentID,
+		Name:      name,
+		Code:      code,
+		Country:   country,
+		Timezone:  getTimezoneForCountry(country),
+		Currency:  getCurrencyForCountry(country),
+		IsActive:  true,
+		CreatedAt: now,
+		UpdatedAt: now,
 	}, nil
 }
 
@@ -236,30 +236,30 @@ func getCurrencyForCountry(country string) string {
 type DocumentType string
 
 const (
-	DocumentTypeSOAT           DocumentType = "SOAT"
-	DocumentTypeTecnomecanica  DocumentType = "TECNOMECANICA"
-	DocumentTypeInsurance      DocumentType = "INSURANCE"
-	DocumentTypeRegistration   DocumentType = "REGISTRATION"
-	DocumentTypePermit         DocumentType = "PERMIT"
-	DocumentTypeInspection     DocumentType = "INSPECTION"
-	DocumentTypeOther          DocumentType = "OTHER"
+	DocumentTypeSOAT          DocumentType = "SOAT"
+	DocumentTypeTecnomecanica DocumentType = "TECNOMECANICA"
+	DocumentTypeInsurance     DocumentType = "INSURANCE"
+	DocumentTypeRegistration  DocumentType = "REGISTRATION"
+	DocumentTypePermit        DocumentType = "PERMIT"
+	DocumentTypeInspection    DocumentType = "INSPECTION"
+	DocumentTypeOther         DocumentType = "OTHER"
 )
 
 type VehicleDocument struct {
-	ID            uuid.UUID     `json:"id"`
-	TenantID      uuid.UUID     `json:"tenant_id"`
-	VehicleID     uuid.UUID     `json:"vehicle_id"`
-	Type          DocumentType  `json:"type"`
-	Number        string        `json:"number"`
-	IssueDate     time.Time     `json:"issue_date"`
-	ExpiryDate    time.Time     `json:"expiry_date"`
-	IssuingEntity string        `json:"issuing_entity,omitempty"`
-	FileURL       string        `json:"file_url,omitempty"`
-	Status        string        `json:"status"` // valid, expiring, expired, cancelled
-	Notes         string        `json:"notes,omitempty"`
-	CreatedAt     time.Time     `json:"created_at"`
-	UpdatedAt     time.Time     `json:"updated_at"`
-	DeletedAt     *time.Time    `json:"deleted_at,omitempty"`
+	ID            uuid.UUID    `json:"id"`
+	TenantID      uuid.UUID    `json:"tenant_id"`
+	VehicleID     uuid.UUID    `json:"vehicle_id"`
+	Type          DocumentType `json:"type"`
+	Number        string       `json:"number"`
+	IssueDate     time.Time    `json:"issue_date"`
+	ExpiryDate    time.Time    `json:"expiry_date"`
+	IssuingEntity string       `json:"issuing_entity,omitempty"`
+	FileURL       string       `json:"file_url,omitempty"`
+	Status        string       `json:"status"` // valid, expiring, expired, cancelled
+	Notes         string       `json:"notes,omitempty"`
+	CreatedAt     time.Time    `json:"created_at"`
+	UpdatedAt     time.Time    `json:"updated_at"`
+	DeletedAt     *time.Time   `json:"deleted_at,omitempty"`
 }
 
 // IsExpired returns true if the document is expired
@@ -282,9 +282,9 @@ func (d *VehicleDocument) IsExpiringSoon(withinDays int) bool {
 type AssignmentStatus string
 
 const (
-	AssignmentStatusActive     AssignmentStatus = "ACTIVE"
-	AssignmentStatusCompleted  AssignmentStatus = "COMPLETED"
-	AssignmentStatusCancelled  AssignmentStatus = "CANCELLED"
+	AssignmentStatusActive    AssignmentStatus = "ACTIVE"
+	AssignmentStatusCompleted AssignmentStatus = "COMPLETED"
+	AssignmentStatusCancelled AssignmentStatus = "CANCELLED"
 )
 
 type VehicleAssignment struct {

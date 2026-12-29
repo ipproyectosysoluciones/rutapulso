@@ -13,11 +13,11 @@ import (
 
 // WorkOrderUseCase handles work order business logic
 type WorkOrderUseCase struct {
-	repo              interfaces.WorkOrderRepository
-	vehicleRepo       interfaces.VehicleRepository
-	scheduleRepo      interfaces.MaintenanceScheduleRepository
-	providerRepo      interfaces.ServiceProviderRepository
-	eventPublisher    interfaces.EventPublisher
+	repo           interfaces.WorkOrderRepository
+	vehicleRepo    interfaces.VehicleRepository
+	scheduleRepo   interfaces.MaintenanceScheduleRepository
+	providerRepo   interfaces.ServiceProviderRepository
+	eventPublisher interfaces.EventPublisher
 }
 
 // NewWorkOrderUseCase creates a new work order use case
@@ -474,11 +474,11 @@ type UpdateWorkOrderInput struct {
 }
 
 type CompleteWorkOrderInput struct {
-	ActualHours      float64
-	ActualCost       float64
-	CompletionNotes  string
-	Odometer         int64
-	EngineHours      int64
+	ActualHours     float64
+	ActualCost      float64
+	CompletionNotes string
+	Odometer        int64
+	EngineHours     int64
 }
 
 type AddItemInput struct {

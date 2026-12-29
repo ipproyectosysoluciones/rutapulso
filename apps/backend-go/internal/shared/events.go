@@ -16,16 +16,16 @@ import (
 
 // Event represents a domain event
 type Event struct {
-	ID          string                 `json:"id"`
-	Type        string                 `json:"type"`
-	AggregateID string                 `json:"aggregate_id"`
-	TenantID    uuid.UUID              `json:"tenant_id"`
-	CorrelationID string               `json:"correlation_id,omitempty"`
-	CausationID string                 `json:"causation_id,omitempty"`
-	Payload     json.RawMessage        `json:"payload"`
-	Metadata    map[string]string      `json:"metadata,omitempty"`
-	Timestamp   time.Time              `json:"timestamp"`
-	Version     int                    `json:"version"`
+	ID            string            `json:"id"`
+	Type          string            `json:"type"`
+	AggregateID   string            `json:"aggregate_id"`
+	TenantID      uuid.UUID         `json:"tenant_id"`
+	CorrelationID string            `json:"correlation_id,omitempty"`
+	CausationID   string            `json:"causation_id,omitempty"`
+	Payload       json.RawMessage   `json:"payload"`
+	Metadata      map[string]string `json:"metadata,omitempty"`
+	Timestamp     time.Time         `json:"timestamp"`
+	Version       int               `json:"version"`
 }
 
 // NewEvent creates a new event
@@ -36,14 +36,14 @@ func NewEvent(eventType, aggregateID string, tenantID uuid.UUID, payload any) (*
 	}
 
 	return &Event{
-		ID:            uuid.New().String(),
-		Type:          eventType,
-		AggregateID:   aggregateID,
-		TenantID:      tenantID,
-		Payload:       payloadBytes,
-		Metadata:      make(map[string]string),
-		Timestamp:     time.Now().UTC(),
-		Version:       1,
+		ID:          uuid.New().String(),
+		Type:        eventType,
+		AggregateID: aggregateID,
+		TenantID:    tenantID,
+		Payload:     payloadBytes,
+		Metadata:    make(map[string]string),
+		Timestamp:   time.Now().UTC(),
+		Version:     1,
 	}, nil
 }
 
@@ -69,14 +69,14 @@ func (e *Event) UnmarshalPayload(target any) error {
 
 // EventBus publishes events to NATS JetStream
 type EventBus struct {
-	js jetstream.JetStream
+	js     jetstream.JetStream
 	prefix string
 }
 
 // NewEventBus creates a new event bus
 func NewEventBus(js jetstream.JetStream, prefix string) *EventBus {
 	return &EventBus{
-		js: js,
+		js:     js,
 		prefix: prefix,
 	}
 }
@@ -140,15 +140,15 @@ func (f EventHandlerFunc) EventType() string {
 
 // SubscriptionManager manages event subscriptions
 type SubscriptionManager struct {
-	js jetstream.JetStream
-	prefix string
+	js       jetstream.JetStream
+	prefix   string
 	consumer jetstream.Consumer
 }
 
 // NewSubscriptionManager creates a new subscription manager
 func NewSubscriptionManager(js jetstream.JetStream, prefix string) *SubscriptionManager {
 	return &SubscriptionManager{
-		js: js,
+		js:     js,
 		prefix: prefix,
 	}
 }
@@ -157,8 +157,8 @@ func NewSubscriptionManager(js jetstream.JetStream, prefix string) *Subscription
 func (sm *SubscriptionManager) Subscribe(ctx context.Context, durableName string, eventTypes []string, handler EventHandler) error {
 	// Create consumer config
 	config := jetstream.ConsumerConfig{
-		Durable: durableName,
-		AckPolicy: jetstream.AckExplicitPolicy,
+		Durable:       durableName,
+		AckPolicy:     jetstream.AckExplicitPolicy,
 		DeliverPolicy: jetstream.DeliverAllPolicy,
 		FilterSubject: sm.subjectFilter(eventTypes),
 	}
@@ -219,34 +219,34 @@ type EventStore interface {
 
 const (
 	// Fleet Events
-	EventVehicleRegistered      = "vehicle.registered"
-	EventVehicleUpdated         = "vehicle.updated"
-	EventVehicleDeleted         = "vehicle.deleted"
-	EventVehicleAssigned        = "vehicle.assigned"
-	EventVehicleUnassigned      = "vehicle.unassigned"
-	EventVehicleStatusChanged   = "vehicle.status_changed"
-	EventOdometerUpdated        = "vehicle.odometer_updated"
-	EventDocumentExpiring       = "vehicle.document_expiring"
-	EventDocumentExpired        = "vehicle.document_expired"
+	EventVehicleRegistered    = "vehicle.registered"
+	EventVehicleUpdated       = "vehicle.updated"
+	EventVehicleDeleted       = "vehicle.deleted"
+	EventVehicleAssigned      = "vehicle.assigned"
+	EventVehicleUnassigned    = "vehicle.unassigned"
+	EventVehicleStatusChanged = "vehicle.status_changed"
+	EventOdometerUpdated      = "vehicle.odometer_updated"
+	EventDocumentExpiring     = "vehicle.document_expiring"
+	EventDocumentExpired      = "vehicle.document_expired"
 
 	// Maintenance Events
-	EventMaintenanceScheduled   = "maintenance.scheduled"
-	EventMaintenanceStarted     = "maintenance.started"
-	EventMaintenanceCompleted   = "maintenance.completed"
-	EventMaintenanceCancelled   = "maintenance.cancelled"
-	EventMaintenanceOverdue     = "maintenance.overdue"
-	EventPartConsumed           = "maintenance.part_consumed"
-	EventMaintenanceAlert       = "maintenance.alert"
+	EventMaintenanceScheduled = "maintenance.scheduled"
+	EventMaintenanceStarted   = "maintenance.started"
+	EventMaintenanceCompleted = "maintenance.completed"
+	EventMaintenanceCancelled = "maintenance.cancelled"
+	EventMaintenanceOverdue   = "maintenance.overdue"
+	EventPartConsumed         = "maintenance.part_consumed"
+	EventMaintenanceAlert     = "maintenance.alert"
 
 	// Telemetry Events
-	EventTelemetryReceived      = "telemetry.received"
-	EventGeofenceEntered        = "telemetry.geofence_entered"
-	EventGeofenceExited         = "telemetry.geofence_exited"
-	EventSpeedViolation         = "telemetry.speed_violation"
-	EventHarshDriving           = "telemetry.harsh_driving"
-	EventFuelAnomaly            = "telemetry.fuel_anomaly"
-	EventDTCDetected            = "telemetry.dtc_detected"
-	EventDeviceOffline          = "telemetry.device_offline"
+	EventTelemetryReceived = "telemetry.received"
+	EventGeofenceEntered   = "telemetry.geofence_entered"
+	EventGeofenceExited    = "telemetry.geofence_exited"
+	EventSpeedViolation    = "telemetry.speed_violation"
+	EventHarshDriving      = "telemetry.harsh_driving"
+	EventFuelAnomaly       = "telemetry.fuel_anomaly"
+	EventDTCDetected       = "telemetry.dtc_detected"
+	EventDeviceOffline     = "telemetry.device_offline"
 
 	// Fuel Events
 	EventFuelTransactionCreated = "fuel.transaction_created"
@@ -254,37 +254,37 @@ const (
 	EventFuelEfficiencyLow      = "fuel.efficiency_low"
 
 	// Tire Events
-	EventTirePressureLow        = "tire.pressure_low"
-	EventTireRotationDue        = "tire.rotation_due"
-	EventTireReplacementNeeded  = "tire.replacement_needed"
+	EventTirePressureLow       = "tire.pressure_low"
+	EventTireRotationDue       = "tire.rotation_due"
+	EventTireReplacementNeeded = "tire.replacement_needed"
 
 	// Inventory Events
-	EventStockLow               = "inventory.stock_low"
-	EventStockOut               = "inventory.stock_out"
-	EventPurchaseOrderCreated   = "inventory.purchase_order_created"
-	EventStockReceived          = "inventory.stock_received"
+	EventStockLow             = "inventory.stock_low"
+	EventStockOut             = "inventory.stock_out"
+	EventPurchaseOrderCreated = "inventory.purchase_order_created"
+	EventStockReceived        = "inventory.stock_received"
 
 	// CRM Events
-	EventCustomerCreated        = "crm.customer_created"
-	EventQuoteRequested         = "crm.quote_requested"
-	EventQuoteAccepted          = "crm.quote_accepted"
-	EventInvoiceIssued          = "crm.invoice_issued"
-	EventPaymentReceived        = "crm.payment_received"
+	EventCustomerCreated = "crm.customer_created"
+	EventQuoteRequested  = "crm.quote_requested"
+	EventQuoteAccepted   = "crm.quote_accepted"
+	EventInvoiceIssued   = "crm.invoice_issued"
+	EventPaymentReceived = "crm.payment_received"
 
 	// Finance Events
-	EventPaymentProcessed       = "finance.payment_processed"
-	EventBudgetAlert            = "finance.budget_alert"
-	EventExpenseRecorded        = "finance.expense_recorded"
+	EventPaymentProcessed = "finance.payment_processed"
+	EventBudgetAlert      = "finance.budget_alert"
+	EventExpenseRecorded  = "finance.expense_recorded"
 
 	// Communication Events
-	EventMessageSent            = "communication.message_sent"
-	EventMessageDelivered       = "communication.message_delivered"
-	EventMessageRead            = "communication.message_read"
+	EventMessageSent      = "communication.message_sent"
+	EventMessageDelivered = "communication.message_delivered"
+	EventMessageRead      = "communication.message_read"
 
 	// Automation Events
-	EventWorkflowTriggered      = "automation.workflow_triggered"
-	EventWorkflowCompleted      = "automation.workflow_completed"
-	EventWorkflowFailed         = "automation.workflow_failed"
+	EventWorkflowTriggered = "automation.workflow_triggered"
+	EventWorkflowCompleted = "automation.workflow_completed"
+	EventWorkflowFailed    = "automation.workflow_failed"
 )
 
 // =============================================================================
@@ -293,25 +293,25 @@ const (
 
 // VehicleRegisteredPayload for EventVehicleRegistered
 type VehicleRegisteredPayload struct {
-	VIN            string    `json:"vin"`
-	LicensePlate   string    `json:"license_plate"`
-	VehicleTypeID  string    `json:"vehicle_type_id"`
-	Brand          string    `json:"brand"`
-	Model          string    `json:"model"`
-	Year           int       `json:"year"`
-	Odometer       int64     `json:"odometer"`
-	RegisteredBy   string    `json:"registered_by"`
+	VIN           string `json:"vin"`
+	LicensePlate  string `json:"license_plate"`
+	VehicleTypeID string `json:"vehicle_type_id"`
+	Brand         string `json:"brand"`
+	Model         string `json:"model"`
+	Year          int    `json:"year"`
+	Odometer      int64  `json:"odometer"`
+	RegisteredBy  string `json:"registered_by"`
 }
 
 // MaintenanceScheduledPayload for EventMaintenanceScheduled
 type MaintenanceScheduledPayload struct {
-	VehicleID      string    `json:"vehicle_id"`
-	PlanID         string    `json:"plan_id"`
-	OrderID        string    `json:"order_id"`
-	ScheduledDate  time.Time `json:"scheduled_date"`
-	DueOdometer    int64     `json:"due_odometer"`
-	DueDate        time.Time `json:"due_date"`
-	Priority       string    `json:"priority"`
+	VehicleID     string    `json:"vehicle_id"`
+	PlanID        string    `json:"plan_id"`
+	OrderID       string    `json:"order_id"`
+	ScheduledDate time.Time `json:"scheduled_date"`
+	DueOdometer   int64     `json:"due_odometer"`
+	DueDate       time.Time `json:"due_date"`
+	Priority      string    `json:"priority"`
 }
 
 // TelemetryReceivedPayload for EventTelemetryReceived
@@ -332,13 +332,13 @@ type TelemetryReceivedPayload struct {
 
 // FuelTransactionCreatedPayload for EventFuelTransactionCreated
 type FuelTransactionCreatedPayload struct {
-	VehicleID    string    `json:"vehicle_id"`
-	DriverID     string    `json:"driver_id"`
-	StationID    string    `json:"station_id"`
-	FuelType     string    `json:"fuel_type"`
-	Volume       float64   `json:"volume"`
-	PricePerUnit float64   `json:"price_per_unit"`
-	TotalAmount  float64   `json:"total_amount"`
-	Odometer     int64     `json:"odometer"`
+	VehicleID       string    `json:"vehicle_id"`
+	DriverID        string    `json:"driver_id"`
+	StationID       string    `json:"station_id"`
+	FuelType        string    `json:"fuel_type"`
+	Volume          float64   `json:"volume"`
+	PricePerUnit    float64   `json:"price_per_unit"`
+	TotalAmount     float64   `json:"total_amount"`
+	Odometer        int64     `json:"odometer"`
 	TransactionDate time.Time `json:"transaction_date"`
 }

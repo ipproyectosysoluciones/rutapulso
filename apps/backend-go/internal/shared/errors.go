@@ -12,16 +12,16 @@ import (
 type ErrorCode string
 
 const (
-	ErrCodeValidation     ErrorCode = "ERR_VALIDATION"
-	ErrCodeNotFound       ErrorCode = "ERR_NOT_FOUND"
-	ErrCodeConflict       ErrorCode = "ERR_CONFLICT"
-	ErrCodeUnauthorized   ErrorCode = "ERR_UNAUTHORIZED"
-	ErrCodeForbidden      ErrorCode = "ERR_FORBIDDEN"
-	ErrCodeInternal       ErrorCode = "ERR_INTERNAL"
-	ErrCodeUnavailable    ErrorCode = "ERR_UNAVAILABLE"
-	ErrCodeTimeout        ErrorCode = "ERR_TIMEOUT"
-	ErrCodeRateLimited    ErrorCode = "ERR_RATE_LIMITED"
-	ErrCodePrecondition   ErrorCode = "ERR_PRECONDITION_FAILED"
+	ErrCodeValidation   ErrorCode = "ERR_VALIDATION"
+	ErrCodeNotFound     ErrorCode = "ERR_NOT_FOUND"
+	ErrCodeConflict     ErrorCode = "ERR_CONFLICT"
+	ErrCodeUnauthorized ErrorCode = "ERR_UNAUTHORIZED"
+	ErrCodeForbidden    ErrorCode = "ERR_FORBIDDEN"
+	ErrCodeInternal     ErrorCode = "ERR_INTERNAL"
+	ErrCodeUnavailable  ErrorCode = "ERR_UNAVAILABLE"
+	ErrCodeTimeout      ErrorCode = "ERR_TIMEOUT"
+	ErrCodeRateLimited  ErrorCode = "ERR_RATE_LIMITED"
+	ErrCodePrecondition ErrorCode = "ERR_PRECONDITION_FAILED"
 )
 
 // =============================================================================
@@ -31,8 +31,8 @@ const (
 type AppError struct {
 	Code    ErrorCode
 	Message string
-	Op      string        // Operation that failed (e.g., "fleet.CreateVehicle")
-	Err     error         // Wrapped error
+	Op      string         // Operation that failed (e.g., "fleet.CreateVehicle")
+	Err     error          // Wrapped error
 	Details map[string]any // Additional context
 }
 

@@ -146,8 +146,8 @@ func (d *ConcoxDecoder) decodeLogin(deviceIDStr, tenantIDStr string, data []byte
 		Timestamp:   time.Now().UTC(),
 		Metadata: map[string]string{
 			"protocol":     "concox",
-			"msg_type":    "login",
-			"imei":        imei,
+			"msg_type":     "login",
+			"imei":         imei,
 			"protocol_num": "0x01",
 		},
 		DecodedAt: time.Now().UTC(),
@@ -276,11 +276,11 @@ func (d *ConcoxDecoder) decodeHeartbeat(deviceIDStr, tenantIDStr string, data []
 	}
 
 	// Terminal info
-	voltage := float64(data[0]) / 10.0       // Battery voltage
-	gsmSignal := int(data[1])                // GSM signal strength
-	alarmLang := data[2]                     // Alarm/language
-	voltageLevel := (data[3] >> 4) & 0x0F    // Voltage level
-	gpsStatus := data[3] & 0x0F              // GPS status
+	voltage := float64(data[0]) / 10.0    // Battery voltage
+	gsmSignal := int(data[1])             // GSM signal strength
+	alarmLang := data[2]                  // Alarm/language
+	voltageLevel := (data[3] >> 4) & 0x0F // Voltage level
+	gpsStatus := data[3] & 0x0F           // GPS status
 
 	reading := DecodedTelemetry{
 		ID:          uuid.New().String(),
@@ -290,14 +290,14 @@ func (d *ConcoxDecoder) decodeHeartbeat(deviceIDStr, tenantIDStr string, data []
 		Value:       voltage,
 		Timestamp:   time.Now().UTC(),
 		Metadata: map[string]string{
-			"protocol":       "concox",
-			"msg_type":       "heartbeat",
-			"voltage":        fmt.Sprintf("%.1f", voltage),
-			"gsm_signal":     strconv.Itoa(gsmSignal),
-			"alarm_lang":     fmt.Sprintf("0x%02X", alarmLang),
-			"voltage_level":  strconv.Itoa(int(voltageLevel)),
-			"gps_status":     strconv.Itoa(int(gpsStatus)),
-			"protocol_num":   "0x13",
+			"protocol":      "concox",
+			"msg_type":      "heartbeat",
+			"voltage":       fmt.Sprintf("%.1f", voltage),
+			"gsm_signal":    strconv.Itoa(gsmSignal),
+			"alarm_lang":    fmt.Sprintf("0x%02X", alarmLang),
+			"voltage_level": strconv.Itoa(int(voltageLevel)),
+			"gps_status":    strconv.Itoa(int(gpsStatus)),
+			"protocol_num":  "0x13",
 		},
 		DecodedAt: time.Now().UTC(),
 	}
@@ -502,10 +502,10 @@ func (d *ConcoxDecoder) createGenericReading(deviceIDStr, tenantIDStr string, da
 		StringValue: hex.EncodeToString(data),
 		Timestamp:   time.Now().UTC(),
 		Metadata: map[string]string{
-			"protocol":      "concox",
-			"msg_type":      "unknown",
-			"protocol_num":  fmt.Sprintf("0x%02X", protocolNum),
-			"data_hex":      hex.EncodeToString(data),
+			"protocol":     "concox",
+			"msg_type":     "unknown",
+			"protocol_num": fmt.Sprintf("0x%02X", protocolNum),
+			"data_hex":     hex.EncodeToString(data),
 		},
 		DecodedAt: time.Now().UTC(),
 	}}

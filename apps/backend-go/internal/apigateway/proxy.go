@@ -129,8 +129,8 @@ func RetryableProxy(proxy *httputil.ReverseProxy, maxRetries int, retryInterval 
 	originalTransport := retryProxy.Transport
 
 	retryProxy.Transport = &retryTransport{
-		transport:   originalTransport,
-		maxRetries:  maxRetries,
+		transport:     originalTransport,
+		maxRetries:    maxRetries,
 		retryInterval: retryInterval,
 	}
 

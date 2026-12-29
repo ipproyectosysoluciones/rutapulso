@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/lestrrat-go/jwx/v4/jwk"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
+	"github.com/lestrrat-go/jwx/v4/jwk"
 	"go.uber.org/zap"
 )
 
@@ -191,10 +191,10 @@ func writeError(w http.ResponseWriter, status int, message string) {
 
 // Custom errors
 var (
-	ErrJWKSFetchFailed     = &AuthError{Message: "failed to fetch JWKS"}
-	ErrKeyNotFound         = &AuthError{Message: "key not found in JWKS"}
+	ErrJWKSFetchFailed      = &AuthError{Message: "failed to fetch JWKS"}
+	ErrKeyNotFound          = &AuthError{Message: "key not found in JWKS"}
 	ErrInvalidSigningMethod = &AuthError{Message: "invalid signing method"}
-	ErrMissingKeyID        = &AuthError{Message: "missing key ID in token header"}
+	ErrMissingKeyID         = &AuthError{Message: "missing key ID in token header"}
 )
 
 type AuthError struct {

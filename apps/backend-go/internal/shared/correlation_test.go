@@ -81,10 +81,10 @@ func TestCorrelationMiddleware(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name           string
-		header         string
-		wantStatus     int
-		wantHeader     string
+		name       string
+		header     string
+		wantStatus int
+		wantHeader string
 	}{
 		{
 			name:       "with existing correlation ID",
@@ -285,18 +285,18 @@ func TestParseTraceparent(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name     string
-		input    string
-		wantTrace string
+		name       string
+		input      string
+		wantTrace  string
 		wantParent string
-		wantOK   bool
+		wantOK     bool
 	}{
 		{
-			name:      "valid traceparent",
-			input:     "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203301-01",
-			wantTrace: "0af7651916cd43dd8448eb211c80319c",
+			name:       "valid traceparent",
+			input:      "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203301-01",
+			wantTrace:  "0af7651916cd43dd8448eb211c80319c",
 			wantParent: "b7ad6b7169203301",
-			wantOK:    true,
+			wantOK:     true,
 		},
 		{
 			name:   "invalid format (too few parts)",

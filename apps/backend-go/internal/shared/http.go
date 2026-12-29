@@ -43,8 +43,8 @@ func WriteErrorResponse(w http.ResponseWriter, err error) {
 
 // ErrorResponse represents an error response body
 type ErrorResponse struct {
-	Code    ErrorCode     `json:"code"`
-	Message string        `json:"message"`
+	Code    ErrorCode      `json:"code"`
+	Message string         `json:"message"`
 	Details map[string]any `json:"details,omitempty"`
 }
 

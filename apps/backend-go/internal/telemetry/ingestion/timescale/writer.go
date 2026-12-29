@@ -16,50 +16,50 @@ type TimescaleDBConfig struct {
 	Database        string        `json:"database"`
 	Username        string        `json:"username"`
 	Password        string        `json:"password"`
-	MaxConns        int           `json:"max_conns"`        // e.g., 20
-	MinConns        int           `json:"min_conns"`        // e.g., 5
-	MaxConnLifetime time.Duration `json:"max_conn_lifetime"` // e.g., 1h
+	MaxConns        int           `json:"max_conns"`          // e.g., 20
+	MinConns        int           `json:"min_conns"`          // e.g., 5
+	MaxConnLifetime time.Duration `json:"max_conn_lifetime"`  // e.g., 1h
 	MaxConnIdleTime time.Duration `json:"max_conn_idle_time"` // e.g., 30m
-	BatchSize       int           `json:"batch_size"`       // e.g., 1000
-	BatchTimeout    time.Duration `json:"batch_timeout"`    // e.g., 100ms
+	BatchSize       int           `json:"batch_size"`         // e.g., 1000
+	BatchTimeout    time.Duration `json:"batch_timeout"`      // e.g., 100ms
 }
 
 // DecodedTelemetry represents a decoded telemetry reading
 type DecodedTelemetry struct {
-	ID           string            `json:"id"`
-	TenantID     string            `json:"tenant_id"`
-	DeviceID     string            `json:"device_id"`
-	VehicleID    *string           `json:"vehicle_id,omitempty"`
-	ReadingType  string            `json:"reading_type"`
-	Value        float64           `json:"value,omitempty"`
-	StringValue  string            `json:"string_value,omitempty"`
-	Location     *GPSLocation      `json:"location,omitempty"`
-	Timestamp    time.Time         `json:"timestamp"`
-	Metadata     map[string]string `json:"metadata,omitempty"`
-	RawPayload   []byte            `json:"raw_payload,omitempty"`
-	DecodedAt    time.Time         `json:"decoded_at"`
+	ID          string            `json:"id"`
+	TenantID    string            `json:"tenant_id"`
+	DeviceID    string            `json:"device_id"`
+	VehicleID   *string           `json:"vehicle_id,omitempty"`
+	ReadingType string            `json:"reading_type"`
+	Value       float64           `json:"value,omitempty"`
+	StringValue string            `json:"string_value,omitempty"`
+	Location    *GPSLocation      `json:"location,omitempty"`
+	Timestamp   time.Time         `json:"timestamp"`
+	Metadata    map[string]string `json:"metadata,omitempty"`
+	RawPayload  []byte            `json:"raw_payload,omitempty"`
+	DecodedAt   time.Time         `json:"decoded_at"`
 }
 
 // GPSLocation represents a GPS location
 type GPSLocation struct {
-	Latitude  float64 `json:"latitude"`
-	Longitude float64 `json:"longitude"`
-	Altitude  float64 `json:"altitude,omitempty"`
-	Accuracy  float64 `json:"accuracy,omitempty"`
-	Speed     float64 `json:"speed,omitempty"`
-	Heading   float64 `json:"heading,omitempty"`
+	Latitude  float64   `json:"latitude"`
+	Longitude float64   `json:"longitude"`
+	Altitude  float64   `json:"altitude,omitempty"`
+	Accuracy  float64   `json:"accuracy,omitempty"`
+	Speed     float64   `json:"speed,omitempty"`
+	Heading   float64   `json:"heading,omitempty"`
 	Timestamp time.Time `json:"timestamp"`
 }
 
 // Writer writes telemetry readings to TimescaleDB
 type Writer struct {
-	pool      *pgxpool.Pool
-	config    TimescaleDBConfig
+	pool   *pgxpool.Pool
+	config TimescaleDBConfig
 
 	// Batch buffer
-	buffer      []DecodedTelemetry
-	bufferMu    sync.Mutex
-	bufferSize  int
+	buffer     []DecodedTelemetry
+	bufferMu   sync.Mutex
+	bufferSize int
 
 	// Metrics
 	rowsWritten   int64
@@ -225,11 +225,11 @@ func (w *Writer) Stats() map[string]interface{} {
 	defer w.mu.RUnlock()
 
 	return map[string]interface{}{
-		"rows_written":  w.rowsWritten,
-		"write_errors":  w.writeErrors,
-		"batch_count":   w.batchCount,
-		"last_flush":    w.lastFlushTime,
-		"buffer_size":   len(w.buffer),
+		"rows_written": w.rowsWritten,
+		"write_errors": w.writeErrors,
+		"batch_count":  w.batchCount,
+		"last_flush":   w.lastFlushTime,
+		"buffer_size":  len(w.buffer),
 	}
 }
 

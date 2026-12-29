@@ -6,16 +6,16 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/domain"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/interfaces"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
 )
 
 // TripUseCase handles trip business logic
 type TripUseCase struct {
-	repo         interfaces.TripRepository
-	readingRepo  interfaces.TelemetryReadingRepository
-	deviceRepo   interfaces.DeviceRepository
+	repo           interfaces.TripRepository
+	readingRepo    interfaces.TelemetryReadingRepository
+	deviceRepo     interfaces.DeviceRepository
 	eventPublisher interfaces.EventPublisher
 }
 
@@ -27,9 +27,9 @@ func NewTripUseCase(
 	eventPublisher interfaces.EventPublisher,
 ) *TripUseCase {
 	return &TripUseCase{
-		repo:          repo,
-		readingRepo:   readingRepo,
-		deviceRepo:    deviceRepo,
+		repo:           repo,
+		readingRepo:    readingRepo,
+		deviceRepo:     deviceRepo,
 		eventPublisher: eventPublisher,
 	}
 }
@@ -190,13 +190,13 @@ func (uc *TripUseCase) GetTripsInRange(ctx context.Context, vehicleID uuid.UUID,
 
 // Input types
 type CreateTripInput struct {
-	TenantID   uuid.UUID
-	VehicleID  uuid.UUID
-	DriverID   *uuid.UUID
-	RouteID    *uuid.UUID
-	Name       string
-	StartLat   float64
-	StartLng   float64
+	TenantID  uuid.UUID
+	VehicleID uuid.UUID
+	DriverID  *uuid.UUID
+	RouteID   *uuid.UUID
+	Name      string
+	StartLat  float64
+	StartLng  float64
 }
 
 type CompleteTripInput struct {

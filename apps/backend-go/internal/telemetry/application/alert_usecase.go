@@ -13,7 +13,7 @@ import (
 
 // AlertUseCase handles alert business logic
 type AlertUseCase struct {
-	repo          interfaces.AlertRepository
+	repo           interfaces.AlertRepository
 	eventPublisher interfaces.EventPublisher
 }
 
@@ -23,7 +23,7 @@ func NewAlertUseCase(
 	eventPublisher interfaces.EventPublisher,
 ) *AlertUseCase {
 	return &AlertUseCase{
-		repo:          repo,
+		repo:           repo,
 		eventPublisher: eventPublisher,
 	}
 }
@@ -86,7 +86,7 @@ func (uc *AlertUseCase) AcknowledgeAlert(ctx context.Context, id uuid.UUID, user
 	// Publish event
 	if uc.eventPublisher != nil {
 		uc.eventPublisher.Publish(ctx, "telemetry.alert.acknowledged", map[string]interface{}{
-			"alert_id":     id,
+			"alert_id":        id,
 			"acknowledged_by": userID,
 		})
 	}
@@ -112,7 +112,7 @@ func (uc *AlertUseCase) ResolveAlert(ctx context.Context, id uuid.UUID, userID u
 	// Publish event
 	if uc.eventPublisher != nil {
 		uc.eventPublisher.Publish(ctx, "telemetry.alert.resolved", map[string]interface{}{
-			"alert_id":  id,
+			"alert_id":    id,
 			"resolved_by": userID,
 		})
 	}
@@ -138,7 +138,7 @@ func (uc *AlertUseCase) DismissAlert(ctx context.Context, id uuid.UUID, userID u
 	// Publish event
 	if uc.eventPublisher != nil {
 		uc.eventPublisher.Publish(ctx, "telemetry.alert.dismissed", map[string]interface{}{
-			"alert_id":   id,
+			"alert_id":     id,
 			"dismissed_by": userID,
 		})
 	}
@@ -198,16 +198,16 @@ func (uc *AlertUseCase) CountAlertsByStatus(ctx context.Context, status domain.A
 
 // Input types
 type CreateAlertInput struct {
-	TenantID    uuid.UUID
-	VehicleID   *uuid.UUID
-	DeviceID    *uuid.UUID
-	GeofenceID  *uuid.UUID
-	RouteID     *uuid.UUID
-	Type        string
-	SubType     string
-	Severity    string
-	Title       string
-	Message     string
-	Location    *domain.GPSLocation
-	Metadata    map[string]string
+	TenantID   uuid.UUID
+	VehicleID  *uuid.UUID
+	DeviceID   *uuid.UUID
+	GeofenceID *uuid.UUID
+	RouteID    *uuid.UUID
+	Type       string
+	SubType    string
+	Severity   string
+	Title      string
+	Message    string
+	Location   *domain.GPSLocation
+	Metadata   map[string]string
 }

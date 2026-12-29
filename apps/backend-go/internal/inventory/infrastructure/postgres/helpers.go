@@ -5,9 +5,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/domain"
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/shopspring/decimal"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/domain"
 )
 
 // UUIDToPgUUID convierte uuid.UUID a pgtype.UUID

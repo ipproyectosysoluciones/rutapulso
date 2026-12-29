@@ -5,8 +5,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/domain"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/domain"
 )
 
 // =============================================================================
@@ -29,13 +29,13 @@ type DeviceRepository interface {
 }
 
 type DeviceFilter struct {
-	FleetID     *uuid.UUID
-	VehicleID   *uuid.UUID
-	Type        *domain.DeviceType
-	Status      *domain.DeviceStatus
-	Search      string // device_id, name, imei
-	OnlineOnly  *bool
-	ErrorOnly   *bool
+	FleetID    *uuid.UUID
+	VehicleID  *uuid.UUID
+	Type       *domain.DeviceType
+	Status     *domain.DeviceStatus
+	Search     string // device_id, name, imei
+	OnlineOnly *bool
+	ErrorOnly  *bool
 }
 
 // =============================================================================
@@ -54,10 +54,10 @@ type GeofenceRepository interface {
 }
 
 type GeofenceFilter struct {
-	FleetID     *uuid.UUID
-	Type        *domain.GeofenceType
-	IsActive    *bool
-	Search      string
+	FleetID  *uuid.UUID
+	Type     *domain.GeofenceType
+	IsActive *bool
+	Search   string
 }
 
 // =============================================================================
@@ -74,9 +74,9 @@ type RouteRepository interface {
 }
 
 type RouteFilter struct {
-	FleetID   *uuid.UUID
-	IsActive  *bool
-	Search    string
+	FleetID  *uuid.UUID
+	IsActive *bool
+	Search   string
 }
 
 // =============================================================================
@@ -98,23 +98,23 @@ type TripRepository interface {
 }
 
 type TripFilter struct {
-	VehicleID  *uuid.UUID
-	DriverID   *uuid.UUID
-	RouteID    *uuid.UUID
-	Status     *domain.TripStatus
-	DateFrom   *time.Time
-	DateTo     *time.Time
+	VehicleID *uuid.UUID
+	DriverID  *uuid.UUID
+	RouteID   *uuid.UUID
+	Status    *domain.TripStatus
+	DateFrom  *time.Time
+	DateTo    *time.Time
 }
 
 type TripStats struct {
-	TotalTrips      int     `json:"total_trips"`
-	TotalDistance   float64 `json:"total_distance"` // km
-	TotalDuration   int64   `json:"total_duration"` // seconds
-	TotalFuel       float64 `json:"total_fuel"`     // liters
-	AvgSpeed        float64 `json:"avg_speed"`
-	MaxSpeed        float64 `json:"max_speed"`
-	TotalIdleTime   int64   `json:"total_idle_time"`
-	TotalHarshEvents int    `json:"total_harsh_events"`
+	TotalTrips       int     `json:"total_trips"`
+	TotalDistance    float64 `json:"total_distance"` // km
+	TotalDuration    int64   `json:"total_duration"` // seconds
+	TotalFuel        float64 `json:"total_fuel"`     // liters
+	AvgSpeed         float64 `json:"avg_speed"`
+	MaxSpeed         float64 `json:"max_speed"`
+	TotalIdleTime    int64   `json:"total_idle_time"`
+	TotalHarshEvents int     `json:"total_harsh_events"`
 }
 
 // =============================================================================
@@ -138,11 +138,11 @@ type TelemetryReadingRepository interface {
 }
 
 type ReadingFilter struct {
-	DeviceID     *uuid.UUID
-	VehicleID    *uuid.UUID
-	ReadingType  *domain.ReadingType
-	From         *time.Time
-	To           *time.Time
+	DeviceID    *uuid.UUID
+	VehicleID   *uuid.UUID
+	ReadingType *domain.ReadingType
+	From        *time.Time
+	To          *time.Time
 }
 
 // =============================================================================

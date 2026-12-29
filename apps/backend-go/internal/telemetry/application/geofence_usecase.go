@@ -6,16 +6,16 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/domain"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/interfaces"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
 )
 
 // GeofenceUseCase handles geofence business logic
 type GeofenceUseCase struct {
-	repo         interfaces.GeofenceRepository
-	deviceRepo   interfaces.DeviceRepository
-	alertRepo    interfaces.AlertRepository
+	repo           interfaces.GeofenceRepository
+	deviceRepo     interfaces.DeviceRepository
+	alertRepo      interfaces.AlertRepository
 	eventPublisher interfaces.EventPublisher
 }
 
@@ -27,9 +27,9 @@ func NewGeofenceUseCase(
 	eventPublisher interfaces.EventPublisher,
 ) *GeofenceUseCase {
 	return &GeofenceUseCase{
-		repo:          repo,
-		deviceRepo:    deviceRepo,
-		alertRepo:     alertRepo,
+		repo:           repo,
+		deviceRepo:     deviceRepo,
+		alertRepo:      alertRepo,
 		eventPublisher: eventPublisher,
 	}
 }
@@ -225,19 +225,19 @@ func (uc *GeofenceUseCase) CheckLocationAgainstGeofences(ctx context.Context, te
 
 // Input types
 type CreateGeofenceInput struct {
-	TenantID   uuid.UUID
-	FleetID    *uuid.UUID
-	Name       string
+	TenantID    uuid.UUID
+	FleetID     *uuid.UUID
+	Name        string
 	Description string
-	Type       string // circle, polygon, corridor
-	Center     *domain.GPSLocation
-	Radius     float64
-	Vertices   []domain.GPSLocation
-	RouteID    *uuid.UUID
-	Buffer     float64
-	EventTypes []string // enter, exit, dwell, speeding
-	DwellTime  int
-	SpeedLimit float64
+	Type        string // circle, polygon, corridor
+	Center      *domain.GPSLocation
+	Radius      float64
+	Vertices    []domain.GPSLocation
+	RouteID     *uuid.UUID
+	Buffer      float64
+	EventTypes  []string // enter, exit, dwell, speeding
+	DwellTime   int
+	SpeedLimit  float64
 }
 
 type UpdateGeofenceInput struct {

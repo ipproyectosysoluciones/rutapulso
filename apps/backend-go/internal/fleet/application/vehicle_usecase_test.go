@@ -434,9 +434,9 @@ func TestVehicleUseCase_UpdateVehicle(t *testing.T) {
 
 		vehicle := newTestVehicle(tenantID)
 		fleet := &domain.Fleet{
-			ID:        uuid.New(),
-			TenantID:  tenantID,
-			IsActive:  true,
+			ID:       uuid.New(),
+			TenantID: tenantID,
+			IsActive: true,
 		}
 
 		mockVehicleRepo.On("GetByID", mock.Anything, mock.Anything).Return(vehicle, nil)
@@ -471,9 +471,9 @@ func TestVehicleUseCase_UpdateVehicle(t *testing.T) {
 		newPlate := "XYZ789"
 		country := "CO"
 		cmd := UpdateVehicleCommand{
-			ID:                   vehicle.ID,
-			LicensePlate:         &newPlate,
-			LicensePlateCountry:  &country,
+			ID:                  vehicle.ID,
+			LicensePlate:        &newPlate,
+			LicensePlateCountry: &country,
 		}
 
 		_, err := uc.UpdateVehicle(testTenant, cmd)

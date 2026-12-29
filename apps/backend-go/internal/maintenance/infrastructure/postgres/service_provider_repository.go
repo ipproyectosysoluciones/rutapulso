@@ -6,12 +6,12 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/maintenance/domain"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/maintenance/interfaces"
 	infrastructure "github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/maintenance/infrastructure/sqlc"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/maintenance/interfaces"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
+	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 // ServiceProviderRepository implements interfaces.ServiceProviderRepository
@@ -34,19 +34,19 @@ var _ interfaces.ServiceProviderRepository = (*ServiceProviderRepository)(nil)
 func (r *ServiceProviderRepository) Create(ctx context.Context, provider *domain.ServiceProvider) error {
 	dbProvider := toDBProvider(provider)
 	_, err := r.queries.CreateServiceProvider(ctx, infrastructure.CreateServiceProviderParams{
-		ID:           dbProvider.ID,
-		TenantID:     dbProvider.TenantID,
-		Name:         dbProvider.Name,
-		Code:         dbProvider.Code,
-		Type:         dbProvider.Type,
-		ContactName:  dbProvider.ContactName,
-		Email:        dbProvider.Email,
-		Phone:        dbProvider.Phone,
-		Address:      dbProvider.Address,
-		TaxID:        dbProvider.TaxID,
-		IsActive:     dbProvider.IsActive,
-		Rating:       dbProvider.Rating,
-		Notes:        dbProvider.Notes,
+		ID:          dbProvider.ID,
+		TenantID:    dbProvider.TenantID,
+		Name:        dbProvider.Name,
+		Code:        dbProvider.Code,
+		Type:        dbProvider.Type,
+		ContactName: dbProvider.ContactName,
+		Email:       dbProvider.Email,
+		Phone:       dbProvider.Phone,
+		Address:     dbProvider.Address,
+		TaxID:       dbProvider.TaxID,
+		IsActive:    dbProvider.IsActive,
+		Rating:      dbProvider.Rating,
+		Notes:       dbProvider.Notes,
 	})
 	if err != nil {
 		return fmt.Errorf("create service provider: %w", err)
@@ -114,18 +114,18 @@ func (r *ServiceProviderRepository) GetActiveProviders(ctx context.Context) ([]d
 func (r *ServiceProviderRepository) Update(ctx context.Context, provider *domain.ServiceProvider) error {
 	dbProvider := toDBProvider(provider)
 	_, err := r.queries.UpdateServiceProvider(ctx, infrastructure.UpdateServiceProviderParams{
-		ID:           dbProvider.ID,
-		Column2:      dbProvider.TenantID,
-		Name:         dbProvider.Name,
-		Type:         dbProvider.Type,
-		ContactName:  dbProvider.ContactName,
-		Email:        dbProvider.Email,
-		Phone:        dbProvider.Phone,
-		Address:      dbProvider.Address,
-		TaxID:        dbProvider.TaxID,
-		IsActive:     dbProvider.IsActive,
-		Rating:       dbProvider.Rating,
-		Notes:        dbProvider.Notes,
+		ID:          dbProvider.ID,
+		Column2:     dbProvider.TenantID,
+		Name:        dbProvider.Name,
+		Type:        dbProvider.Type,
+		ContactName: dbProvider.ContactName,
+		Email:       dbProvider.Email,
+		Phone:       dbProvider.Phone,
+		Address:     dbProvider.Address,
+		TaxID:       dbProvider.TaxID,
+		IsActive:    dbProvider.IsActive,
+		Rating:      dbProvider.Rating,
+		Notes:       dbProvider.Notes,
 	})
 	if err != nil {
 		return fmt.Errorf("update service provider: %w", err)

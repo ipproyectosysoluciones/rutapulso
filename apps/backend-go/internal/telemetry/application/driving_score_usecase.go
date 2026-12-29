@@ -13,9 +13,9 @@ import (
 
 // DrivingScoreUseCase handles driving score business logic
 type DrivingScoreUseCase struct {
-	repo         interfaces.DrivingScoreRepository
-	tripRepo     interfaces.TripRepository
-	readingRepo  interfaces.TelemetryReadingRepository
+	repo           interfaces.DrivingScoreRepository
+	tripRepo       interfaces.TripRepository
+	readingRepo    interfaces.TelemetryReadingRepository
 	eventPublisher interfaces.EventPublisher
 }
 
@@ -27,9 +27,9 @@ func NewDrivingScoreUseCase(
 	eventPublisher interfaces.EventPublisher,
 ) *DrivingScoreUseCase {
 	return &DrivingScoreUseCase{
-		repo:          repo,
-		tripRepo:      tripRepo,
-		readingRepo:   readingRepo,
+		repo:           repo,
+		tripRepo:       tripRepo,
+		readingRepo:    readingRepo,
 		eventPublisher: eventPublisher,
 	}
 }
@@ -221,9 +221,9 @@ func calculateIdleScore(idleTime, totalDuration int64) float64 {
 
 // Input types
 type CalculateScoreInput struct {
-	TenantID   uuid.UUID
-	VehicleID  uuid.UUID
-	DriverID   *uuid.UUID
-	From       time.Time
-	To         time.Time
+	TenantID  uuid.UUID
+	VehicleID uuid.UUID
+	DriverID  *uuid.UUID
+	From      time.Time
+	To        time.Time
 }

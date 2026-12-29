@@ -4,11 +4,11 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/domain"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/infrastructure/sqlc"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/interfaces"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/infrastructure/sqlc"
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type SupplierRepository struct {
@@ -208,12 +208,12 @@ func (r *SupplierRepository) rowToSupplier(row sqlc.InventorySupplier) (*domain.
 		json.Unmarshal(row.Metadata, &metadata)
 	}
 	return &domain.Supplier{
-		ID:             domain.SupplierID(PgUUIDToUUID(pgtype.UUID{Bytes: row.ID, Valid: true})),
-		TenantID:       row.TenantID,
-		Code:           row.Code,
-		Name:           row.Name,
-		LegalName:      row.LegalName.String,
-		TaxID:          row.TaxID.String,
+		ID:        domain.SupplierID(PgUUIDToUUID(pgtype.UUID{Bytes: row.ID, Valid: true})),
+		TenantID:  row.TenantID,
+		Code:      row.Code,
+		Name:      row.Name,
+		LegalName: row.LegalName.String,
+		TaxID:     row.TaxID.String,
 		Address: &domain.Address{
 			Street:     row.Street.String,
 			City:       row.City.String,

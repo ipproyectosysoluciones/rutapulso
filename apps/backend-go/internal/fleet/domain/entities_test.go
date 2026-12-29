@@ -228,8 +228,8 @@ func TestDriver_IsActive(t *testing.T) {
 	t.Run("active driver", func(t *testing.T) {
 		t.Parallel()
 		driver := Driver{
-			Status:      "active",
-			DeletedAt:   nil,
+			Status:    "active",
+			DeletedAt: nil,
 			License: DriverLicense{
 				Number:     "12345678",
 				Type:       LicenseTypeB,
@@ -252,8 +252,8 @@ func TestDriver_IsActive(t *testing.T) {
 		t.Parallel()
 		deletedAt := time.Now()
 		driver := Driver{
-			Status:      "active",
-			DeletedAt:   &deletedAt,
+			Status:    "active",
+			DeletedAt: &deletedAt,
 		}
 		assert.False(t, driver.IsActive())
 	})
@@ -282,9 +282,9 @@ func TestDriver_CanDriveVehicle(t *testing.T) {
 	}
 
 	driver := Driver{
-		Status:      "active",
-		DeletedAt:   nil,
-		License:     validLicense,
+		Status:    "active",
+		DeletedAt: nil,
+		License:   validLicense,
 	}
 
 	assert.True(t, driver.CanDriveVehicle(VehicleTypeHeavy))
@@ -294,8 +294,8 @@ func TestDriver_CanDriveVehicle(t *testing.T) {
 
 	// Expired license
 	expiredDriver := Driver{
-		Status:      "active",
-		DeletedAt:   nil,
+		Status:    "active",
+		DeletedAt: nil,
 		License: DriverLicense{
 			Type:       LicenseTypeC,
 			ExpiryDate: time.Now().AddDate(-1, 0, 0),
@@ -508,7 +508,7 @@ func TestVehicleAssignment_IsActive(t *testing.T) {
 	t.Run("active assignment", func(t *testing.T) {
 		t.Parallel()
 		assignment := VehicleAssignment{
-			Status: AssignmentStatusActive,
+			Status:  AssignmentStatusActive,
 			EndDate: nil,
 		}
 		assert.True(t, assignment.IsActive())
@@ -518,8 +518,8 @@ func TestVehicleAssignment_IsActive(t *testing.T) {
 		t.Parallel()
 		now := time.Now()
 		assignment := VehicleAssignment{
-			Status:   AssignmentStatusCompleted,
-			EndDate:  &now,
+			Status:  AssignmentStatusCompleted,
+			EndDate: &now,
 		}
 		assert.False(t, assignment.IsActive())
 	})
@@ -528,8 +528,8 @@ func TestVehicleAssignment_IsActive(t *testing.T) {
 		t.Parallel()
 		now := time.Now()
 		assignment := VehicleAssignment{
-			Status:   AssignmentStatusCancelled,
-			EndDate:  &now,
+			Status:  AssignmentStatusCancelled,
+			EndDate: &now,
 		}
 		assert.False(t, assignment.IsActive())
 	})

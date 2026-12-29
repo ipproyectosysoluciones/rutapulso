@@ -24,26 +24,26 @@ type Config struct {
 
 // ProtocolsConfig holds protocol decoder settings
 type ProtocolsConfig struct {
-	EnableJSON      bool `json:"enable_json"`
-	EnableConcox    bool `json:"enable_concox"`
-	EnableQueclink  bool `json:"enable_queclink"`
-	EnableCoban     bool `json:"enable_coban"`
-	EnableJ1939     bool `json:"enable_j1939"`
-	EnableOBDII     bool `json:"enable_obdii"`
-	EnableTPMS      bool `json:"enable_tpms"`
+	EnableJSON     bool `json:"enable_json"`
+	EnableConcox   bool `json:"enable_concox"`
+	EnableQueclink bool `json:"enable_queclink"`
+	EnableCoban    bool `json:"enable_coban"`
+	EnableJ1939    bool `json:"enable_j1939"`
+	EnableOBDII    bool `json:"enable_obdii"`
+	EnableTPMS     bool `json:"enable_tpms"`
 }
 
 // DefaultConfig returns a default configuration
 func DefaultConfig() *Config {
 	return &Config{
 		NATS: nats.NATSConfig{
-			URL:            "nats://localhost:4222",
-			Subject:        "telemetry.>",
-			QueueGroup:     "telemetry-ingestion",
-			MaxReconnect:   -1,
-			ReconnectWait:  2 * time.Second,
-			MaxPending:     10000,
-			MaxAckPending:  1000,
+			URL:           "nats://localhost:4222",
+			Subject:       "telemetry.>",
+			QueueGroup:    "telemetry-ingestion",
+			MaxReconnect:  -1,
+			ReconnectWait: 2 * time.Second,
+			MaxPending:    10000,
+			MaxAckPending: 1000,
 		},
 		TimescaleDB: timescale.TimescaleDBConfig{
 			Host:            "localhost",
@@ -59,12 +59,12 @@ func DefaultConfig() *Config {
 			BatchTimeout:    100 * time.Millisecond,
 		},
 		Worker: nats.WorkerConfig{
-			NumWorkers:     8,
-			BufferSize:     10000,
-			FlushInterval:  500 * time.Millisecond,
-			MaxRetries:     3,
-			RetryBackoff:   100 * time.Millisecond,
-			EnableMetrics:  true,
+			NumWorkers:    8,
+			BufferSize:    10000,
+			FlushInterval: 500 * time.Millisecond,
+			MaxRetries:    3,
+			RetryBackoff:  100 * time.Millisecond,
+			EnableMetrics: true,
 		},
 		Protocols: ProtocolsConfig{
 			EnableJSON:     true,

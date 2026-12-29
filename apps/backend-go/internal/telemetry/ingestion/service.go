@@ -14,24 +14,24 @@ import (
 
 // IngestionService manages the complete ingestion pipeline
 type IngestionService struct {
-	config    *Config
-	
+	config *Config
+
 	// Components
 	consumer   *nats.NATSConsumer
 	workerPool *worker.WorkerPool
 	writer     *timescale.Writer
 	registry   *protocols.Registry
-	
+
 	// Metrics
-	metrics     IngestionMetrics
-	metricsMu   sync.RWMutex
-	
+	metrics   IngestionMetrics
+	metricsMu sync.RWMutex
+
 	// Lifecycle
 	ctx    context.Context
-	cancel   context.CancelFunc
-	wg       sync.WaitGroup
-	closed   bool
-	mu       sync.RWMutex
+	cancel context.CancelFunc
+	wg     sync.WaitGroup
+	closed bool
+	mu     sync.RWMutex
 }
 
 // NewIngestionService creates a new ingestion service
@@ -157,18 +157,18 @@ func (s *IngestionService) collectAndLogMetrics() {
 	writerStats := s.writer.Stats()
 
 	s.metrics = IngestionMetrics{
-		MessagesReceived:  consumerStats.MessagesReceived,
-		MessagesDecoded:   consumerStats.MessagesDecoded,
-		MessagesFailed:    consumerStats.MessagesFailed,
-		MessagesStored:    writerStats["rows_written"].(int64),
-		BytesReceived:     consumerStats.BytesReceived,
-		DecodeErrors:      consumerStats.MessagesFailed,
-		StorageErrors:     writerStats["write_errors"].(int64),
-		AvgDecodeLatencyMs: workerStats["avg_decode_time_ms"].(float64),
+		MessagesReceived:    consumerStats.MessagesReceived,
+		MessagesDecoded:     consumerStats.MessagesDecoded,
+		MessagesFailed:      consumerStats.MessagesFailed,
+		MessagesStored:      writerStats["rows_written"].(int64),
+		BytesReceived:       consumerStats.BytesReceived,
+		DecodeErrors:        consumerStats.MessagesFailed,
+		StorageErrors:       writerStats["write_errors"].(int64),
+		AvgDecodeLatencyMs:  workerStats["avg_decode_time_ms"].(float64),
 		AvgStorageLatencyMs: workerStats["avg_store_time_ms"].(float64),
-		BufferUtilization:  float64(len(s.workerPool.TaskChan())) / float64(s.config.Worker.BufferSize),
-		ActiveWorkers:      s.config.Worker.NumWorkers,
-		LastMessageAt:      consumerStats.LastMessageAt,
+		BufferUtilization:   float64(len(s.workerPool.TaskChan())) / float64(s.config.Worker.BufferSize),
+		ActiveWorkers:       s.config.Worker.NumWorkers,
+		LastMessageAt:       consumerStats.LastMessageAt,
 	}
 
 	// Log metrics
@@ -221,9 +221,9 @@ func (s *IngestionService) HealthCheck() map[string]interface{} {
 	}
 
 	return map[string]interface{}{
-		"healthy":      healthy,
-		"components":   components,
-		"timestamp":    time.Now().UTC(),
+		"healthy":    healthy,
+		"components": components,
+		"timestamp":  time.Now().UTC(),
 	}
 }
 

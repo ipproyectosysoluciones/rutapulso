@@ -306,30 +306,30 @@ type UpdateOdometerRequest struct {
 
 // VehicleResponse represents the HTTP response for a vehicle
 type VehicleResponse struct {
-	ID                   uuid.UUID  `json:"id"`
-	TenantID             uuid.UUID  `json:"tenant_id"`
-	FleetID              *uuid.UUID `json:"fleet_id,omitempty"`
-	VIN                  string     `json:"vin"`
-	LicensePlate         string     `json:"license_plate"`
-	LicensePlateCountry  string     `json:"license_plate_country"`
-	VehicleType          string     `json:"vehicle_type"`
-	Brand                string     `json:"brand"`
-	Model                string     `json:"model"`
-	Year                 int        `json:"year"`
-	Engine               string     `json:"engine,omitempty"`
-	Transmission         string     `json:"transmission,omitempty"`
-	TareWeight           int64      `json:"tare_weight,omitempty"`
-	PayloadCapacity      int64      `json:"payload_capacity,omitempty"`
-	AxleConfig           string     `json:"axle_config,omitempty"`
-	FuelType             string     `json:"fuel_type,omitempty"`
-	Color                string     `json:"color,omitempty"`
-	Status               string     `json:"status"`
-	Odometer             int64      `json:"odometer"`
-	EngineHours          int64      `json:"engine_hours,omitempty"`
-	Notes                string     `json:"notes,omitempty"`
-	CreatedAt            string     `json:"created_at"`
-	UpdatedAt            string     `json:"updated_at"`
-	DeletedAt            *string    `json:"deleted_at,omitempty"`
+	ID                  uuid.UUID  `json:"id"`
+	TenantID            uuid.UUID  `json:"tenant_id"`
+	FleetID             *uuid.UUID `json:"fleet_id,omitempty"`
+	VIN                 string     `json:"vin"`
+	LicensePlate        string     `json:"license_plate"`
+	LicensePlateCountry string     `json:"license_plate_country"`
+	VehicleType         string     `json:"vehicle_type"`
+	Brand               string     `json:"brand"`
+	Model               string     `json:"model"`
+	Year                int        `json:"year"`
+	Engine              string     `json:"engine,omitempty"`
+	Transmission        string     `json:"transmission,omitempty"`
+	TareWeight          int64      `json:"tare_weight,omitempty"`
+	PayloadCapacity     int64      `json:"payload_capacity,omitempty"`
+	AxleConfig          string     `json:"axle_config,omitempty"`
+	FuelType            string     `json:"fuel_type,omitempty"`
+	Color               string     `json:"color,omitempty"`
+	Status              string     `json:"status"`
+	Odometer            int64      `json:"odometer"`
+	EngineHours         int64      `json:"engine_hours,omitempty"`
+	Notes               string     `json:"notes,omitempty"`
+	CreatedAt           string     `json:"created_at"`
+	UpdatedAt           string     `json:"updated_at"`
+	DeletedAt           *string    `json:"deleted_at,omitempty"`
 }
 
 // OdometerReadingResponse represents the HTTP response for an odometer reading

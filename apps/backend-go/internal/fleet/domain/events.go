@@ -15,30 +15,30 @@ import (
 type VehicleEventType string
 
 const (
-	VehicleEventCreated        VehicleEventType = "vehicle.created"
-	VehicleEventUpdated        VehicleEventType = "vehicle.updated"
-	VehicleEventStatusChanged  VehicleEventType = "vehicle.status_changed"
-	VehicleEventAssigned       VehicleEventType = "vehicle.assigned"
-	VehicleEventUnassigned     VehicleEventType = "vehicle.unassigned"
-	VehicleEventOdometerUpdated VehicleEventType = "vehicle.odometer_updated"
-	VehicleEventDocumentAdded  VehicleEventType = "vehicle.document_added"
-	VehicleEventDocumentRemoved VehicleEventType = "vehicle.document_removed"
+	VehicleEventCreated          VehicleEventType = "vehicle.created"
+	VehicleEventUpdated          VehicleEventType = "vehicle.updated"
+	VehicleEventStatusChanged    VehicleEventType = "vehicle.status_changed"
+	VehicleEventAssigned         VehicleEventType = "vehicle.assigned"
+	VehicleEventUnassigned       VehicleEventType = "vehicle.unassigned"
+	VehicleEventOdometerUpdated  VehicleEventType = "vehicle.odometer_updated"
+	VehicleEventDocumentAdded    VehicleEventType = "vehicle.document_added"
+	VehicleEventDocumentRemoved  VehicleEventType = "vehicle.document_removed"
 	VehicleEventDocumentExpiring VehicleEventType = "vehicle.document_expiring"
-	VehicleEventDocumentExpired VehicleEventType = "vehicle.document_expired"
-	VehicleEventMaintenanceDue VehicleEventType = "vehicle.maintenance_due"
-	VehicleEventDeleted        VehicleEventType = "vehicle.deleted"
+	VehicleEventDocumentExpired  VehicleEventType = "vehicle.document_expired"
+	VehicleEventMaintenanceDue   VehicleEventType = "vehicle.maintenance_due"
+	VehicleEventDeleted          VehicleEventType = "vehicle.deleted"
 )
 
 // VehicleEvent represents a domain event for vehicle lifecycle
 type VehicleEvent struct {
-	EventID     uuid.UUID              `json:"event_id"`
-	EventType   VehicleEventType       `json:"event_type"`
-	TenantID    uuid.UUID              `json:"tenant_id"`
-	VehicleID   uuid.UUID              `json:"vehicle_id"`
-	Timestamp   time.Time              `json:"timestamp"`
-	Payload     map[string]interface{} `json:"payload"`
-	CorrelationID string              `json:"correlation_id,omitempty"`
-	CausationID   string              `json:"causation_id,omitempty"`
+	EventID       uuid.UUID              `json:"event_id"`
+	EventType     VehicleEventType       `json:"event_type"`
+	TenantID      uuid.UUID              `json:"tenant_id"`
+	VehicleID     uuid.UUID              `json:"vehicle_id"`
+	Timestamp     time.Time              `json:"timestamp"`
+	Payload       map[string]interface{} `json:"payload"`
+	CorrelationID string                 `json:"correlation_id,omitempty"`
+	CausationID   string                 `json:"causation_id,omitempty"`
 }
 
 // NewVehicleEvent creates a new vehicle domain event
@@ -72,13 +72,13 @@ func (e *VehicleEvent) ToSharedEvent() (*shared.Event, error) {
 // NewVehicleCreatedEvent creates a vehicle created event
 func NewVehicleCreatedEvent(tenantID, vehicleID uuid.UUID, vehicle *Vehicle) *VehicleEvent {
 	return NewVehicleEvent(VehicleEventCreated, tenantID, vehicleID, map[string]interface{}{
-		"vin":            vehicle.VIN.String(),
-		"license_plate":  vehicle.LicensePlate.String(),
-		"vehicle_type":   vehicle.VehicleType.String(),
-		"brand":          vehicle.Brand,
-		"model":          vehicle.Model,
-		"year":           vehicle.Year,
-		"status":         vehicle.Status.String(),
+		"vin":           vehicle.VIN.String(),
+		"license_plate": vehicle.LicensePlate.String(),
+		"vehicle_type":  vehicle.VehicleType.String(),
+		"brand":         vehicle.Brand,
+		"model":         vehicle.Model,
+		"year":          vehicle.Year,
+		"status":        vehicle.Status.String(),
 	})
 }
 
@@ -111,17 +111,17 @@ func NewVehicleUnassignedEvent(tenantID, vehicleID, driverID uuid.UUID) *Vehicle
 // NewVehicleOdometerUpdatedEvent creates an odometer updated event
 func NewVehicleOdometerUpdatedEvent(tenantID, vehicleID uuid.UUID, oldOdometer, newOdometer int64, source string) *VehicleEvent {
 	return NewVehicleEvent(VehicleEventOdometerUpdated, tenantID, vehicleID, map[string]interface{}{
-		"old_odometer":  oldOdometer,
-		"new_odometer":  newOdometer,
-		"distance":      newOdometer - oldOdometer,
-		"source":        source,
+		"old_odometer": oldOdometer,
+		"new_odometer": newOdometer,
+		"distance":     newOdometer - oldOdometer,
+		"source":       source,
 	})
 }
 
 // NewVehicleDocumentAddedEvent creates a document added event
 func NewVehicleDocumentAddedEvent(tenantID, vehicleID, documentID uuid.UUID, docType DocumentType, expiryDate time.Time) *VehicleEvent {
 	return NewVehicleEvent(VehicleEventDocumentAdded, tenantID, vehicleID, map[string]interface{}{
-		"document_id":  documentID,
+		"document_id":   documentID,
 		"document_type": string(docType),
 		"expiry_date":   expiryDate,
 	})
@@ -175,24 +175,24 @@ const (
 )
 
 type DriverEvent struct {
-	EventID      uuid.UUID              `json:"event_id"`
-	EventType    DriverEventType        `json:"event_type"`
-	TenantID     uuid.UUID              `json:"tenant_id"`
-	DriverID     uuid.UUID              `json:"driver_id"`
-	Timestamp    time.Time              `json:"timestamp"`
-	Payload      map[string]interface{} `json:"payload"`
-	CorrelationID string               `json:"correlation_id,omitempty"`
-	CausationID    string               `json:"causation_id,omitempty"`
+	EventID       uuid.UUID              `json:"event_id"`
+	EventType     DriverEventType        `json:"event_type"`
+	TenantID      uuid.UUID              `json:"tenant_id"`
+	DriverID      uuid.UUID              `json:"driver_id"`
+	Timestamp     time.Time              `json:"timestamp"`
+	Payload       map[string]interface{} `json:"payload"`
+	CorrelationID string                 `json:"correlation_id,omitempty"`
+	CausationID   string                 `json:"causation_id,omitempty"`
 }
 
 func NewDriverEvent(eventType DriverEventType, tenantID, driverID uuid.UUID, payload map[string]interface{}) *DriverEvent {
 	return &DriverEvent{
-		EventID:    uuid.New(),
-		EventType:  eventType,
-		TenantID:   tenantID,
-		DriverID:   driverID,
-		Timestamp:  time.Now().UTC(),
-		Payload:    payload,
+		EventID:   uuid.New(),
+		EventType: eventType,
+		TenantID:  tenantID,
+		DriverID:  driverID,
+		Timestamp: time.Now().UTC(),
+		Payload:   payload,
 	}
 }
 
@@ -211,11 +211,11 @@ func (e *DriverEvent) ToSharedEvent() (*shared.Event, error) {
 // NewDriverCreatedEvent creates a driver created event
 func NewDriverCreatedEvent(tenantID, driverID uuid.UUID, driver *Driver) *DriverEvent {
 	return NewDriverEvent(DriverEventCreated, tenantID, driverID, map[string]interface{}{
-		"first_name": driver.FirstName,
-		"last_name":  driver.LastName,
-		"email":      driver.Email,
-		"phone":      driver.Phone,
-		"license_type": string(driver.License.Type),
+		"first_name":     driver.FirstName,
+		"last_name":      driver.LastName,
+		"email":          driver.Email,
+		"phone":          driver.Phone,
+		"license_type":   string(driver.License.Type),
 		"license_expiry": driver.License.ExpiryDate,
 	})
 }
@@ -231,9 +231,9 @@ func NewDriverStatusChangedEvent(tenantID, driverID uuid.UUID, oldStatus, newSta
 // NewDriverLicenseUpdatedEvent creates a driver license updated event
 func NewDriverLicenseUpdatedEvent(tenantID, driverID uuid.UUID, oldExpiry, newExpiry time.Time, licenseType LicenseType) *DriverEvent {
 	return NewDriverEvent(DriverEventLicenseUpdated, tenantID, driverID, map[string]interface{}{
-		"old_expiry":    oldExpiry,
-		"new_expiry":    newExpiry,
-		"license_type":  string(licenseType),
+		"old_expiry":   oldExpiry,
+		"new_expiry":   newExpiry,
+		"license_type": string(licenseType),
 	})
 }
 
@@ -244,32 +244,32 @@ func NewDriverLicenseUpdatedEvent(tenantID, driverID uuid.UUID, oldExpiry, newEx
 type FleetEventType string
 
 const (
-	FleetEventCreated    FleetEventType = "fleet.created"
-	FleetEventUpdated    FleetEventType = "fleet.updated"
-	FleetEventDeleted    FleetEventType = "fleet.deleted"
+	FleetEventCreated        FleetEventType = "fleet.created"
+	FleetEventUpdated        FleetEventType = "fleet.updated"
+	FleetEventDeleted        FleetEventType = "fleet.deleted"
 	FleetEventVehicleAdded   FleetEventType = "fleet.vehicle_added"
 	FleetEventVehicleRemoved FleetEventType = "fleet.vehicle_removed"
 )
 
 type FleetEvent struct {
-	EventID      uuid.UUID              `json:"event_id"`
-	EventType    FleetEventType         `json:"event_type"`
-	TenantID     uuid.UUID              `json:"tenant_id"`
-	FleetID      uuid.UUID              `json:"fleet_id"`
-	Timestamp    time.Time              `json:"timestamp"`
-	Payload      map[string]interface{} `json:"payload"`
-	CorrelationID string               `json:"correlation_id,omitempty"`
-	CausationID    string               `json:"causation_id,omitempty"`
+	EventID       uuid.UUID              `json:"event_id"`
+	EventType     FleetEventType         `json:"event_type"`
+	TenantID      uuid.UUID              `json:"tenant_id"`
+	FleetID       uuid.UUID              `json:"fleet_id"`
+	Timestamp     time.Time              `json:"timestamp"`
+	Payload       map[string]interface{} `json:"payload"`
+	CorrelationID string                 `json:"correlation_id,omitempty"`
+	CausationID   string                 `json:"causation_id,omitempty"`
 }
 
 func NewFleetEvent(eventType FleetEventType, tenantID, fleetID uuid.UUID, payload map[string]interface{}) *FleetEvent {
 	return &FleetEvent{
-		EventID:    uuid.New(),
-		EventType:  eventType,
-		TenantID:   tenantID,
-		FleetID:    fleetID,
-		Timestamp:  time.Now().UTC(),
-		Payload:    payload,
+		EventID:   uuid.New(),
+		EventType: eventType,
+		TenantID:  tenantID,
+		FleetID:   fleetID,
+		Timestamp: time.Now().UTC(),
+		Payload:   payload,
 	}
 }
 
@@ -288,9 +288,9 @@ func (e *FleetEvent) ToSharedEvent() (*shared.Event, error) {
 // NewFleetCreatedEvent creates a fleet created event
 func NewFleetCreatedEvent(tenantID, fleetID uuid.UUID, fleet *Fleet) *FleetEvent {
 	return NewFleetEvent(FleetEventCreated, tenantID, fleetID, map[string]interface{}{
-		"name":     fleet.Name,
-		"code":     fleet.Code,
-		"country":  fleet.Country,
+		"name":    fleet.Name,
+		"code":    fleet.Code,
+		"country": fleet.Country,
 	})
 }
 

@@ -5,12 +5,12 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/shopspring/decimal"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/domain"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/infrastructure/sqlc"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/interfaces"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/infrastructure/sqlc"
+	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/shopspring/decimal"
 )
 
 type StockLevelRepository struct {
@@ -23,9 +23,9 @@ func NewStockLevelRepository(queries *sqlc.Queries) *StockLevelRepository {
 
 func (r *StockLevelRepository) Get(ctx context.Context, tenantID string, partID domain.PartID, warehouseID domain.WarehouseID) (*domain.StockLevel, error) {
 	row, err := r.queries.GetStockLevel(ctx, sqlc.GetStockLevelParams{
-		TenantID:    tenantID,
-		PartID:      partID.UUID(),
-		WarehouseID: warehouseID.UUID(),
+		TenantID:     tenantID,
+		PartID:       partID.UUID(),
+		WarehouseID:  warehouseID.UUID(),
 		LocationCode: "DEFAULT",
 	})
 	if err != nil {
@@ -48,19 +48,19 @@ func (r *StockLevelRepository) GetByLocation(ctx context.Context, tenantID strin
 
 func (r *StockLevelRepository) Upsert(ctx context.Context, level *domain.StockLevel) error {
 	_, err := r.queries.UpsertStockLevel(ctx, sqlc.UpsertStockLevelParams{
-		ID:              uuid.New(),
-		TenantID:        level.TenantID,
-		PartID:          level.PartID.UUID(),
-		WarehouseID:     level.WarehouseID.UUID(),
-		LocationCode:    level.LocationCode.String(),
-		QuantityOnHand:  DecimalToNumeric(level.QuantityOnHand.Value()),
+		ID:               uuid.New(),
+		TenantID:         level.TenantID,
+		PartID:           level.PartID.UUID(),
+		WarehouseID:      level.WarehouseID.UUID(),
+		LocationCode:     level.LocationCode.String(),
+		QuantityOnHand:   DecimalToNumeric(level.QuantityOnHand.Value()),
 		QuantityReserved: DecimalToNumeric(level.QuantityReserved.Value()),
-		MinLevel:        DecimalToNumeric(level.MinLevel.Value()),
-		MaxLevel:        DecimalToNumeric(level.MaxLevel.Value()),
-		LastCountedAt:   NullTimeToPgTimestamptz(level.LastCountedAt),
-		LastMovementAt:  NullTimeToPgTimestamptz(level.LastMovementAt),
-		CreatedAt:       level.CreatedAt,
-		UpdatedAt:       level.UpdatedAt,
+		MinLevel:         DecimalToNumeric(level.MinLevel.Value()),
+		MaxLevel:         DecimalToNumeric(level.MaxLevel.Value()),
+		LastCountedAt:    NullTimeToPgTimestamptz(level.LastCountedAt),
+		LastMovementAt:   NullTimeToPgTimestamptz(level.LastMovementAt),
+		CreatedAt:        level.CreatedAt,
+		UpdatedAt:        level.UpdatedAt,
 	})
 	return err
 }

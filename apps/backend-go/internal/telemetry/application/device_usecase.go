@@ -8,17 +8,17 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/domain"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/interfaces"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
 )
 
 // DeviceUseCase handles device business logic
 type DeviceUseCase struct {
-	repo         interfaces.DeviceRepository
-	readingRepo  interfaces.TelemetryReadingRepository
-	geofenceRepo interfaces.GeofenceRepository
-	alertRepo    interfaces.AlertRepository
+	repo           interfaces.DeviceRepository
+	readingRepo    interfaces.TelemetryReadingRepository
+	geofenceRepo   interfaces.GeofenceRepository
+	alertRepo      interfaces.AlertRepository
 	eventPublisher interfaces.EventPublisher
 }
 
@@ -31,10 +31,10 @@ func NewDeviceUseCase(
 	eventPublisher interfaces.EventPublisher,
 ) *DeviceUseCase {
 	return &DeviceUseCase{
-		repo:         repo,
-		readingRepo:  readingRepo,
-		geofenceRepo: geofenceRepo,
-		alertRepo:    alertRepo,
+		repo:           repo,
+		readingRepo:    readingRepo,
+		geofenceRepo:   geofenceRepo,
+		alertRepo:      alertRepo,
 		eventPublisher: eventPublisher,
 	}
 }
@@ -250,7 +250,7 @@ func (uc *DeviceUseCase) UpdateFirmware(ctx context.Context, id uuid.UUID, versi
 	// Publish event
 	if uc.eventPublisher != nil {
 		uc.eventPublisher.Publish(ctx, "telemetry.device.firmware_updated", map[string]interface{}{
-			"device_id":      id,
+			"device_id":        id,
 			"firmware_version": version,
 		})
 	}
@@ -506,10 +506,10 @@ func (uc *DeviceUseCase) processDTC(ctx context.Context, device *domain.Device, 
 	// Publish event
 	if uc.eventPublisher != nil {
 		uc.eventPublisher.Publish(ctx, "telemetry.dtc.received", map[string]interface{}{
-			"device_id":   device.ID,
-			"vehicle_id":  device.VehicleID,
-			"dtc_code":    reading.StringValue,
-			"timestamp":   reading.Timestamp,
+			"device_id":  device.ID,
+			"vehicle_id": device.VehicleID,
+			"dtc_code":   reading.StringValue,
+			"timestamp":  reading.Timestamp,
 		})
 	}
 }
@@ -553,28 +553,28 @@ func (uc *DeviceUseCase) processHarshEvent(ctx context.Context, device *domain.D
 	// Publish event
 	if uc.eventPublisher != nil {
 		uc.eventPublisher.Publish(ctx, "telemetry.harsh_event.detected", map[string]interface{}{
-			"device_id":   device.ID,
-			"vehicle_id":  device.VehicleID,
-			"event_type":  reading.StringValue,
-			"value":       reading.Value,
-			"severity":    severity.String(),
-			"timestamp":   reading.Timestamp,
+			"device_id":  device.ID,
+			"vehicle_id": device.VehicleID,
+			"event_type": reading.StringValue,
+			"value":      reading.Value,
+			"severity":   severity.String(),
+			"timestamp":  reading.Timestamp,
 		})
 	}
 }
 
 // Input types
 type CreateDeviceInput struct {
-	TenantID   uuid.UUID
-	DeviceID   domain.DeviceID
-	Name       string
+	TenantID    uuid.UUID
+	DeviceID    domain.DeviceID
+	Name        string
 	Description string
-	Type       string
-	Protocol   string
-	FleetID    *uuid.UUID
-	IMEI       string
-	ICCID      string
-	Config     map[string]interface{}
+	Type        string
+	Protocol    string
+	FleetID     *uuid.UUID
+	IMEI        string
+	ICCID       string
+	Config      map[string]interface{}
 }
 
 type UpdateDeviceInput struct {
@@ -588,11 +588,11 @@ type UpdateDeviceInput struct {
 }
 
 type ProcessReadingInput struct {
-	TenantID     uuid.UUID
-	DeviceID     domain.DeviceID
-	ReadingType  domain.ReadingType
-	Value        float64
-	StringValue  string
-	Location     *domain.GPSLocation
-	Timestamp    time.Time
+	TenantID    uuid.UUID
+	DeviceID    domain.DeviceID
+	ReadingType domain.ReadingType
+	Value       float64
+	StringValue string
+	Location    *domain.GPSLocation
+	Timestamp   time.Time
 }

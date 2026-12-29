@@ -14,30 +14,30 @@ import (
 // =============================================================================
 
 type Device struct {
-	ID              uuid.UUID  `json:"id"`
-	TenantID        uuid.UUID  `json:"tenant_id"`
-	FleetID         *uuid.UUID `json:"fleet_id,omitempty"`
-	VehicleID       *uuid.UUID `json:"vehicle_id,omitempty"`
-	DeviceID        DeviceID   `json:"device_id"`
-	Name            string     `json:"name"`
-	Description     string     `json:"description,omitempty"`
-	Type            DeviceType `json:"type"`
-	Protocol        string     `json:"protocol"` // OBDII, J1939, MQTT, etc.
-	Status          DeviceStatus `json:"status"`
-	IMEI            string     `json:"imei,omitempty"`
-	ICCID           string     `json:"iccid,omitempty"`
-	FirmwareVersion string     `json:"firmware_version,omitempty"`
-	HardwareVersion string     `json:"hardware_version,omitempty"`
+	ID              uuid.UUID       `json:"id"`
+	TenantID        uuid.UUID       `json:"tenant_id"`
+	FleetID         *uuid.UUID      `json:"fleet_id,omitempty"`
+	VehicleID       *uuid.UUID      `json:"vehicle_id,omitempty"`
+	DeviceID        DeviceID        `json:"device_id"`
+	Name            string          `json:"name"`
+	Description     string          `json:"description,omitempty"`
+	Type            DeviceType      `json:"type"`
+	Protocol        string          `json:"protocol"` // OBDII, J1939, MQTT, etc.
+	Status          DeviceStatus    `json:"status"`
+	IMEI            string          `json:"imei,omitempty"`
+	ICCID           string          `json:"iccid,omitempty"`
+	FirmwareVersion string          `json:"firmware_version,omitempty"`
+	HardwareVersion string          `json:"hardware_version,omitempty"`
 	Config          json.RawMessage `json:"config,omitempty"` // protocol-specific config
-	LastSeenAt      *time.Time `json:"last_seen_at,omitempty"`
-	LastLocation    *GPSLocation `json:"last_location,omitempty"`
-	LastReadingAt   *time.Time `json:"last_reading_at,omitempty"`
-	TotalReadings   int64      `json:"total_readings"`
-	ErrorCount      int64      `json:"error_count"`
-	LastError       string     `json:"last_error,omitempty"`
-	CreatedAt       time.Time  `json:"created_at"`
-	UpdatedAt       time.Time  `json:"updated_at"`
-	DeletedAt       *time.Time `json:"deleted_at,omitempty"`
+	LastSeenAt      *time.Time      `json:"last_seen_at,omitempty"`
+	LastLocation    *GPSLocation    `json:"last_location,omitempty"`
+	LastReadingAt   *time.Time      `json:"last_reading_at,omitempty"`
+	TotalReadings   int64           `json:"total_readings"`
+	ErrorCount      int64           `json:"error_count"`
+	LastError       string          `json:"last_error,omitempty"`
+	CreatedAt       time.Time       `json:"created_at"`
+	UpdatedAt       time.Time       `json:"updated_at"`
+	DeletedAt       *time.Time      `json:"deleted_at,omitempty"`
 }
 
 func NewDevice(tenantID uuid.UUID, deviceID DeviceID, name string, deviceType DeviceType) (*Device, error) {
@@ -55,18 +55,18 @@ func NewDevice(tenantID uuid.UUID, deviceID DeviceID, name string, deviceType De
 
 	now := time.Now().UTC()
 	return &Device{
-		ID:         uuid.New(),
-		TenantID:   tenantID,
-		DeviceID:   deviceID,
-		Name:       name,
-		Type:       deviceType,
-		Protocol:   deviceType.DefaultProtocol(),
-		Status:     DeviceStatusProvisioning,
-		Config:     json.RawMessage("{}"),
+		ID:            uuid.New(),
+		TenantID:      tenantID,
+		DeviceID:      deviceID,
+		Name:          name,
+		Type:          deviceType,
+		Protocol:      deviceType.DefaultProtocol(),
+		Status:        DeviceStatusProvisioning,
+		Config:        json.RawMessage("{}"),
 		TotalReadings: 0,
-		ErrorCount: 0,
-		CreatedAt:  now,
-		UpdatedAt:  now,
+		ErrorCount:    0,
+		CreatedAt:     now,
+		UpdatedAt:     now,
 	}, nil
 }
 
@@ -150,22 +150,22 @@ type Geofence struct {
 	Description string       `json:"description,omitempty"`
 	Type        GeofenceType `json:"type"`
 	// Circle: center + radius
-	Center     *GPSLocation `json:"center,omitempty"`
-	Radius     float64      `json:"radius,omitempty"` // meters
+	Center *GPSLocation `json:"center,omitempty"`
+	Radius float64      `json:"radius,omitempty"` // meters
 	// Polygon: vertices
-	Vertices   []GPSLocation `json:"vertices,omitempty"`
+	Vertices []GPSLocation `json:"vertices,omitempty"`
 	// Corridor: route + buffer
-	RouteID    *uuid.UUID `json:"route_id,omitempty"`
-	Buffer     float64    `json:"buffer,omitempty"` // meters
+	RouteID *uuid.UUID `json:"route_id,omitempty"`
+	Buffer  float64    `json:"buffer,omitempty"` // meters
 	// Common
-	SpeedLimit  *float64 `json:"speed_limit,omitempty"` // km/h
-	IsActive    bool     `json:"is_active"`
-	EventTypes  []GeofenceEvent `json:"event_types"` // ENTER, EXIT, DWELL, SPEEDING
-	DwellTime   int      `json:"dwell_time,omitempty"` // seconds for DWELL event
-	Metadata    map[string]string `json:"metadata,omitempty"`
-	CreatedAt   time.Time `json:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at"`
-	DeletedAt   *time.Time `json:"deleted_at,omitempty"`
+	SpeedLimit *float64          `json:"speed_limit,omitempty"` // km/h
+	IsActive   bool              `json:"is_active"`
+	EventTypes []GeofenceEvent   `json:"event_types"`          // ENTER, EXIT, DWELL, SPEEDING
+	DwellTime  int               `json:"dwell_time,omitempty"` // seconds for DWELL event
+	Metadata   map[string]string `json:"metadata,omitempty"`
+	CreatedAt  time.Time         `json:"created_at"`
+	UpdatedAt  time.Time         `json:"updated_at"`
+	DeletedAt  *time.Time        `json:"deleted_at,omitempty"`
 }
 
 func NewGeofence(tenantID uuid.UUID, name string, geofenceType GeofenceType) (*Geofence, error) {
@@ -179,14 +179,14 @@ func NewGeofence(tenantID uuid.UUID, name string, geofenceType GeofenceType) (*G
 
 	now := time.Now().UTC()
 	return &Geofence{
-		ID:          uuid.New(),
-		TenantID:    tenantID,
-		Name:        name,
-		Type:        geofenceType,
-		IsActive:    true,
-		EventTypes:  []GeofenceEvent{GeofenceEventEnter, GeofenceEventExit},
-		CreatedAt:   now,
-		UpdatedAt:   now,
+		ID:         uuid.New(),
+		TenantID:   tenantID,
+		Name:       name,
+		Type:       geofenceType,
+		IsActive:   true,
+		EventTypes: []GeofenceEvent{GeofenceEventEnter, GeofenceEventExit},
+		CreatedAt:  now,
+		UpdatedAt:  now,
 	}, nil
 }
 
@@ -345,18 +345,18 @@ func pointInPolygon(point GPSLocation, vertices []GPSLocation) bool {
 // =============================================================================
 
 type Route struct {
-	ID          uuid.UUID   `json:"id"`
-	TenantID    uuid.UUID   `json:"tenant_id"`
-	FleetID     *uuid.UUID  `json:"fleet_id,omitempty"`
-	Name        string      `json:"name"`
-	Description string      `json:"description,omitempty"`
-	Waypoints   []GPSLocation `json:"waypoints"` // ordered waypoints
-	TotalDistance float64   `json:"total_distance"` // meters
-	EstimatedDuration int   `json:"estimated_duration"` // seconds
-	IsActive    bool        `json:"is_active"`
-	CreatedAt   time.Time   `json:"created_at"`
-	UpdatedAt   time.Time   `json:"updated_at"`
-	DeletedAt   *time.Time  `json:"deleted_at,omitempty"`
+	ID                uuid.UUID     `json:"id"`
+	TenantID          uuid.UUID     `json:"tenant_id"`
+	FleetID           *uuid.UUID    `json:"fleet_id,omitempty"`
+	Name              string        `json:"name"`
+	Description       string        `json:"description,omitempty"`
+	Waypoints         []GPSLocation `json:"waypoints"`          // ordered waypoints
+	TotalDistance     float64       `json:"total_distance"`     // meters
+	EstimatedDuration int           `json:"estimated_duration"` // seconds
+	IsActive          bool          `json:"is_active"`
+	CreatedAt         time.Time     `json:"created_at"`
+	UpdatedAt         time.Time     `json:"updated_at"`
+	DeletedAt         *time.Time    `json:"deleted_at,omitempty"`
 }
 
 func NewRoute(tenantID uuid.UUID, name string, waypoints []GPSLocation) (*Route, error) {
@@ -400,34 +400,34 @@ func (r *Route) SoftDelete() {
 type TripStatus string
 
 const (
-	TripStatusPlanned   TripStatus = "PLANNED"
+	TripStatusPlanned    TripStatus = "PLANNED"
 	TripStatusInProgress TripStatus = "IN_PROGRESS"
-	TripStatusCompleted TripStatus = "COMPLETED"
-	TripStatusCancelled TripStatus = "CANCELLED"
+	TripStatusCompleted  TripStatus = "COMPLETED"
+	TripStatusCancelled  TripStatus = "CANCELLED"
 )
 
 type Trip struct {
-	ID              uuid.UUID   `json:"id"`
-	TenantID        uuid.UUID   `json:"tenant_id"`
-	VehicleID       uuid.UUID   `json:"vehicle_id"`
-	DriverID        *uuid.UUID  `json:"driver_id,omitempty"`
-	RouteID         *uuid.UUID  `json:"route_id,omitempty"`
-	Name            string      `json:"name"`
-	Status          TripStatus  `json:"status"`
-	StartLocation   GPSLocation `json:"start_location"`
-	EndLocation     *GPSLocation `json:"end_location,omitempty"`
-	StartTime       time.Time   `json:"start_time"`
-	EndTime         *time.Time  `json:"end_time,omitempty"`
-	Distance        float64     `json:"distance"` // meters
-	Duration        int64       `json:"duration"` // seconds
-	AvgSpeed        float64     `json:"avg_speed"` // km/h
-	MaxSpeed        float64     `json:"max_speed"` // km/h
-	FuelConsumed    float64     `json:"fuel_consumed"` // liters
-	IdleTime        int64       `json:"idle_time"` // seconds
-	HarshEvents     int         `json:"harsh_events_count"`
-	CreatedAt       time.Time   `json:"created_at"`
-	UpdatedAt       time.Time   `json:"updated_at"`
-	DeletedAt       *time.Time  `json:"deleted_at,omitempty"`
+	ID            uuid.UUID    `json:"id"`
+	TenantID      uuid.UUID    `json:"tenant_id"`
+	VehicleID     uuid.UUID    `json:"vehicle_id"`
+	DriverID      *uuid.UUID   `json:"driver_id,omitempty"`
+	RouteID       *uuid.UUID   `json:"route_id,omitempty"`
+	Name          string       `json:"name"`
+	Status        TripStatus   `json:"status"`
+	StartLocation GPSLocation  `json:"start_location"`
+	EndLocation   *GPSLocation `json:"end_location,omitempty"`
+	StartTime     time.Time    `json:"start_time"`
+	EndTime       *time.Time   `json:"end_time,omitempty"`
+	Distance      float64      `json:"distance"`      // meters
+	Duration      int64        `json:"duration"`      // seconds
+	AvgSpeed      float64      `json:"avg_speed"`     // km/h
+	MaxSpeed      float64      `json:"max_speed"`     // km/h
+	FuelConsumed  float64      `json:"fuel_consumed"` // liters
+	IdleTime      int64        `json:"idle_time"`     // seconds
+	HarshEvents   int          `json:"harsh_events_count"`
+	CreatedAt     time.Time    `json:"created_at"`
+	UpdatedAt     time.Time    `json:"updated_at"`
+	DeletedAt     *time.Time   `json:"deleted_at,omitempty"`
 }
 
 func NewTrip(tenantID, vehicleID uuid.UUID, name string, startLocation GPSLocation) (*Trip, error) {
@@ -546,34 +546,34 @@ func (as AlertSeverity) Valid() bool {
 type AlertStatus string
 
 const (
-	AlertStatusActive   AlertStatus = "ACTIVE"
+	AlertStatusActive       AlertStatus = "ACTIVE"
 	AlertStatusAcknowledged AlertStatus = "ACKNOWLEDGED"
-	AlertStatusResolved AlertStatus = "RESOLVED"
-	AlertStatusDismissed AlertStatus = "DISMISSED"
+	AlertStatusResolved     AlertStatus = "RESOLVED"
+	AlertStatusDismissed    AlertStatus = "DISMISSED"
 )
 
 type Alert struct {
-	ID              uuid.UUID      `json:"id"`
-	TenantID        uuid.UUID      `json:"tenant_id"`
-	VehicleID       *uuid.UUID     `json:"vehicle_id,omitempty"`
-	DeviceID        *uuid.UUID     `json:"device_id,omitempty"`
-	GeofenceID      *uuid.UUID     `json:"geofence_id,omitempty"`
-	RouteID         *uuid.UUID     `json:"route_id,omitempty"`
-	Type            string         `json:"type"`          // geofence, harsh_event, dtc, speed, custom
-	SubType         string         `json:"sub_type"`      // enter, exit, hard_braking, dtc_p0300, etc
-	Severity        AlertSeverity  `json:"severity"`
-	Status          AlertStatus    `json:"status"`
-	Title           string         `json:"title"`
-	Message         string         `json:"message"`
-	Location        *GPSLocation   `json:"location,omitempty"`
-	TriggeredAt     time.Time      `json:"triggered_at"`
-	AcknowledgedAt  *time.Time     `json:"acknowledged_at,omitempty"`
-	AcknowledgedBy  *uuid.UUID     `json:"acknowledged_by,omitempty"`
-	ResolvedAt      *time.Time     `json:"resolved_at,omitempty"`
-	ResolvedBy      *uuid.UUID     `json:"resolved_by,omitempty"`
-	Metadata        map[string]string `json:"metadata,omitempty"`
-	CreatedAt       time.Time      `json:"created_at"`
-	UpdatedAt       time.Time      `json:"updated_at"`
+	ID             uuid.UUID         `json:"id"`
+	TenantID       uuid.UUID         `json:"tenant_id"`
+	VehicleID      *uuid.UUID        `json:"vehicle_id,omitempty"`
+	DeviceID       *uuid.UUID        `json:"device_id,omitempty"`
+	GeofenceID     *uuid.UUID        `json:"geofence_id,omitempty"`
+	RouteID        *uuid.UUID        `json:"route_id,omitempty"`
+	Type           string            `json:"type"`     // geofence, harsh_event, dtc, speed, custom
+	SubType        string            `json:"sub_type"` // enter, exit, hard_braking, dtc_p0300, etc
+	Severity       AlertSeverity     `json:"severity"`
+	Status         AlertStatus       `json:"status"`
+	Title          string            `json:"title"`
+	Message        string            `json:"message"`
+	Location       *GPSLocation      `json:"location,omitempty"`
+	TriggeredAt    time.Time         `json:"triggered_at"`
+	AcknowledgedAt *time.Time        `json:"acknowledged_at,omitempty"`
+	AcknowledgedBy *uuid.UUID        `json:"acknowledged_by,omitempty"`
+	ResolvedAt     *time.Time        `json:"resolved_at,omitempty"`
+	ResolvedBy     *uuid.UUID        `json:"resolved_by,omitempty"`
+	Metadata       map[string]string `json:"metadata,omitempty"`
+	CreatedAt      time.Time         `json:"created_at"`
+	UpdatedAt      time.Time         `json:"updated_at"`
 }
 
 func NewAlert(
@@ -648,46 +648,46 @@ func (a *Alert) IsActive() bool {
 // =============================================================================
 
 type DrivingScore struct {
-	ID              uuid.UUID `json:"id"`
-	TenantID        uuid.UUID `json:"tenant_id"`
-	VehicleID       uuid.UUID `json:"vehicle_id"`
-	DriverID        *uuid.UUID `json:"driver_id,omitempty"`
-	PeriodStart     time.Time `json:"period_start"`
-	PeriodEnd       time.Time `json:"period_end"`
-	OverallScore    float64   `json:"overall_score"` // 0-100
-	SpeedScore      float64   `json:"speed_score"`
-	BrakingScore    float64   `json:"braking_score"`
-	AccelerationScore float64 `json:"acceleration_score"`
-	CorneringScore  float64   `json:"cornering_score"`
-	IdleScore       float64   `json:"idle_score"`
-	TotalDistance   float64   `json:"total_distance"` // km
-	TotalTrips      int       `json:"total_trips"`
-	TotalDuration   int64     `json:"total_duration"` // seconds
-	HarshBrakingCount int     `json:"harsh_braking_count"`
-	HarshAccelCount int       `json:"harsh_accel_count"`
-	HarshCornerCount int      `json:"harsh_corner_count"`
-	SpeedingCount   int       `json:"speeding_count"`
-	IdleTime        int64     `json:"idle_time"` // seconds
-	CreatedAt       time.Time `json:"created_at"`
-	UpdatedAt       time.Time `json:"updated_at"`
+	ID                uuid.UUID  `json:"id"`
+	TenantID          uuid.UUID  `json:"tenant_id"`
+	VehicleID         uuid.UUID  `json:"vehicle_id"`
+	DriverID          *uuid.UUID `json:"driver_id,omitempty"`
+	PeriodStart       time.Time  `json:"period_start"`
+	PeriodEnd         time.Time  `json:"period_end"`
+	OverallScore      float64    `json:"overall_score"` // 0-100
+	SpeedScore        float64    `json:"speed_score"`
+	BrakingScore      float64    `json:"braking_score"`
+	AccelerationScore float64    `json:"acceleration_score"`
+	CorneringScore    float64    `json:"cornering_score"`
+	IdleScore         float64    `json:"idle_score"`
+	TotalDistance     float64    `json:"total_distance"` // km
+	TotalTrips        int        `json:"total_trips"`
+	TotalDuration     int64      `json:"total_duration"` // seconds
+	HarshBrakingCount int        `json:"harsh_braking_count"`
+	HarshAccelCount   int        `json:"harsh_accel_count"`
+	HarshCornerCount  int        `json:"harsh_corner_count"`
+	SpeedingCount     int        `json:"speeding_count"`
+	IdleTime          int64      `json:"idle_time"` // seconds
+	CreatedAt         time.Time  `json:"created_at"`
+	UpdatedAt         time.Time  `json:"updated_at"`
 }
 
 func NewDrivingScore(tenantID, vehicleID uuid.UUID, periodStart, periodEnd time.Time) *DrivingScore {
 	now := time.Now().UTC()
 	return &DrivingScore{
-		ID:          uuid.New(),
-		TenantID:    tenantID,
-		VehicleID:   vehicleID,
-		PeriodStart: periodStart,
-		PeriodEnd:   periodEnd,
-		OverallScore: 100.0,
-		SpeedScore: 100.0,
-		BrakingScore: 100.0,
+		ID:                uuid.New(),
+		TenantID:          tenantID,
+		VehicleID:         vehicleID,
+		PeriodStart:       periodStart,
+		PeriodEnd:         periodEnd,
+		OverallScore:      100.0,
+		SpeedScore:        100.0,
+		BrakingScore:      100.0,
 		AccelerationScore: 100.0,
-		CorneringScore: 100.0,
-		IdleScore: 100.0,
-		CreatedAt:   now,
-		UpdatedAt:   now,
+		CorneringScore:    100.0,
+		IdleScore:         100.0,
+		CreatedAt:         now,
+		UpdatedAt:         now,
 	}
 }
 
@@ -696,14 +696,14 @@ func NewDrivingScore(tenantID, vehicleID uuid.UUID, periodStart, periodEnd time.
 // =============================================================================
 
 type TripStats struct {
-	TotalTrips      int     `json:"total_trips"`
-	TotalDistance   float64 `json:"total_distance"` // km
-	TotalDuration   int64   `json:"total_duration"` // seconds
-	TotalFuel       float64 `json:"total_fuel"`     // liters
-	AvgSpeed        float64 `json:"avg_speed"`
-	MaxSpeed        float64 `json:"max_speed"`
-	TotalIdleTime   int64   `json:"total_idle_time"`
-	TotalHarshEvents int    `json:"total_harsh_events"`
+	TotalTrips       int     `json:"total_trips"`
+	TotalDistance    float64 `json:"total_distance"` // km
+	TotalDuration    int64   `json:"total_duration"` // seconds
+	TotalFuel        float64 `json:"total_fuel"`     // liters
+	AvgSpeed         float64 `json:"avg_speed"`
+	MaxSpeed         float64 `json:"max_speed"`
+	TotalIdleTime    int64   `json:"total_idle_time"`
+	TotalHarshEvents int     `json:"total_harsh_events"`
 }
 
 func (ds *DrivingScore) CalculateOverall() {

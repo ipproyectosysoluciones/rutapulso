@@ -3,8 +3,8 @@ package domain
 import (
 	"time"
 
-	fleetdomain "github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/domain"
 	"github.com/google/uuid"
+	fleetdomain "github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/domain"
 )
 
 // =============================================================================
@@ -12,43 +12,43 @@ import (
 // =============================================================================
 
 type WorkOrder struct {
-	ID                  uuid.UUID         `json:"id"`
-	TenantID            uuid.UUID         `json:"tenant_id"`
-	FleetID             *uuid.UUID        `json:"fleet_id,omitempty"`
-	VehicleID           uuid.UUID         `json:"vehicle_id"`
-	WorkOrderNumber     WorkOrderNumber   `json:"work_order_number"`
-	ScheduleID          *uuid.UUID        `json:"schedule_id,omitempty"` // if generated from schedule
-	Type                MaintenanceType   `json:"type"`
-	Status              MaintenanceStatus `json:"status"`
-	Priority            MaintenancePriority `json:"priority"`
-	Title               string            `json:"title"`
-	Description         string            `json:"description,omitempty"`
-	OdometerAtStart     int64             `json:"odometer_at_start"`
-	EngineHoursAtStart  int64             `json:"engine_hours_at_start"`
-	ScheduledDate       *time.Time        `json:"scheduled_date,omitempty"`
-	StartedAt           *time.Time        `json:"started_at,omitempty"`
-	CompletedAt         *time.Time        `json:"completed_at,omitempty"`
-	EstimatedHours      float64           `json:"estimated_hours"`
-	ActualHours         float64           `json:"actual_hours,omitempty"`
-	EstimatedCost       float64           `json:"estimated_cost,omitempty"` // in tenant currency
-	ActualCost          float64           `json:"actual_cost,omitempty"`
-	ServiceProviderID   *uuid.UUID        `json:"service_provider_id,omitempty"` // external provider
-	AssignedMechanicID  *uuid.UUID        `json:"assigned_mechanic_id,omitempty"`
-	AuthorizedBy        *uuid.UUID        `json:"authorized_by,omitempty"`
-	AuthorizedAt        *time.Time        `json:"authorized_at,omitempty"`
-	InvoiceNumber       string            `json:"invoice_number,omitempty"`
-	InvoiceDate         *time.Time        `json:"invoice_date,omitempty"`
-	WarrantyClaim       bool              `json:"warranty_claim"`
-	Notes               string            `json:"notes,omitempty"`
-	CompletionNotes     string            `json:"completion_notes,omitempty"`
-	CreatedAt           time.Time         `json:"created_at"`
-	UpdatedAt           time.Time         `json:"updated_at"`
-	DeletedAt           *time.Time        `json:"deleted_at,omitempty"`
+	ID                 uuid.UUID           `json:"id"`
+	TenantID           uuid.UUID           `json:"tenant_id"`
+	FleetID            *uuid.UUID          `json:"fleet_id,omitempty"`
+	VehicleID          uuid.UUID           `json:"vehicle_id"`
+	WorkOrderNumber    WorkOrderNumber     `json:"work_order_number"`
+	ScheduleID         *uuid.UUID          `json:"schedule_id,omitempty"` // if generated from schedule
+	Type               MaintenanceType     `json:"type"`
+	Status             MaintenanceStatus   `json:"status"`
+	Priority           MaintenancePriority `json:"priority"`
+	Title              string              `json:"title"`
+	Description        string              `json:"description,omitempty"`
+	OdometerAtStart    int64               `json:"odometer_at_start"`
+	EngineHoursAtStart int64               `json:"engine_hours_at_start"`
+	ScheduledDate      *time.Time          `json:"scheduled_date,omitempty"`
+	StartedAt          *time.Time          `json:"started_at,omitempty"`
+	CompletedAt        *time.Time          `json:"completed_at,omitempty"`
+	EstimatedHours     float64             `json:"estimated_hours"`
+	ActualHours        float64             `json:"actual_hours,omitempty"`
+	EstimatedCost      float64             `json:"estimated_cost,omitempty"` // in tenant currency
+	ActualCost         float64             `json:"actual_cost,omitempty"`
+	ServiceProviderID  *uuid.UUID          `json:"service_provider_id,omitempty"` // external provider
+	AssignedMechanicID *uuid.UUID          `json:"assigned_mechanic_id,omitempty"`
+	AuthorizedBy       *uuid.UUID          `json:"authorized_by,omitempty"`
+	AuthorizedAt       *time.Time          `json:"authorized_at,omitempty"`
+	InvoiceNumber      string              `json:"invoice_number,omitempty"`
+	InvoiceDate        *time.Time          `json:"invoice_date,omitempty"`
+	WarrantyClaim      bool                `json:"warranty_claim"`
+	Notes              string              `json:"notes,omitempty"`
+	CompletionNotes    string              `json:"completion_notes,omitempty"`
+	CreatedAt          time.Time           `json:"created_at"`
+	UpdatedAt          time.Time           `json:"updated_at"`
+	DeletedAt          *time.Time          `json:"deleted_at,omitempty"`
 
 	// Computed fields (not stored)
-	Items               []MaintenanceItem `json:"items,omitempty"`
-	Vehicle             *fleetdomain.Vehicle          `json:"vehicle,omitempty"`
-	ServiceProvider     *ServiceProvider  `json:"service_provider,omitempty"`
+	Items           []MaintenanceItem    `json:"items,omitempty"`
+	Vehicle         *fleetdomain.Vehicle `json:"vehicle,omitempty"`
+	ServiceProvider *ServiceProvider     `json:"service_provider,omitempty"`
 }
 
 // NewWorkOrder creates a new work order
@@ -74,22 +74,22 @@ func NewWorkOrder(
 
 	now := time.Now().UTC()
 	return &WorkOrder{
-		ID:                uuid.New(),
-		TenantID:          tenantID,
-		VehicleID:         vehicleID,
-		WorkOrderNumber:   woNumber,
-		Type:              mType,
-		Status:            MaintenanceStatusScheduled,
-		Priority:          MaintenancePriorityNormal,
-		Title:             title,
-		OdometerAtStart:   odometer,
+		ID:                 uuid.New(),
+		TenantID:           tenantID,
+		VehicleID:          vehicleID,
+		WorkOrderNumber:    woNumber,
+		Type:               mType,
+		Status:             MaintenanceStatusScheduled,
+		Priority:           MaintenancePriorityNormal,
+		Title:              title,
+		OdometerAtStart:    odometer,
 		EngineHoursAtStart: 0,
-		EstimatedHours:    0,
-		EstimatedCost:     0,
-		WarrantyClaim:     false,
-		Items:             []MaintenanceItem{},
-		CreatedAt:         now,
-		UpdatedAt:         now,
+		EstimatedHours:     0,
+		EstimatedCost:      0,
+		WarrantyClaim:      false,
+		Items:              []MaintenanceItem{},
+		CreatedAt:          now,
+		UpdatedAt:          now,
 	}, nil
 }
 
@@ -283,16 +283,16 @@ func (wo *WorkOrder) IsDeleted() bool {
 // =============================================================================
 
 type MaintenanceHistory struct {
-	VehicleID        uuid.UUID `json:"vehicle_id"`
-	TotalWorkOrders  int       `json:"total_work_orders"`
-	CompletedCount   int       `json:"completed_count"`
-	CancelledCount   int       `json:"cancelled_count"`
-	TotalHours       float64   `json:"total_hours"`
-	TotalCost        float64   `json:"total_cost"`
-	LastServiceDate  *time.Time `json:"last_service_date,omitempty"`
+	VehicleID        uuid.UUID        `json:"vehicle_id"`
+	TotalWorkOrders  int              `json:"total_work_orders"`
+	CompletedCount   int              `json:"completed_count"`
+	CancelledCount   int              `json:"cancelled_count"`
+	TotalHours       float64          `json:"total_hours"`
+	TotalCost        float64          `json:"total_cost"`
+	LastServiceDate  *time.Time       `json:"last_service_date,omitempty"`
 	LastServiceType  *MaintenanceType `json:"last_service_type,omitempty"`
-	LastOdometer     int64     `json:"last_odometer"`
-	NextDueDate      *time.Time `json:"next_due_date,omitempty"`
-	NextDueOdometer  int64     `json:"next_due_odometer"`
-	UpcomingServices []WorkOrder `json:"upcoming_services"`
+	LastOdometer     int64            `json:"last_odometer"`
+	NextDueDate      *time.Time       `json:"next_due_date,omitempty"`
+	NextDueOdometer  int64            `json:"next_due_odometer"`
+	UpcomingServices []WorkOrder      `json:"upcoming_services"`
 }

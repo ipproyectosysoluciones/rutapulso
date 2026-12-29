@@ -79,21 +79,21 @@ type WorkOrderRepository interface {
 }
 
 type WorkOrderFilter struct {
-	FleetID         *uuid.UUID
-	VehicleID       *uuid.UUID
-	ScheduleID      *uuid.UUID
-	ProviderID      *uuid.UUID
-	Type            *domain.MaintenanceType
-	Status          *domain.MaintenanceStatus
-	Priority        *domain.MaintenancePriority
-	MechanicID      *uuid.UUID
-	DateFrom        *time.Time
-	DateTo          *time.Time
-	ScheduledFrom   *time.Time
-	ScheduledTo     *time.Time
-	Search          string // searches in work order number, title, description
-	Overdue         *bool
-	WarrantyClaim   *bool
+	FleetID       *uuid.UUID
+	VehicleID     *uuid.UUID
+	ScheduleID    *uuid.UUID
+	ProviderID    *uuid.UUID
+	Type          *domain.MaintenanceType
+	Status        *domain.MaintenanceStatus
+	Priority      *domain.MaintenancePriority
+	MechanicID    *uuid.UUID
+	DateFrom      *time.Time
+	DateTo        *time.Time
+	ScheduledFrom *time.Time
+	ScheduledTo   *time.Time
+	Search        string // searches in work order number, title, description
+	Overdue       *bool
+	WarrantyClaim *bool
 }
 
 // =============================================================================

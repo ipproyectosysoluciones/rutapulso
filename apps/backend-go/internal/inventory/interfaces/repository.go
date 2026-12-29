@@ -27,12 +27,12 @@ type PartRepository interface {
 
 // PartFilter filtros para búsqueda de partes
 type PartFilter struct {
-	Category       *domain.PartCategory
-	Status         *domain.PartStatus
-	WarehouseID    *domain.WarehouseID
-	Search         string
-	LowStockOnly   bool
-	ActiveOnly     bool
+	Category     *domain.PartCategory
+	Status       *domain.PartStatus
+	WarehouseID  *domain.WarehouseID
+	Search       string
+	LowStockOnly bool
+	ActiveOnly   bool
 }
 
 // WarehouseRepository define las operaciones para almacenes
@@ -79,12 +79,12 @@ type StockLevelFilter struct {
 
 // StockSummary resumen de stock
 type StockSummary struct {
-	TotalParts       int64
-	TotalValue       decimal.Decimal
-	LowStockCount    int64
-	OverstockCount   int64
-	ZeroStockCount   int64
-	TotalWarehouses  int
+	TotalParts      int64
+	TotalValue      decimal.Decimal
+	LowStockCount   int64
+	OverstockCount  int64
+	ZeroStockCount  int64
+	TotalWarehouses int
 }
 
 // StockMovementRepository define las operaciones para movimientos de stock
@@ -100,13 +100,13 @@ type StockMovementRepository interface {
 
 // StockMovementFilter filtros para movimientos
 type StockMovementFilter struct {
-	PartID         *domain.PartID
-	WarehouseID    *domain.WarehouseID
-	MovementType   *domain.MovementType
-	FromDate       *time.Time
-	ToDate         *time.Time
-	ReferenceType  string
-	PerformedBy    string
+	PartID        *domain.PartID
+	WarehouseID   *domain.WarehouseID
+	MovementType  *domain.MovementType
+	FromDate      *time.Time
+	ToDate        *time.Time
+	ReferenceType string
+	PerformedBy   string
 }
 
 // PurchaseOrderRepository define las operaciones para órdenes de compra
@@ -123,11 +123,11 @@ type PurchaseOrderRepository interface {
 
 // POFilter filtros para órdenes de compra
 type POFilter struct {
-	Status       *domain.PurchaseOrderStatus
-	SupplierID   *domain.SupplierID
-	FromDate     *time.Time
-	ToDate       *time.Time
-	OnlyOverdue  bool
+	Status      *domain.PurchaseOrderStatus
+	SupplierID  *domain.SupplierID
+	FromDate    *time.Time
+	ToDate      *time.Time
+	OnlyOverdue bool
 }
 
 // SupplierRepository define las operaciones para proveedores
