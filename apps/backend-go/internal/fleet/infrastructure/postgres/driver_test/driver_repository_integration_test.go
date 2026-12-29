@@ -224,7 +224,8 @@ func TestDriverRepository_Update(t *testing.T) {
 		// La columna es DATE: se compara a granularidad de día (UTC)
 		newExpiry := time.Now().UTC().AddDate(10, 0, 0)
 		driver.License.ExpiryDate = newExpiry
-		driver.License.Number = "LIC87654321" // Change license number
+		driver.License.Number = "LIC-" + uuid.NewString()[:8] // unique per run
+	expectedLicenseNumber := driver.License.Number
 
 		err := testDriverRepo.Update(ctx, driver)
 		require.NoError(t, err)
@@ -232,7 +233,7 @@ func TestDriverRepository_Update(t *testing.T) {
 		updated, err := testDriverRepo.GetByID(ctx, driver.ID)
 		require.NoError(t, err)
 		assert.Equal(t, newExpiry.Format("2006-01-02"), updated.License.ExpiryDate.Format("2006-01-02"))
-		assert.Equal(t, "LIC87654321", updated.License.Number)
+		assert.Equal(t, expectedLicenseNumber, updated.License.Number)
 	})
 }
 
