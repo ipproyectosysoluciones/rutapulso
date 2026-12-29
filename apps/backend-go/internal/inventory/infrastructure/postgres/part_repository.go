@@ -401,16 +401,16 @@ func (r *PartRepository) rowToPart(row sqlc.InventoryPart) (*domain.Part, error)
 	var metadata map[string]string
 
 	if len(row.CrossReferences) > 0 {
-		json.Unmarshal(row.CrossReferences, &crossRefs)
+		_ = json.Unmarshal(row.CrossReferences, &crossRefs)
 	}
 	if len(row.CompatibleVehicles) > 0 {
-		json.Unmarshal(row.CompatibleVehicles, &compatVehicles)
+		_ = json.Unmarshal(row.CompatibleVehicles, &compatVehicles)
 	}
 	if len(row.Attachments) > 0 {
-		json.Unmarshal(row.Attachments, &attachments)
+		_ = json.Unmarshal(row.Attachments, &attachments)
 	}
 	if len(row.Metadata) > 0 {
-		json.Unmarshal(row.Metadata, &metadata)
+		_ = json.Unmarshal(row.Metadata, &metadata)
 	}
 
 	partNumber, _ := domain.NewPartNumber(row.PartNumber)

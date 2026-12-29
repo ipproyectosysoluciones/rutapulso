@@ -3,7 +3,6 @@ package shared
 import (
 	"context"
 	"net/http"
-	"strings"
 
 	"github.com/google/uuid"
 )
@@ -92,15 +91,8 @@ func TenantMiddleware(next http.Handler) http.Handler {
 			return
 		}
 
-		// Try subdomain (tenant.rutapulso.com)
-		host := r.Host
-		if idx := strings.Index(host, "."); idx > 0 {
-			subdomain := host[:idx]
-			if subdomain != "api" && subdomain != "app" && subdomain != "www" {
-				// In real implementation, lookup tenant by subdomain
-				// For now, require explicit header
-			}
-		}
+		// Subdomain routing (tenant.rutapulso.com) is future work;
+		// tenant lookup currently requires the explicit header.
 
 		http.Error(w, "Tenant ID required", http.StatusBadRequest)
 	})

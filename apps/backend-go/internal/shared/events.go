@@ -174,14 +174,14 @@ func (sm *SubscriptionManager) Subscribe(ctx context.Context, durableName string
 	_, err = consumer.Consume(func(msg jetstream.Msg) {
 		var event Event
 		if err := json.Unmarshal(msg.Data(), &event); err != nil {
-			msg.Nak()
+			_ = msg.Nak()
 			return
 		}
 		if err := handler.Handle(context.Background(), &event); err != nil {
-			msg.Nak()
+			_ = msg.Nak()
 			return
 		}
-		msg.Ack()
+		_ = msg.Ack()
 	})
 	if err != nil {
 		return fmt.Errorf("consume: %w", err)

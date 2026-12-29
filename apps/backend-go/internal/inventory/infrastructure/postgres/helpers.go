@@ -26,7 +26,7 @@ func PgUUIDToUUID(pg pgtype.UUID) uuid.UUID {
 // DecimalToNumeric convierte decimal.Decimal a pgtype.Numeric
 func DecimalToNumeric(d decimal.Decimal) pgtype.Numeric {
 	var n pgtype.Numeric
-	n.Scan(d.String())
+	_ = n.Scan(d.String())
 	return n
 }
 

@@ -39,7 +39,7 @@ func (r *PurchaseOrderRepository) Create(ctx context.Context, po *domain.Purchas
 	if err != nil {
 		return err
 	}
-	defer tx.Rollback(ctx)
+	defer func() { _ = tx.Rollback(ctx) }()
 
 	qtx := sqlc.New(tx)
 
@@ -215,7 +215,7 @@ func (r *PurchaseOrderRepository) List(ctx context.Context, tenantID string, fil
 
 	poPtrs := make([]*domain.PurchaseOrder, len(rows))
 	for i := range rows {
-		var row sqlc.ListPurchaseOrdersRow = rows[i]
+		var row = rows[i]
 		poPtrs[i], _ = r.rowToPurchaseOrderSummary(row)
 	}
 	pos := make([]domain.PurchaseOrder, len(poPtrs))
@@ -271,7 +271,7 @@ func (r *PurchaseOrderRepository) GetBySupplier(ctx context.Context, tenantID st
 
 	poPtrs := make([]*domain.PurchaseOrder, len(rows))
 	for i := range rows {
-		var row sqlc.InventoryPurchaseOrder = rows[i]
+		var row = rows[i]
 		poPtrs[i], _ = r.rowToPurchaseOrder(row)
 	}
 	pos := make([]domain.PurchaseOrder, len(poPtrs))
@@ -323,7 +323,7 @@ func (r *PurchaseOrderRepository) GetPendingReceipt(ctx context.Context, tenantI
 
 	poPtrs := make([]*domain.PurchaseOrder, len(rows))
 	for i := range rows {
-		var row sqlc.GetPendingReceiptPurchaseOrdersRow = rows[i]
+		var row = rows[i]
 		poPtrs[i], _ = r.rowToPurchaseOrderSummaryFromPendingReceipt(row)
 	}
 	pos := make([]domain.PurchaseOrder, len(poPtrs))
@@ -353,7 +353,7 @@ func (r *PurchaseOrderRepository) GetOverdue(ctx context.Context, tenantID strin
 	}
 	pos := make([]*domain.PurchaseOrder, len(rows))
 	for i := range rows {
-		var row sqlc.GetOverduePurchaseOrdersRow = rows[i]
+		var row = rows[i]
 		pos[i], _ = r.rowToPurchaseOrderSummaryFromOverdue(row)
 	}
 	return pos, nil
@@ -362,7 +362,7 @@ func (r *PurchaseOrderRepository) GetOverdue(ctx context.Context, tenantID strin
 func (r *PurchaseOrderRepository) rowToPurchaseOrderFromWithLines(row sqlc.GetPurchaseOrderWithLinesRow) (*domain.PurchaseOrder, error) {
 	var lines []domain.PurchaseOrderLine
 	if row.Lines != nil {
-		json.Unmarshal(row.Lines, &lines)
+		_ = json.Unmarshal(row.Lines, &lines)
 	}
 	return &domain.PurchaseOrder{
 		ID:            domain.PurchaseOrderID(PgUUIDToUUID(pgtype.UUID{Bytes: row.ID, Valid: true})),

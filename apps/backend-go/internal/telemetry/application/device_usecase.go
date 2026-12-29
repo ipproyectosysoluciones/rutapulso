@@ -77,7 +77,7 @@ func (uc *DeviceUseCase) CreateDevice(ctx context.Context, input CreateDeviceInp
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "telemetry.device.provisioned", device)
+		_ = uc.eventPublisher.Publish(ctx, "telemetry.device.provisioned", device)
 	}
 
 	return device, nil
@@ -181,7 +181,7 @@ func (uc *DeviceUseCase) AssignVehicle(ctx context.Context, deviceID, vehicleID 
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "telemetry.device.vehicle_assigned", map[string]interface{}{
+		_ = uc.eventPublisher.Publish(ctx, "telemetry.device.vehicle_assigned", map[string]interface{}{
 			"device_id":  deviceID,
 			"vehicle_id": vehicleID,
 		})
@@ -225,7 +225,7 @@ func (uc *DeviceUseCase) UpdateDeviceStatus(ctx context.Context, id uuid.UUID, s
 		if status == domain.DeviceStatusOnline {
 			eventType = "telemetry.device.online"
 		}
-		uc.eventPublisher.Publish(ctx, eventType, map[string]interface{}{
+		_ = uc.eventPublisher.Publish(ctx, eventType, map[string]interface{}{
 			"device_id": id,
 			"status":    status.String(),
 		})
@@ -249,7 +249,7 @@ func (uc *DeviceUseCase) UpdateFirmware(ctx context.Context, id uuid.UUID, versi
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "telemetry.device.firmware_updated", map[string]interface{}{
+		_ = uc.eventPublisher.Publish(ctx, "telemetry.device.firmware_updated", map[string]interface{}{
 			"device_id":        id,
 			"firmware_version": version,
 		})
@@ -332,9 +332,8 @@ func (uc *DeviceUseCase) ProcessTelemetryReading(ctx context.Context, input Proc
 		device.TotalReadings++
 		device.UpdatedAt = now
 	}
-	if err := uc.repo.Update(ctx, device); err != nil {
-		// Log error but continue
-	}
+	// Log error but continue.
+	_ = uc.repo.Update(ctx, device)
 
 	// Process geofences if location reading
 	if input.Location != nil {
@@ -353,13 +352,13 @@ func (uc *DeviceUseCase) ProcessTelemetryReading(ctx context.Context, input Proc
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "telemetry.reading.received", reading)
+		_ = uc.eventPublisher.Publish(ctx, "telemetry.reading.received", reading)
 	}
 
 	// Publish location event
 	if input.Location != nil {
 		if uc.eventPublisher != nil {
-			uc.eventPublisher.Publish(ctx, "telemetry.location.updated", map[string]interface{}{
+			_ = uc.eventPublisher.Publish(ctx, "telemetry.location.updated", map[string]interface{}{
 				"device_id":  device.ID,
 				"vehicle_id": device.VehicleID,
 				"location":   input.Location,
@@ -469,7 +468,7 @@ func (uc *DeviceUseCase) checkGeofences(ctx context.Context, device *domain.Devi
 
 		// Publish event
 		if uc.eventPublisher != nil {
-			uc.eventPublisher.Publish(ctx, "telemetry.geofence.entered", map[string]interface{}{
+			_ = uc.eventPublisher.Publish(ctx, "telemetry.geofence.entered", map[string]interface{}{
 				"vehicle_id":  device.VehicleID,
 				"device_id":   device.ID,
 				"geofence_id": geofence.ID,
@@ -505,7 +504,7 @@ func (uc *DeviceUseCase) processDTC(ctx context.Context, device *domain.Device, 
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "telemetry.dtc.received", map[string]interface{}{
+		_ = uc.eventPublisher.Publish(ctx, "telemetry.dtc.received", map[string]interface{}{
 			"device_id":  device.ID,
 			"vehicle_id": device.VehicleID,
 			"dtc_code":   reading.StringValue,
@@ -552,7 +551,7 @@ func (uc *DeviceUseCase) processHarshEvent(ctx context.Context, device *domain.D
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "telemetry.harsh_event.detected", map[string]interface{}{
+		_ = uc.eventPublisher.Publish(ctx, "telemetry.harsh_event.detected", map[string]interface{}{
 			"device_id":  device.ID,
 			"vehicle_id": device.VehicleID,
 			"event_type": reading.StringValue,

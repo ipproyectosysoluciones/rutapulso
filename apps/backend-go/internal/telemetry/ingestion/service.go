@@ -109,20 +109,14 @@ func (s *IngestionService) Stop() error {
 	s.closed = true
 	s.cancel()
 
-	// Stop NATS consumer
-	if err := s.consumer.Stop(); err != nil {
-		// Log error but continue
-	}
+	// Stop NATS consumer (log-and-continue).
+	_ = s.consumer.Stop()
 
-	// Stop worker pool
-	if err := s.workerPool.Stop(); err != nil {
-		// Log error but continue
-	}
+	// Stop worker pool (log-and-continue).
+	_ = s.workerPool.Stop()
 
-	// Close writer
-	if err := s.writer.Close(); err != nil {
-		// Log error but continue
-	}
+	// Close writer (log-and-continue).
+	_ = s.writer.Close()
 
 	// Wait for metrics collector
 	s.wg.Wait()

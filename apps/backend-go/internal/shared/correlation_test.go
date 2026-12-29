@@ -153,7 +153,7 @@ func TestCorrelationRoundTripper(t *testing.T) {
 	roundTripper := &CorrelationRoundTripper{Base: nil}
 	// We can't actually make HTTP request in unit test without server
 	// Just verify header is set
-	roundTripper.RoundTrip(req)
+	_, _ = roundTripper.RoundTrip(req)
 
 	if req.Header.Get(CorrelationIDHeader) != correlationID {
 		t.Errorf("Request header = %s, want %s", req.Header.Get(CorrelationIDHeader), correlationID)
@@ -167,7 +167,7 @@ func TestCorrelationRoundTripper_NoCorrelation(t *testing.T) {
 	req = req.WithContext(context.Background())
 
 	roundTripper := &CorrelationRoundTripper{Base: nil}
-	roundTripper.RoundTrip(req)
+	_, _ = roundTripper.RoundTrip(req)
 
 	if req.Header.Get(CorrelationIDHeader) != "" {
 		t.Error("Request header should not have correlation ID when not in context")

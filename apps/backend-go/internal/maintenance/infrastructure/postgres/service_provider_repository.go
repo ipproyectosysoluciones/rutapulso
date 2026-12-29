@@ -249,7 +249,7 @@ func toDomainProvider(p *infrastructure.ServiceProvider) *domain.ServiceProvider
 	if p.Rating.Valid {
 		ratingStr := fmt.Sprintf("%v", p.Rating)
 		if ratingStr != "" {
-			fmt.Sscanf(ratingStr, "%f", &rating)
+			_, _ = fmt.Sscanf(ratingStr, "%f", &rating)
 		}
 	}
 

@@ -122,7 +122,7 @@ func (uc *DrivingScoreUseCase) CalculateDrivingScore(ctx context.Context, input 
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "telemetry.driving_score.calculated", score)
+		_ = uc.eventPublisher.Publish(ctx, "telemetry.driving_score.calculated", score)
 	}
 
 	return score, nil

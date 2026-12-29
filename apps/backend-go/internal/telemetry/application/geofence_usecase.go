@@ -96,7 +96,7 @@ func (uc *GeofenceUseCase) CreateGeofence(ctx context.Context, input CreateGeofe
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "telemetry.geofence.created", geofence)
+		_ = uc.eventPublisher.Publish(ctx, "telemetry.geofence.created", geofence)
 	}
 
 	return geofence, nil

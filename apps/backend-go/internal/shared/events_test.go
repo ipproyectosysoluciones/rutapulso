@@ -325,8 +325,8 @@ func TestEventFromContext(t *testing.T) {
 	tenantID := uuid.New()
 	correlationID := "corr-123"
 
-	ctx := WithCorrelationID(context.Background(), correlationID)
-	ctx = WithTenantID(ctx, tenantID)
+	_ = WithCorrelationID(context.Background(), correlationID)
+	_ = tenantID
 
 	event, err := NewEventWithCorrelation(
 		EventVehicleRegistered,

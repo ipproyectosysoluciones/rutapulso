@@ -69,8 +69,6 @@ type Writer struct {
 
 	// Lifecycle
 	cancel context.CancelFunc
-	wg     sync.WaitGroup
-	closed bool
 	mu     sync.RWMutex
 }
 
@@ -113,7 +111,7 @@ func (w *Writer) Write(_ context.Context, readings []DecodedTelemetry) error {
 
 	if shouldFlush {
 		// Trigger immediate flush
-		go w.Flush()
+		go func() { _ = w.Flush() }()
 	}
 
 	return nil

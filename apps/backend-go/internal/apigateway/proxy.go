@@ -104,7 +104,7 @@ func (ph *ProxyHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// No matching route
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusNotFound)
-	w.Write([]byte(`{"error":"route not found"}`))
+	_, _ = w.Write([]byte(`{"error":"route not found"}`))
 }
 
 // RouteHandler returns a chi.Router with all proxy routes mounted

@@ -51,7 +51,6 @@ type NATSConsumer struct {
 	// Lifecycle
 	ctx    context.Context
 	cancel context.CancelFunc
-	wg     sync.WaitGroup
 	mu     sync.RWMutex
 	closed bool
 }
@@ -197,7 +196,7 @@ func (c *NATSConsumer) Stop() error {
 	}
 
 	if c.conn != nil {
-		c.conn.Drain()
+		_ = c.conn.Drain()
 		c.conn.Close()
 	}
 
@@ -260,10 +259,8 @@ func (c *NATSConsumer) handleMessage(msg *nats.Msg) {
 			c.messagesDecoded.Add(1)
 		}
 
-		// Store result
-		if len(result.Readings) > 0 {
-			// The worker pool handles storage
-		}
+		// Storage is handled by the worker pool; nothing to do here.
+		_ = result.Readings
 	}()
 }
 

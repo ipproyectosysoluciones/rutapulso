@@ -25,3 +25,10 @@ packageExtensions:
   '@angular/router@*':
     peerDependencies:
       rxjs: '*'
+
+# Postinstall scripts permitidos (pnpm 10+ los bloquea por defecto)
+onlyBuiltDependencies:
+  - esbuild
+  - lmdb
+  - msgpackr-extract
+  - nice-napi

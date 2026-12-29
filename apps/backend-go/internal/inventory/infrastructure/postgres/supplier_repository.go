@@ -202,10 +202,10 @@ func (r *SupplierRepository) rowToSupplier(row sqlc.InventorySupplier) (*domain.
 	var certifications []string
 	var metadata map[string]string
 	if len(row.Certifications) > 0 {
-		json.Unmarshal(row.Certifications, &certifications)
+		_ = json.Unmarshal(row.Certifications, &certifications)
 	}
 	if len(row.Metadata) > 0 {
-		json.Unmarshal(row.Metadata, &metadata)
+		_ = json.Unmarshal(row.Metadata, &metadata)
 	}
 	return &domain.Supplier{
 		ID:        domain.SupplierID(PgUUIDToUUID(pgtype.UUID{Bytes: row.ID, Valid: true})),

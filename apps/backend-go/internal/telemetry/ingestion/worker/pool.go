@@ -21,8 +21,7 @@ type WorkerPool struct {
 	writer   *timescale.Writer
 
 	// Channels
-	taskChan   chan nats.ProcessingTask
-	resultChan chan nats.ProcessingResult
+	taskChan chan nats.ProcessingTask
 
 	// Workers
 	workers     []*Worker
@@ -270,9 +269,9 @@ func (p *WorkerPool) collectResults() {
 	for {
 		select {
 		case <-ticker.C:
-			p.writer.Flush()
+			_ = p.writer.Flush()
 		case <-p.ctx.Done():
-			p.writer.Flush()
+			_ = p.writer.Flush()
 			return
 		}
 	}
@@ -324,8 +323,8 @@ func (p *WorkerPool) Stop() error {
 	p.wg.Wait()
 
 	// Flush any remaining writes
-	p.writer.Flush()
-	p.writer.Close()
+	_ = p.writer.Flush()
+	_ = p.writer.Close()
 
 	return nil
 }

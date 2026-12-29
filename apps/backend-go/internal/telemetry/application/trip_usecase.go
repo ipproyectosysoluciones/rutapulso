@@ -65,7 +65,7 @@ func (uc *TripUseCase) CreateTrip(ctx context.Context, input CreateTripInput) (*
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "telemetry.trip.started", trip)
+		_ = uc.eventPublisher.Publish(ctx, "telemetry.trip.started", trip)
 	}
 
 	return trip, nil
@@ -93,7 +93,7 @@ func (uc *TripUseCase) StartTrip(ctx context.Context, id uuid.UUID) (*domain.Tri
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "telemetry.trip.started", trip)
+		_ = uc.eventPublisher.Publish(ctx, "telemetry.trip.started", trip)
 	}
 
 	return trip, nil
@@ -121,7 +121,7 @@ func (uc *TripUseCase) CompleteTrip(ctx context.Context, id uuid.UUID, input Com
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "telemetry.trip.completed", trip)
+		_ = uc.eventPublisher.Publish(ctx, "telemetry.trip.completed", trip)
 	}
 
 	return trip, nil
