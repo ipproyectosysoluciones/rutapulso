@@ -11,6 +11,8 @@ on:
 env:
   NODE_VERSION: '20'
   GO_VERSION: '1.26.10'
+  # jwx v4 imports encoding/json/v2 (stdlib-gated behind GOEXPERIMENT)
+  GOEXPERIMENT: 'jsonv2'
   PNPM_VERSION: '9'
 
 permissions:
