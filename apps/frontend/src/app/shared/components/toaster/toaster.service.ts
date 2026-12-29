@@ -1,6 +1,6 @@
-import { Injectable, signal, computed, effect } from '@angular/core';
+import { Injectable, signal, computed, effect } from "@angular/core";
 
-export type ToastType = 'success' | 'warning' | 'error' | 'info';
+export type ToastType = "success" | "warning" | "error" | "info";
 
 export interface Toast {
   id: string;
@@ -20,7 +20,7 @@ interface ToastOptions {
 }
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class ToasterService {
   private _toasts = signal<Toast[]>([]);
@@ -49,7 +49,7 @@ export class ToasterService {
       createdAt: Date.now(),
     };
 
-    this._toasts.update(toasts => [...toasts, toast]);
+    this._toasts.update((toasts) => [...toasts, toast]);
 
     // Start progress animation
     if (duration > 0) {
@@ -60,23 +60,23 @@ export class ToasterService {
   }
 
   success(title?: string, message?: string, duration?: number): string {
-    return this.show({ type: 'success', title, message, duration });
+    return this.show({ type: "success", title, message, duration });
   }
 
   warning(title?: string, message?: string, duration?: number): string {
-    return this.show({ type: 'warning', title, message, duration });
+    return this.show({ type: "warning", title, message, duration });
   }
 
   error(title?: string, message?: string, duration?: number): string {
-    return this.show({ type: 'error', title, message, duration });
+    return this.show({ type: "error", title, message, duration });
   }
 
   info(title?: string, message?: string, duration?: number): string {
-    return this.show({ type: 'info', title, message, duration });
+    return this.show({ type: "info", title, message, duration });
   }
 
   remove(id: string): void {
-    this._toasts.update(toasts => toasts.filter(t => t.id !== id));
+    this._toasts.update((toasts) => toasts.filter((t) => t.id !== id));
   }
 
   clear(): void {
@@ -91,8 +91,8 @@ export class ToasterService {
       const elapsed = Date.now() - startTime;
       const progress = Math.max(0, 100 - (elapsed / duration) * 100);
 
-      this._toasts.update(toasts =>
-        toasts.map(t => (t.id === id ? { ...t, progress } : t))
+      this._toasts.update((toasts) =>
+        toasts.map((t) => (t.id === id ? { ...t, progress } : t)),
       );
 
       if (progress > 0) {

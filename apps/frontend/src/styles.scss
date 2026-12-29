@@ -3,8 +3,8 @@
  * Design tokens imported from @rutapulso/design-tokens
  */
 
-@import 'tailwindcss';
-@import '@rutapulso/design-tokens/css-variables.css';
+@import "tailwindcss";
+@import "@rutapulso/design-tokens/css-variables.css";
 
 @theme {
   /* Colors - mapped from design tokens */
@@ -180,7 +180,12 @@
 
 /* Typography */
 @layer base {
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-display);
     font-weight: 600;
     line-height: 1.2;
@@ -188,12 +193,24 @@
     margin: 0;
   }
 
-  h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
-  h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
-  h3 { font-size: 1.25rem; }
-  h4 { font-size: 1.125rem; }
-  h5 { font-size: 1rem; }
-  h6 { font-size: 0.875rem; }
+  h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+  h3 {
+    font-size: 1.25rem;
+  }
+  h4 {
+    font-size: 1.125rem;
+  }
+  h5 {
+    font-size: 1rem;
+  }
+  h6 {
+    font-size: 0.875rem;
+  }
 
   p {
     margin: 0 0 1rem;
@@ -211,7 +228,10 @@
     }
   }
 
-  code, pre, kbd, samp {
+  code,
+  pre,
+  kbd,
+  samp {
     font-family: var(--font-mono);
     font-size: 0.875rem;
   }
@@ -495,7 +515,7 @@
     padding-right: var(--space-2);
 
     &::before {
-      content: '';
+      content: "";
       width: 6px;
       height: 6px;
       border-radius: var(--radius-full);

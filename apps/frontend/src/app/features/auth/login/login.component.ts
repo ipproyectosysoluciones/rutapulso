@@ -1,19 +1,51 @@
-import { Component, signal, computed, effect, inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { LucideAngularModule, Truck, Eye, EyeOff, Loader2, AlertCircle, Mail, Lock, Smartphone } from 'lucide-angular';
-import { CommonModule } from '@angular/common';
-import { AuthService } from '../../../core/services/auth.service';
-import { ToasterService } from '../../../shared/components/toaster/toaster.service';
-import { ButtonComponent } from '../../../shared/components/ui/button/button.component';
-import { InputComponent } from '../../../shared/components/ui/input/input.component';
-import { CardComponent } from '../../../shared/components/ui/card/card.component';
+import {
+  Component,
+  signal,
+  computed,
+  effect,
+  inject,
+  PLATFORM_ID,
+} from "@angular/core";
+import { isPlatformBrowser } from "@angular/common";
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  ReactiveFormsModule,
+} from "@angular/forms";
+import { Router, RouterLink } from "@angular/router";
+import { firstValueFrom } from "rxjs";
+import { environment } from "../../../../environments/environment";
+import {
+  LucideAngularModule,
+  Truck,
+  Eye,
+  EyeOff,
+  Loader2,
+  AlertCircle,
+  Mail,
+  Lock,
+  Smartphone,
+} from "lucide-angular";
+import { CommonModule } from "@angular/common";
+import { AuthService } from "../../../core/services/auth.service";
+import { ToasterService } from "../../../shared/components/toaster/toaster.service";
+import { ButtonComponent } from "../../../shared/components/ui/button/button.component";
+import { InputComponent } from "../../../shared/components/ui/input/input.component";
+import { CardComponent } from "../../../shared/components/ui/card/card.component";
 
 @Component({
-  selector: 'rtp-login',
+  selector: "rtp-login",
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, LucideAngularModule, ButtonComponent, InputComponent, CardComponent],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterLink,
+    LucideAngularModule,
+    ButtonComponent,
+    InputComponent,
+    CardComponent,
+  ],
   template: `
     <div class="min-h-screen flex items-center justify-center bg-navy-50 dark:bg-navy-950 px-4 py-12">
       <div class="w-full max-w-md">
@@ -160,11 +192,13 @@ import { CardComponent } from '../../../shared/components/ui/card/card.component
       </div>
     </div>
   `,
-  styles: [`
-    :host {
-      display: block;
-    }
-  `],
+  styles: [
+    `
+      :host {
+        display: block;
+      }
+    `,
+  ],
 })
 export class LoginComponent {
   // Icons
@@ -192,38 +226,40 @@ export class LoginComponent {
 
   // Form
   loginForm: FormGroup = this.fb.group({
-    email: ['', [Validators.required, Validators.email]],
-    password: ['', [Validators.required, Validators.minLength(6)]],
+    email: ["", [Validators.required, Validators.email]],
+    password: ["", [Validators.required, Validators.minLength(6)]],
     rememberMe: [false],
   });
 
   constructor() {
     if (isPlatformBrowser(this.platformId)) {
-      this.isDevelopment.set(!window.location.hostname.includes('rutapulso.com'));
+      this.isDevelopment.set(
+        !window.location.hostname.includes("rutapulso.com"),
+      );
     }
   }
 
   // Computed error messages
   emailError = computed(() => {
-    const control = this.loginForm.get('email');
+    const control = this.loginForm.get("email");
     if (control?.errors && (control.touched || control.dirty)) {
-      if (control.errors['required']) return 'El correo es obligatorio';
-      if (control.errors['email']) return 'Formato de correo inválido';
+      if (control.errors["required"]) return "El correo es obligatorio";
+      if (control.errors["email"]) return "Formato de correo inválido";
     }
     return null;
   });
 
   passwordError = computed(() => {
-    const control = this.loginForm.get('password');
+    const control = this.loginForm.get("password");
     if (control?.errors && (control.touched || control.dirty)) {
-      if (control.errors['required']) return 'La contraseña es obligatoria';
-      if (control.errors['minlength']) return 'Mínimo 6 caracteres';
+      if (control.errors["required"]) return "La contraseña es obligatoria";
+      if (control.errors["minlength"]) return "Mínimo 6 caracteres";
     }
     return null;
   });
 
   togglePassword() {
-    this.showPassword.update(v => !v);
+    this.showPassword.update((v) => !v);
   }
 
   async onSubmit() {
@@ -237,11 +273,16 @@ export class LoginComponent {
 
     try {
       const { email, password, rememberMe } = this.loginForm.value;
-      await this.authService.login({ email, password, rememberMe }).toPromise();
-      this.toaster.success('Bienvenido', 'Has iniciado sesión correctamente');
+      await firstValueFrom(
+        this.authService.login({ email, password, rememberMe }),
+      );
+      this.toaster.success("Bienvenido", "Has iniciado sesión correctamente");
     } catch (error: any) {
-      this.authError.set(error.error?.message || 'Credenciales inválidas. Verifica tu correo y contraseña.');
-      this.toaster.error('Error de autenticación', this.authError()!);
+      this.authError.set(
+        error.error?.message ||
+          "Credenciales inválidas. Verifica tu correo y contraseña.",
+      );
+      this.toaster.error("Error de autenticación", this.authError()!);
     } finally {
       this.isLoading.set(false);
     }
@@ -249,11 +290,11 @@ export class LoginComponent {
 
   loginWithGoogle() {
     // Redirect to Google OAuth
-    window.location.href = `${this.authService['http'].getBaseUrl()}/auth/google`;
+    window.location.href = `${environment.apiUrl}/auth/google`;
   }
 
   loginWithMicrosoft() {
     // Redirect to Microsoft OAuth
-    window.location.href = `${this.authService['http'].getBaseUrl()}/auth/microsoft`;
+    window.location.href = `${environment.apiUrl}/auth/microsoft`;
   }
 }

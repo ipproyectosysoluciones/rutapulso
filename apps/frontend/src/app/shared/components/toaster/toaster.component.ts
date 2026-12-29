@@ -1,10 +1,17 @@
-import { Component, signal, computed, effect, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { LucideAngularModule, X, CheckCircle2, AlertCircle, AlertTriangle, Info } from 'lucide-angular';
-import { ToasterService, Toast } from './toaster.service';
+import { Component, signal, computed, effect, inject } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import {
+  LucideAngularModule,
+  X,
+  CheckCircle2,
+  AlertCircle,
+  AlertTriangle,
+  Info,
+} from "lucide-angular";
+import { ToasterService, Toast } from "./toaster.service";
 
 @Component({
-  selector: 'rtp-toaster',
+  selector: "rtp-toaster",
   standalone: true,
   imports: [CommonModule, LucideAngularModule],
   template: `
@@ -27,12 +34,15 @@ import { ToasterService, Toast } from './toaster.service';
           [attr.aria-live]="toast.type === 'error' ? 'assertive' : 'polite'"
         >
           <!-- Icon -->
-          <div class="flex-shrink-0 mt-0.5" [ngClass]="{
-            'text-success-500': toast.type === 'success',
-            'text-warning-500': toast.type === 'warning',
-            'text-error-500': toast.type === 'error',
-            'text-info-500': toast.type === 'info',
-          }">
+          <div
+            class="flex-shrink-0 mt-0.5"
+            [ngClass]="{
+              'text-success-500': toast.type === 'success',
+              'text-warning-500': toast.type === 'warning',
+              'text-error-500': toast.type === 'error',
+              'text-info-500': toast.type === 'info',
+            }"
+          >
             <lucide-icon
               [img]="getIcon(toast.type)"
               class="w-5 h-5"
@@ -43,10 +53,14 @@ import { ToasterService, Toast } from './toaster.service';
           <!-- Content -->
           <div class="flex-1 min-w-0">
             @if (toast.title) {
-              <p class="font-medium text-navy-900 dark:text-white">{{ toast.title }}</p>
+              <p class="font-medium text-navy-900 dark:text-white">
+                {{ toast.title }}
+              </p>
             }
             @if (toast.message) {
-              <p class="text-sm text-navy-600 dark:text-navy-300 mt-0.5">{{ toast.message }}</p>
+              <p class="text-sm text-navy-600 dark:text-navy-300 mt-0.5">
+                {{ toast.message }}
+              </p>
             }
           </div>
 
@@ -77,11 +91,13 @@ import { ToasterService, Toast } from './toaster.service';
       }
     </div>
   `,
-  styles: [`
-    :host {
-      display: contents;
-    }
-  `],
+  styles: [
+    `
+      :host {
+        display: contents;
+      }
+    `,
+  ],
 })
 export class ToasterComponent {
   private toasterService = inject(ToasterService);
@@ -93,12 +109,16 @@ export class ToasterComponent {
   readonly AlertTriangleIcon = AlertTriangle;
   readonly InfoIcon = Info;
 
-  getIcon(type: Toast['type']) {
+  getIcon(type: Toast["type"]) {
     switch (type) {
-      case 'success': return this.CheckCircle2Icon;
-      case 'warning': return this.AlertTriangleIcon;
-      case 'error': return this.AlertCircleIcon;
-      case 'info': return this.InfoIcon;
+      case "success":
+        return this.CheckCircle2Icon;
+      case "warning":
+        return this.AlertTriangleIcon;
+      case "error":
+        return this.AlertCircleIcon;
+      case "info":
+        return this.InfoIcon;
     }
   }
 
