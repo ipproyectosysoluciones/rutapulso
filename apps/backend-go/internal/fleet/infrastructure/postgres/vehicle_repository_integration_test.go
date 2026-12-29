@@ -88,9 +88,6 @@ func TestMain(m *testing.M) {
 	testRepo = NewVehicleRepository(pool)
 	testTenant = uuid.New()
 
-	// Set tenant in context for RLS
-	ctx = shared.WithTenantID(ctx, testTenant)
-
 	code := m.Run()
 	os.Exit(code)
 }

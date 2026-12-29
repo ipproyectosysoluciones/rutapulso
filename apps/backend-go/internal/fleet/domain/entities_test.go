@@ -79,7 +79,7 @@ func TestVehicle_UpdateOdometer(t *testing.T) {
 
 	t.Run("odometer decrease rejected", func(t *testing.T) {
 		t.Parallel()
-		vehicle.UpdateOdometer(10000, "GPS")
+		_ = vehicle.UpdateOdometer(10000, "GPS")
 		err := vehicle.UpdateOdometer(5000, "MANUAL")
 		require.Error(t, err)
 		assert.Equal(t, int64(10000), vehicle.Odometer)
@@ -87,7 +87,7 @@ func TestVehicle_UpdateOdometer(t *testing.T) {
 
 	t.Run("same odometer allowed", func(t *testing.T) {
 		t.Parallel()
-		vehicle.UpdateOdometer(10000, "GPS")
+		_ = vehicle.UpdateOdometer(10000, "GPS")
 		err := vehicle.UpdateOdometer(10000, "MANUAL")
 		require.NoError(t, err)
 		assert.Equal(t, int64(10000), vehicle.Odometer)

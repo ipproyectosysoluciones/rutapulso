@@ -79,7 +79,7 @@ func (j *JWKSClient) fetchKeys(kid string) (interface{}, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK {
 		return nil, ErrJWKSFetchFailed
@@ -186,7 +186,7 @@ func AuthMiddleware(cfg AuthConfig) func(http.Handler) http.Handler {
 func writeError(w http.ResponseWriter, status int, message string) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	w.Write([]byte(`{"error":"` + message + `"}`))
+	_, _ = w.Write([]byte(`{"error":"` + message + `"}`))
 }
 
 // Custom errors

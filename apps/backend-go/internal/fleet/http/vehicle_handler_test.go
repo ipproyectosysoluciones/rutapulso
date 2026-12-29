@@ -96,7 +96,7 @@ func newTestHandler(mockUseCase *MockVehicleUseCase) *testHandler {
 }
 
 func (h *testHandler) CreateVehicle(w http.ResponseWriter, r *http.Request) {
-	h.mockUseCase.CreateVehicle(r.Context(), application.CreateVehicleCommand{})
+	_, _ = h.mockUseCase.CreateVehicle(r.Context(), application.CreateVehicleCommand{})
 }
 
 func (h *testHandler) GetVehicle(w http.ResponseWriter, r *http.Request) {
@@ -106,31 +106,31 @@ func (h *testHandler) GetVehicle(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusBadRequest)
 		return
 	}
-	h.mockUseCase.GetVehicle(r.Context(), application.GetVehicleQuery{ID: id})
+	_, _ = h.mockUseCase.GetVehicle(r.Context(), application.GetVehicleQuery{ID: id})
 }
 
 func (h *testHandler) ListVehicles(w http.ResponseWriter, r *http.Request) {
 	filter := parseVehicleFilter(r)
 	page := shared.ParsePageRequest(r)
-	h.mockUseCase.ListVehicles(r.Context(), application.ListVehiclesQuery{Filter: filter, Page: page})
+	_, _ = h.mockUseCase.ListVehicles(r.Context(), application.ListVehiclesQuery{Filter: filter, Page: page})
 }
 
 func (h *testHandler) UpdateVehicle(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
 	id, _ := uuid.Parse(idStr)
-	h.mockUseCase.UpdateVehicle(r.Context(), application.UpdateVehicleCommand{ID: id})
+	_, _ = h.mockUseCase.UpdateVehicle(r.Context(), application.UpdateVehicleCommand{ID: id})
 }
 
 func (h *testHandler) DeleteVehicle(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
 	id, _ := uuid.Parse(idStr)
-	h.mockUseCase.DeleteVehicle(r.Context(), application.DeleteVehicleCommand{ID: id})
+	_ = h.mockUseCase.DeleteVehicle(r.Context(), application.DeleteVehicleCommand{ID: id})
 }
 
 func (h *testHandler) UpdateOdometer(w http.ResponseWriter, r *http.Request) {
 	idStr := chi.URLParam(r, "id")
 	id, _ := uuid.Parse(idStr)
-	h.mockUseCase.UpdateOdometer(r.Context(), application.UpdateOdometerCommand{VehicleID: id})
+	_, _ = h.mockUseCase.UpdateOdometer(r.Context(), application.UpdateOdometerCommand{VehicleID: id})
 }
 
 func TestVehicleHandler_CreateVehicle(t *testing.T) {
