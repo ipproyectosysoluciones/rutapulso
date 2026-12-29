@@ -23,11 +23,11 @@ WHERE drivers.tenant_id = $1::uuid
 `
 
 type CountDriversParams struct {
-	Column1 uuid.UUID `json:"column_1"`
-	Column2 string    `json:"column_2"`
-	Column3 string    `json:"column_3"`
-	Column4 string    `json:"column_4"`
-	Column5 int32     `json:"column_5"`
+	Column1 uuid.UUID   `json:"column_1"`
+	Column2 pgtype.Text `json:"column_2"`
+	Column3 pgtype.Text `json:"column_3"`
+	Column4 pgtype.Text `json:"column_4"`
+	Column5 pgtype.Int4 `json:"column_5"`
 }
 
 func (q *Queries) CountDrivers(ctx context.Context, arg CountDriversParams) (int64, error) {
@@ -379,13 +379,13 @@ LIMIT $6 OFFSET $7
 `
 
 type ListDriversParams struct {
-	Column1 uuid.UUID `json:"column_1"`
-	Column2 string    `json:"column_2"`
-	Column3 string    `json:"column_3"`
-	Column4 string    `json:"column_4"`
-	Column5 int32     `json:"column_5"`
-	Limit   int32     `json:"limit"`
-	Offset  int32     `json:"offset"`
+	Column1 uuid.UUID   `json:"column_1"`
+	Column2 pgtype.Text `json:"column_2"`
+	Column3 pgtype.Text `json:"column_3"`
+	Column4 pgtype.Text `json:"column_4"`
+	Column5 pgtype.Int4 `json:"column_5"`
+	Limit   int32       `json:"limit"`
+	Offset  int32       `json:"offset"`
 }
 
 func (q *Queries) ListDrivers(ctx context.Context, arg ListDriversParams) ([]Driver, error) {

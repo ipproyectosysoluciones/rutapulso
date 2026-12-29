@@ -2,25 +2,57 @@ package driver_test
 
 import (
 	"context"
+	"fmt"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/domain"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/infrastructure/postgres"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/interfaces"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 var (
-	testDB       *pgxpool.Pool
+	testDB         *pgxpool.Pool
 	testDriverRepo interfaces.DriverRepository
-	testTenant   uuid.UUID
+	testTenant     uuid.UUID
 )
+
+// testSchema bootstraps the tables the repository queries expect.
+// It is idempotent so it can run against a shared CI database.
+var testSchema = []string{
+	`CREATE TABLE IF NOT EXISTS drivers (
+		id UUID PRIMARY KEY,
+		tenant_id UUID NOT NULL,
+		first_name VARCHAR(100) NOT NULL,
+		last_name VARCHAR(100) NOT NULL,
+		email TEXT,
+		phone TEXT,
+		license_number VARCHAR(50) NOT NULL,
+		license_type VARCHAR(10) NOT NULL,
+		license_issue_date DATE,
+		license_expiry_date DATE,
+		license_country VARCHAR(2) NOT NULL,
+		license_restrictions TEXT,
+		status VARCHAR(20) NOT NULL,
+		hire_date DATE,
+		termination_date DATE,
+		emergency_contact TEXT,
+		emergency_phone TEXT,
+		address TEXT,
+		notes TEXT,
+		created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+		updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+		deleted_at TIMESTAMPTZ,
+		CONSTRAINT uq_drivers_tenant_license UNIQUE (tenant_id, license_number)
+	)`,
+}
 
 func TestMain(m *testing.M) {
 	// Skip if no database available
@@ -36,6 +68,19 @@ func TestMain(m *testing.M) {
 		os.Exit(0)
 	}
 	defer pool.Close()
+
+	// Bootstrap schema. Skip only when the database is unreachable;
+	// any other bootstrap error must fail loudly instead of silently
+	// skipping the whole suite.
+	for _, ddl := range testSchema {
+		if _, err := pool.Exec(ctx, ddl); err != nil {
+			if strings.Contains(err.Error(), "connect:") {
+				os.Exit(0)
+			}
+			fmt.Fprintf(os.Stderr, "schema bootstrap: %v\n", err)
+			os.Exit(1)
+		}
+	}
 
 	testDB = pool
 	testDriverRepo = postgres.NewDriverRepository(pool)
@@ -56,7 +101,9 @@ func setupTestDriver(t *testing.T) *domain.Driver {
 		Email:     "juan.perez@example.com",
 		Phone:     "+573001234567",
 		License: domain.DriverLicense{
-			Number:       "LIC12345678",
+			// Unique per call: the suite shares one database and the schema
+			// enforces UNIQUE (tenant_id, license_number).
+			Number:       "LIC-" + uuid.NewString()[:8],
 			Type:         domain.LicenseTypeC,
 			IssueDate:    now.AddDate(-5, 0, 0),
 			ExpiryDate:   now.AddDate(5, 0, 0),
@@ -92,10 +139,11 @@ func TestDriverRepository_Create(t *testing.T) {
 		driver := setupTestDriver(t)
 		require.NoError(t, testDriverRepo.Create(ctx, driver))
 
-		// Try to create another with same license number
+		// Try to create another with the same license number
 		driver2 := setupTestDriver(t)
 		driver2.ID = uuid.New()
 		driver2.Email = "juan2@example.com"
+		driver2.License.Number = driver.License.Number
 		err := testDriverRepo.Create(ctx, driver2)
 		require.Error(t, err)
 	})
@@ -173,7 +221,8 @@ func TestDriverRepository_Update(t *testing.T) {
 	})
 
 	t.Run("update license expiry", func(t *testing.T) {
-		newExpiry := time.Now().AddDate(10, 0, 0)
+		// La columna es DATE: se compara a granularidad de día (UTC)
+		newExpiry := time.Now().UTC().AddDate(10, 0, 0)
 		driver.License.ExpiryDate = newExpiry
 		driver.License.Number = "LIC87654321" // Change license number
 
@@ -182,7 +231,7 @@ func TestDriverRepository_Update(t *testing.T) {
 
 		updated, err := testDriverRepo.GetByID(ctx, driver.ID)
 		require.NoError(t, err)
-		assert.Equal(t, newExpiry, updated.License.ExpiryDate)
+		assert.Equal(t, newExpiry.Format("2006-01-02"), updated.License.ExpiryDate.Format("2006-01-02"))
 		assert.Equal(t, "LIC87654321", updated.License.Number)
 	})
 }

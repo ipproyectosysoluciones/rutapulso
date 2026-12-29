@@ -2,14 +2,17 @@ package postgres
 
 import (
 	"context"
+	"fmt"
 	"os"
+	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/domain"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/interfaces"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -19,6 +22,39 @@ var (
 	testRepo   interfaces.VehicleRepository
 	testTenant uuid.UUID
 )
+
+// testSchema bootstraps the tables the repository queries expect.
+// It is idempotent so it can run against a shared CI database.
+var testSchema = []string{
+	`CREATE TABLE IF NOT EXISTS vehicles (
+		id UUID PRIMARY KEY,
+		tenant_id UUID NOT NULL,
+		fleet_id UUID,
+		vin VARCHAR(17) NOT NULL,
+		license_plate VARCHAR(20) NOT NULL,
+		license_plate_country VARCHAR(2) NOT NULL,
+		vehicle_type VARCHAR(20) NOT NULL,
+		brand VARCHAR(50) NOT NULL,
+		model VARCHAR(50) NOT NULL,
+		year INTEGER NOT NULL,
+		engine TEXT,
+		transmission TEXT,
+		tare_weight BIGINT,
+		payload_capacity BIGINT,
+		axle_config TEXT,
+		status VARCHAR(20) NOT NULL,
+		odometer BIGINT NOT NULL DEFAULT 0,
+		engine_hours BIGINT,
+		fuel_type VARCHAR(20) NOT NULL,
+		color TEXT,
+		notes TEXT,
+		created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+		updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+		deleted_at TIMESTAMPTZ,
+		driver_id UUID,
+		CONSTRAINT uq_vehicles_tenant_vin UNIQUE (tenant_id, vin)
+	)`,
+}
 
 func TestMain(m *testing.M) {
 	// Skip if no database available
@@ -35,6 +71,19 @@ func TestMain(m *testing.M) {
 	}
 	defer pool.Close()
 
+	// Bootstrap schema. Skip only when the database is unreachable;
+	// any other bootstrap error must fail loudly instead of silently
+	// skipping the whole suite.
+	for _, ddl := range testSchema {
+		if _, err := pool.Exec(ctx, ddl); err != nil {
+			if strings.Contains(err.Error(), "connect:") {
+				os.Exit(0)
+			}
+			fmt.Fprintf(os.Stderr, "schema bootstrap: %v\n", err)
+			os.Exit(1)
+		}
+	}
+
 	testDB = pool
 	testRepo = NewVehicleRepository(pool)
 	testTenant = uuid.New()
@@ -42,17 +91,19 @@ func TestMain(m *testing.M) {
 	// Set tenant in context for RLS
 	ctx = shared.WithTenantID(ctx, testTenant)
 
-	// Run migrations
-	// In real scenario, run migrations here
-
 	code := m.Run()
 	os.Exit(code)
 }
 
+// vehicleSeq keeps generated identifiers unique per call: the suite
+// shares one database and the schema enforces UNIQUE (tenant_id, vin).
+var vehicleSeq atomic.Int64
+
 func setupTestVehicle(t *testing.T) *domain.Vehicle {
 	t.Helper()
-	vin, _ := domain.ParseVIN("1HGBH41JXMN109186")
-	lp, _ := domain.ParseLicensePlate("ABC123", "CO")
+	seq := vehicleSeq.Add(1)
+	vin, _ := domain.ParseVIN(fmt.Sprintf("1HGBH41JXMN%06d", seq))
+	lp, _ := domain.ParseLicensePlate(fmt.Sprintf("ABC%03d", seq%1000), "CO")
 	vehicle, err := domain.NewVehicle(testTenant, vin, lp, domain.VehicleTypeLight, "Toyota", "Hilux", 2023)
 	require.NoError(t, err)
 	return vehicle
@@ -202,12 +253,9 @@ func TestVehicleRepository_List(t *testing.T) {
 
 	ctx := shared.WithTenantID(context.Background(), testTenant)
 
-	// Create test vehicles
+	// Create test vehicles (setup genera VIN/placa únicos y válidos)
 	for i := 0; i < 5; i++ {
-		vin, _ := domain.ParseVIN(uuid.New().String()[:17])
-		lp, _ := domain.ParseLicensePlate("TST"+uuid.New().String()[:6], "CO")
-		v, _ := domain.NewVehicle(testTenant, vin, lp, domain.VehicleTypeLight, "Toyota", "Hilux", 2023)
-		require.NoError(t, testRepo.Create(ctx, v))
+		require.NoError(t, testRepo.Create(ctx, setupTestVehicle(t)))
 	}
 
 	t.Run("list with pagination", func(t *testing.T) {
@@ -307,9 +355,6 @@ func TestVehicleRepository_GetByDriverID(t *testing.T) {
 	_, err := testRepo.GetByDriverID(ctx, driverID)
 	assert.Error(t, err)
 }
-
-
-
 
 // Helper
 func ptr[T any](v T) *T {

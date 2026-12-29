@@ -7,12 +7,12 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/domain"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/interfaces"
 	infrastructure "github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/infrastructure/sqlc"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/interfaces"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
+	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 // DriverRepository implements interfaces.DriverRepository
@@ -146,26 +146,28 @@ func (r *DriverRepository) List(ctx context.Context, filter interfaces.DriverFil
 		offset = decoded
 	}
 
-	var licenseType string
+	licenseType := pgtype.Text{}
 	if filter.LicenseType != nil {
-		licenseType = string(*filter.LicenseType)
+		licenseType = pgtype.Text{String: string(*filter.LicenseType), Valid: true}
 	}
 
-	var status string
+	status := pgtype.Text{}
 	if filter.Status != nil {
-		status = *filter.Status
+		status = pgtype.Text{String: *filter.Status, Valid: true}
 	}
 
-	var licenseExpiryDays int32
+	search := pgtype.Text{String: filter.Search, Valid: filter.Search != ""}
+
+	licenseExpiryDays := pgtype.Int4{}
 	if filter.LicenseExpiry != nil {
-		licenseExpiryDays = int32(*filter.LicenseExpiry)
+		licenseExpiryDays = pgtype.Int4{Int32: int32(*filter.LicenseExpiry), Valid: true}
 	}
 
 	drivers, err := r.queries.ListDrivers(ctx, infrastructure.ListDriversParams{
 		Column1: r.getTenantID(ctx),
 		Column2: licenseType,
 		Column3: status,
-		Column4: filter.Search,
+		Column4: search,
 		Column5: licenseExpiryDays,
 		Limit:   int32(limit),
 		Offset:  int32(offset),
@@ -183,7 +185,7 @@ func (r *DriverRepository) List(ctx context.Context, filter interfaces.DriverFil
 		Column1: r.getTenantID(ctx),
 		Column2: licenseType,
 		Column3: status,
-		Column4: filter.Search,
+		Column4: search,
 		Column5: licenseExpiryDays,
 	})
 	if err != nil {
@@ -205,20 +207,29 @@ func (r *DriverRepository) List(ctx context.Context, filter interfaces.DriverFil
 	}, nil
 }
 
+// GetAvailableDrivers returns active drivers whose license type allows
+// driving the given vehicle type, per domain.CanDrive. The generated
+// query filters by a single license type, so the allowed set is queried
+// one type at a time and merged.
 func (r *DriverRepository) GetAvailableDrivers(ctx context.Context, vehicleType domain.VehicleType) ([]domain.Driver, error) {
-	licenseType := licenseTypeFromVehicleType(vehicleType)
-	drivers, err := r.queries.GetAvailableDrivers(ctx, infrastructure.GetAvailableDriversParams{
-		Column1:     r.getTenantID(ctx),
-		LicenseType: licenseType,
-		Limit:       100,
-	})
-	if err != nil {
-		return nil, fmt.Errorf("get available drivers: %w", err)
-	}
-
-	domainDrivers := make([]domain.Driver, len(drivers))
-	for i := range drivers {
-		domainDrivers[i] = *toDomainDriver(&drivers[i])
+	seen := make(map[uuid.UUID]struct{})
+	domainDrivers := make([]domain.Driver, 0)
+	for _, licenseType := range licenseTypesForVehicleType(vehicleType) {
+		drivers, err := r.queries.GetAvailableDrivers(ctx, infrastructure.GetAvailableDriversParams{
+			Column1:     r.getTenantID(ctx),
+			LicenseType: licenseType,
+			Limit:       100,
+		})
+		if err != nil {
+			return nil, fmt.Errorf("get available drivers: %w", err)
+		}
+		for i := range drivers {
+			if _, ok := seen[drivers[i].ID]; ok {
+				continue
+			}
+			seen[drivers[i].ID] = struct{}{}
+			domainDrivers = append(domainDrivers, *toDomainDriver(&drivers[i]))
+		}
 	}
 	return domainDrivers, nil
 }
@@ -263,11 +274,16 @@ func toDBDriver(d *domain.Driver) *infrastructure.Driver {
 		LicenseRestrictions: pgtype.Text{String: d.License.Restrictions, Valid: d.License.Restrictions != ""},
 		Status:              d.Status,
 		HireDate:            pgtype.Date{Time: d.HireDate, Valid: !d.HireDate.IsZero()},
-		TerminationDate:     pgtype.Date{Time: func() time.Time { if d.TerminationDate != nil { return *d.TerminationDate }; return time.Time{} }(), Valid: d.TerminationDate != nil && !d.TerminationDate.IsZero()},
-		EmergencyContact:    pgtype.Text{String: d.EmergencyContact, Valid: d.EmergencyContact != ""},
-		EmergencyPhone:      pgtype.Text{String: d.EmergencyPhone, Valid: d.EmergencyPhone != ""},
-		Address:             pgtype.Text{String: d.Address, Valid: d.Address != ""},
-		Notes:               pgtype.Text{String: d.Notes, Valid: d.Notes != ""},
+		TerminationDate: pgtype.Date{Time: func() time.Time {
+			if d.TerminationDate != nil {
+				return *d.TerminationDate
+			}
+			return time.Time{}
+		}(), Valid: d.TerminationDate != nil && !d.TerminationDate.IsZero()},
+		EmergencyContact: pgtype.Text{String: d.EmergencyContact, Valid: d.EmergencyContact != ""},
+		EmergencyPhone:   pgtype.Text{String: d.EmergencyPhone, Valid: d.EmergencyPhone != ""},
+		Address:          pgtype.Text{String: d.Address, Valid: d.Address != ""},
+		Notes:            pgtype.Text{String: d.Notes, Valid: d.Notes != ""},
 	}
 }
 
@@ -296,29 +312,32 @@ func toDomainDriver(d *infrastructure.Driver) *domain.Driver {
 			Country:      d.LicenseCountry,
 			Restrictions: d.LicenseRestrictions.String,
 		},
-		Status:            d.Status,
-		HireDate:          d.HireDate.Time,
-		TerminationDate:   termDate,
-		EmergencyContact:  d.EmergencyContact.String,
-		EmergencyPhone:    d.EmergencyPhone.String,
-		Address:           d.Address.String,
-		Notes:             d.Notes.String,
-		CreatedAt:         d.CreatedAt,
-		UpdatedAt:         d.UpdatedAt,
-		DeletedAt:         timePtrFromNull(d.DeletedAt),
+		Status:           d.Status,
+		HireDate:         d.HireDate.Time,
+		TerminationDate:  termDate,
+		EmergencyContact: d.EmergencyContact.String,
+		EmergencyPhone:   d.EmergencyPhone.String,
+		Address:          d.Address.String,
+		Notes:            d.Notes.String,
+		CreatedAt:        d.CreatedAt,
+		UpdatedAt:        d.UpdatedAt,
+		DeletedAt:        timePtrFromNull(d.DeletedAt),
 	}
 }
 
 // Helper functions
-func licenseTypeFromVehicleType(vt domain.VehicleType) string {
+
+// licenseTypesForVehicleType mirrors domain.DriverLicense.CanDrive: the
+// license types that may operate each vehicle type.
+func licenseTypesForVehicleType(vt domain.VehicleType) []string {
 	switch vt {
 	case domain.VehicleTypeHeavy, domain.VehicleTypeStake:
-		return "C"
+		return []string{"C", "E"}
 	case domain.VehicleTypeNPR:
-		return "C1"
+		return []string{"C1", "C", "E"}
 	case domain.VehicleTypeLight:
-		return "B"
+		return []string{"B", "B1", "C", "C1", "E"}
 	default:
-		return "B"
+		return []string{"B", "B1", "C", "C1", "E"}
 	}
 }
