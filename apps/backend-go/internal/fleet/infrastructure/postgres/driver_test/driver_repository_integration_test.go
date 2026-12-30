@@ -225,7 +225,7 @@ func TestDriverRepository_Update(t *testing.T) {
 		newExpiry := time.Now().UTC().AddDate(10, 0, 0)
 		driver.License.ExpiryDate = newExpiry
 		driver.License.Number = "LIC-" + uuid.NewString()[:8] // unique per run
-	expectedLicenseNumber := driver.License.Number
+		expectedLicenseNumber := driver.License.Number
 
 		err := testDriverRepo.Update(ctx, driver)
 		require.NoError(t, err)

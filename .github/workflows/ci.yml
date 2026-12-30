@@ -9,7 +9,7 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
 
 env:
-  NODE_VERSION: '20'
+  NODE_VERSION: '22'
   GO_VERSION: '1.26.10'
   # jwx v4 imports encoding/json/v2 (stdlib-gated behind GOEXPERIMENT)
   GOEXPERIMENT: 'jsonv2'
