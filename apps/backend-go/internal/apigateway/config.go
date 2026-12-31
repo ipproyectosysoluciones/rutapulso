@@ -9,12 +9,12 @@ import (
 
 // Config holds the API Gateway configuration
 type Config struct {
-	Server   ServerConfig   `mapstructure:"server"`
-	Auth     AuthConfig     `mapstructure:"auth"`
-	Proxy    ProxyConfig    `mapstructure:"proxy"`
-	OTEL     OTELConfig     `mapstructure:"otel"`
-	Metrics  MetricsConfig  `mapstructure:"metrics"`
-	CORS     CORSConfig     `mapstructure:"cors"`
+	Server  ServerConfig  `mapstructure:"server"`
+	Auth    AuthConfig    `mapstructure:"auth"`
+	Proxy   ProxyConfig   `mapstructure:"proxy"`
+	OTEL    OTELConfig    `mapstructure:"otel"`
+	Metrics MetricsConfig `mapstructure:"metrics"`
+	CORS    CORSConfig    `mapstructure:"cors"`
 }
 
 // ServerConfig holds HTTP server configuration
@@ -33,11 +33,11 @@ func (s ServerConfig) Addr() string {
 
 // AuthConfig holds authentication configuration
 type AuthConfig struct {
-	Enabled      bool   `mapstructure:"enabled"`
-	JWKSURL      string `mapstructure:"jwks_url"`
-	Issuer       string `mapstructure:"issuer"`
-	Audience     string `mapstructure:"audience"`
-	TokenHeader  string `mapstructure:"token_header"`
+	Enabled     bool   `mapstructure:"enabled"`
+	JWKSURL     string `mapstructure:"jwks_url"`
+	Issuer      string `mapstructure:"issuer"`
+	Audience    string `mapstructure:"audience"`
+	TokenHeader string `mapstructure:"token_header"`
 }
 
 // ProxyConfig holds reverse proxy configuration

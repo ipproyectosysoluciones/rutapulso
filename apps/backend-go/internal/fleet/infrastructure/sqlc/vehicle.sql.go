@@ -20,7 +20,7 @@ WHERE vehicles.tenant_id = $1::uuid
     AND ($2::uuid IS NULL OR fleet_id = $2)
     AND ($3::text IS NULL OR vehicle_type = $3)
     AND ($4::text IS NULL OR status = $4)
-    AND ($5::text IS NULL OR driver_id = $5)
+    AND ($5::uuid IS NULL OR driver_id = $5)
     AND ($5::text IS NULL OR (driver_id IS NOT NULL) = $6::bool)
     AND ($7::text IS NULL OR (vin ILIKE '%' || $7 || '%' OR license_plate ILIKE '%' || $7 || '%' OR brand ILIKE '%' || $7 || '%' OR model ILIKE '%' || $7 || '%'))
     AND ($8::bigint IS NULL OR odometer >= $8)
@@ -28,15 +28,15 @@ WHERE vehicles.tenant_id = $1::uuid
 `
 
 type CountVehiclesParams struct {
-	Column1 uuid.UUID `json:"column_1"`
-	Column2 uuid.UUID `json:"column_2"`
-	Column3 string    `json:"column_3"`
-	Column4 string    `json:"column_4"`
-	Column5 string    `json:"column_5"`
-	Column6 bool      `json:"column_6"`
-	Column7 string    `json:"column_7"`
-	Column8 int64     `json:"column_8"`
-	Column9 int64     `json:"column_9"`
+	Column1 uuid.UUID   `json:"column_1"`
+	Column2 pgtype.UUID `json:"column_2"`
+	Column3 pgtype.Text `json:"column_3"`
+	Column4 pgtype.Text `json:"column_4"`
+	Column5 pgtype.UUID `json:"column_5"`
+	Column6 bool        `json:"column_6"`
+	Column7 pgtype.Text `json:"column_7"`
+	Column8 pgtype.Int8 `json:"column_8"`
+	Column9 pgtype.Int8 `json:"column_9"`
 }
 
 func (q *Queries) CountVehicles(ctx context.Context, arg CountVehiclesParams) (int64, error) {
@@ -711,7 +711,7 @@ WHERE vehicles.tenant_id = $1::uuid
     AND ($2::uuid IS NULL OR fleet_id = $2)
     AND ($3::text IS NULL OR vehicle_type = $3)
     AND ($4::text IS NULL OR status = $4)
-    AND ($5::text IS NULL OR driver_id = $5)
+    AND ($5::uuid IS NULL OR driver_id = $5)
     AND ($5::text IS NULL OR (driver_id IS NOT NULL) = $6::bool)
     AND ($7::text IS NULL OR (vin ILIKE '%' || $7 || '%' OR license_plate ILIKE '%' || $7 || '%' OR brand ILIKE '%' || $7 || '%' OR model ILIKE '%' || $7 || '%'))
     AND ($8::bigint IS NULL OR odometer >= $8)
@@ -721,17 +721,17 @@ LIMIT $10 OFFSET $11
 `
 
 type ListVehiclesParams struct {
-	Column1 uuid.UUID `json:"column_1"`
-	Column2 uuid.UUID `json:"column_2"`
-	Column3 string    `json:"column_3"`
-	Column4 string    `json:"column_4"`
-	Column5 string    `json:"column_5"`
-	Column6 bool      `json:"column_6"`
-	Column7 string    `json:"column_7"`
-	Column8 int64     `json:"column_8"`
-	Column9 int64     `json:"column_9"`
-	Limit   int32     `json:"limit"`
-	Offset  int32     `json:"offset"`
+	Column1 uuid.UUID   `json:"column_1"`
+	Column2 pgtype.UUID `json:"column_2"`
+	Column3 pgtype.Text `json:"column_3"`
+	Column4 pgtype.Text `json:"column_4"`
+	Column5 pgtype.UUID `json:"column_5"`
+	Column6 bool        `json:"column_6"`
+	Column7 pgtype.Text `json:"column_7"`
+	Column8 pgtype.Int8 `json:"column_8"`
+	Column9 pgtype.Int8 `json:"column_9"`
+	Limit   int32       `json:"limit"`
+	Offset  int32       `json:"offset"`
 }
 
 func (q *Queries) ListVehicles(ctx context.Context, arg ListVehiclesParams) ([]Vehicle, error) {
@@ -797,6 +797,7 @@ UPDATE vehicles SET
     status = 'RETIRED',
     updated_at = NOW()
 WHERE id = $1 AND vehicles.tenant_id = $2::uuid AND deleted_at IS NULL
+
 `
 
 type SoftDeleteVehicleParams struct {
@@ -816,22 +817,23 @@ UPDATE vehicles SET
     license_plate_country = COALESCE($5, license_plate_country),
     vehicle_type = COALESCE($6, vehicle_type),
     brand = COALESCE($7, brand),
-    model = COALESCE($7, model),
-    year = COALESCE($8, year),
-    engine = COALESCE($9, engine),
-    transmission = COALESCE($10, transmission),
-    tare_weight = COALESCE($10, tare_weight),
-    payload_capacity = COALESCE($11, payload_capacity),
-    axle_config = COALESCE($12, axle_config),
-    status = COALESCE($13, status),
-    odometer = COALESCE($14, odometer),
-    engine_hours = COALESCE($15, engine_hours),
-    fuel_type = COALESCE($16, fuel_type),
-    color = COALESCE($17, color),
-    notes = COALESCE($18, notes),
+    model = COALESCE($8, model),
+    year = COALESCE($9, year),
+    engine = COALESCE($10, engine),
+    transmission = COALESCE($11, transmission),
+    tare_weight = COALESCE($12, tare_weight),
+    payload_capacity = COALESCE($13, payload_capacity),
+    axle_config = COALESCE($14, axle_config),
+    status = COALESCE($15, status),
+    odometer = COALESCE($16, odometer),
+    engine_hours = COALESCE($17, engine_hours),
+    fuel_type = COALESCE($18, fuel_type),
+    color = COALESCE($19, color),
+    notes = COALESCE($20, notes),
     updated_at = NOW()
 WHERE id = $1 AND vehicles.tenant_id = $2::uuid AND deleted_at IS NULL
 RETURNING id, tenant_id, fleet_id, vin, license_plate, license_plate_country, vehicle_type, brand, model, year, engine, transmission, tare_weight, payload_capacity, axle_config, status, odometer, engine_hours, fuel_type, color, notes, created_at, updated_at, deleted_at
+
 `
 
 type UpdateVehicleParams struct {
@@ -842,9 +844,11 @@ type UpdateVehicleParams struct {
 	LicensePlateCountry string      `json:"license_plate_country"`
 	VehicleType         string      `json:"vehicle_type"`
 	Brand               string      `json:"brand"`
+	Model               string      `json:"model"`
 	Year                int32       `json:"year"`
 	Engine              pgtype.Text `json:"engine"`
 	Transmission        pgtype.Text `json:"transmission"`
+	TareWeight          pgtype.Int8 `json:"tare_weight"`
 	PayloadCapacity     pgtype.Int8 `json:"payload_capacity"`
 	AxleConfig          pgtype.Text `json:"axle_config"`
 	Status              string      `json:"status"`
@@ -864,9 +868,11 @@ func (q *Queries) UpdateVehicle(ctx context.Context, arg UpdateVehicleParams) (V
 		arg.LicensePlateCountry,
 		arg.VehicleType,
 		arg.Brand,
+		arg.Model,
 		arg.Year,
 		arg.Engine,
 		arg.Transmission,
+		arg.TareWeight,
 		arg.PayloadCapacity,
 		arg.AxleConfig,
 		arg.Status,

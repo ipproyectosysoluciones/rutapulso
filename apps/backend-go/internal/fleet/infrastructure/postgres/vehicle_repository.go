@@ -6,13 +6,44 @@ import (
 	"fmt"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/domain"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/interfaces"
 	infrastructure "github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/infrastructure/sqlc"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/fleet/interfaces"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
+	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
+
+// deref devuelve el valor de un puntero o el cero del tipo.
+func deref[T any](p *T) T {
+	if p == nil {
+		var zero T
+		return zero
+	}
+	return *p
+}
+
+// uuidParam convierte un filtro opcional en param nullable (NULL = sin filtro).
+func uuidParam(id *uuid.UUID) pgtype.UUID {
+	if id == nil {
+		return pgtype.UUID{}
+	}
+	return pgtype.UUID{Bytes: *id, Valid: true}
+}
+
+func textParam(s string) pgtype.Text {
+	if s == "" {
+		return pgtype.Text{}
+	}
+	return pgtype.Text{String: s, Valid: true}
+}
+
+func int64Param(v *int64) pgtype.Int8 {
+	if v == nil {
+		return pgtype.Int8{}
+	}
+	return pgtype.Int8{Int64: *v, Valid: true}
+}
 
 // VehicleRepository implements interfaces.VehicleRepository
 type VehicleRepository struct {
@@ -114,9 +145,11 @@ func (r *VehicleRepository) Update(ctx context.Context, vehicle *domain.Vehicle)
 		LicensePlateCountry: dbVehicle.LicensePlateCountry,
 		VehicleType:         dbVehicle.VehicleType,
 		Brand:               dbVehicle.Brand,
+		Model:               dbVehicle.Model,
 		Year:                int32(dbVehicle.Year),
 		Engine:              dbVehicle.Engine,
 		Transmission:        dbVehicle.Transmission,
+		TareWeight:          dbVehicle.TareWeight,
 		PayloadCapacity:     dbVehicle.PayloadCapacity,
 		AxleConfig:          dbVehicle.AxleConfig,
 		Status:              string(dbVehicle.Status),
@@ -161,28 +194,18 @@ func (r *VehicleRepository) List(ctx context.Context, filter interfaces.VehicleF
 		offset = decoded
 	}
 
-	var fleetID uuid.UUID
-	if filter.FleetID != nil {
-		fleetID = *filter.FleetID
-	}
-
-	var driverID string
-	if filter.DriverID != nil {
-		driverID = filter.DriverID.String()
-	}
-
 	vehicles, err := r.queries.ListVehicles(ctx, infrastructure.ListVehiclesParams{
 		Column1: r.getTenantID(ctx),
-		Column2: fleetID,
-		Column3: vehicleTypePtr(filter.VehicleType),
-		Column4: vehicleStatusPtr(filter.Status),
-		Column5: filter.Search,
+		Column2: uuidParam(filter.FleetID),
+		Column3: textParam(string(deref(filter.VehicleType))),
+		Column4: textParam(string(deref(filter.Status))),
+		Column5: uuidParam(filter.DriverID),
 		Column6: filter.HasAssignment != nil && *filter.HasAssignment,
-		Column7: driverID,
-		Column8: int64Val(filter.OdometerMin),
-		Column9: int64Val(filter.OdometerMax),
-		Limit:     int32(limit),
-		Offset:    int32(offset),
+		Column7: textParam(filter.Search),
+		Column8: int64Param(filter.OdometerMin),
+		Column9: int64Param(filter.OdometerMax),
+		Limit:   int32(limit),
+		Offset:  int32(offset),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("list vehicles: %w", err)
@@ -195,14 +218,14 @@ func (r *VehicleRepository) List(ctx context.Context, filter interfaces.VehicleF
 
 	total, err := r.queries.CountVehicles(ctx, infrastructure.CountVehiclesParams{
 		Column1: r.getTenantID(ctx),
-		Column2: fleetID,
-		Column3: vehicleTypePtr(filter.VehicleType),
-		Column4: vehicleStatusPtr(filter.Status),
-		Column5: filter.Search,
+		Column2: uuidParam(filter.FleetID),
+		Column3: textParam(string(deref(filter.VehicleType))),
+		Column4: textParam(string(deref(filter.Status))),
+		Column5: uuidParam(filter.DriverID),
 		Column6: filter.HasAssignment != nil && *filter.HasAssignment,
-		Column7: filter.DriverID.String(),
-		Column8: int64Val(filter.OdometerMin),
-		Column9: int64Val(filter.OdometerMax),
+		Column7: textParam(filter.Search),
+		Column8: int64Param(filter.OdometerMin),
+		Column9: int64Param(filter.OdometerMax),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("count vehicles: %w", err)
@@ -224,21 +247,16 @@ func (r *VehicleRepository) List(ctx context.Context, filter interfaces.VehicleF
 }
 
 func (r *VehicleRepository) Count(ctx context.Context, filter interfaces.VehicleFilter) (int64, error) {
-	fleetID := uuid.UUID{}
-	if filter.FleetID != nil {
-		fleetID = *filter.FleetID
-	}
-
 	total, err := r.queries.CountVehicles(ctx, infrastructure.CountVehiclesParams{
 		Column1: r.getTenantID(ctx),
-		Column2: fleetID,
-		Column3: vehicleTypePtr(filter.VehicleType),
-		Column4: vehicleStatusPtr(filter.Status),
-		Column5: filter.Search,
+		Column2: uuidParam(filter.FleetID),
+		Column3: textParam(string(deref(filter.VehicleType))),
+		Column4: textParam(string(deref(filter.Status))),
+		Column5: uuidParam(filter.DriverID),
 		Column6: filter.HasAssignment != nil && *filter.HasAssignment,
-		Column7: filter.DriverID.String(),
-		Column8: int64Val(filter.OdometerMin),
-		Column9: int64Val(filter.OdometerMax),
+		Column7: textParam(filter.Search),
+		Column8: int64Param(filter.OdometerMin),
+		Column9: int64Param(filter.OdometerMax),
 	})
 	if err != nil {
 		return 0, fmt.Errorf("count vehicles: %w", err)
@@ -309,8 +327,8 @@ func (r *VehicleRepository) GetByFleetID(ctx context.Context, fleetID uuid.UUID,
 	}
 
 	return &shared.PageResponse[domain.Vehicle]{
-		Data:       domainVehicles,
-		HasMore:    len(domainVehicles) == limit,
+		Data:    domainVehicles,
+		HasMore: len(domainVehicles) == limit,
 	}, nil
 }
 
@@ -422,62 +440,4 @@ func toDomainVehicle(v *infrastructure.Vehicle) *domain.Vehicle {
 		UpdatedAt:       v.UpdatedAt,
 		DeletedAt:       timePtrFromNull(v.DeletedAt),
 	}
-}
-
-// Helper functions
-func uuidPtr(u *uuid.UUID) uuid.NullUUID {
-	if u == nil {
-		return uuid.NullUUID{Valid: false}
-	}
-	return uuid.NullUUID{UUID: *u, Valid: true}
-}
-
-func uuidPtrFromNull(n uuid.NullUUID) *uuid.UUID {
-	if !n.Valid {
-		return nil
-	}
-	return &n.UUID
-}
-
-func int64Val(i *int64) int64 {
-	if i == nil {
-		return 0
-	}
-	return *i
-}
-
-func int64Ptr(i *int64) sql.NullInt64 {
-	if i == nil {
-		return sql.NullInt64{Valid: false}
-	}
-	return sql.NullInt64{Int64: *i, Valid: true}
-}
-
-func int32Ptr(i *int32) sql.NullInt32 {
-	if i == nil {
-		return sql.NullInt32{Valid: false}
-	}
-	return sql.NullInt32{Int32: *i, Valid: true}
-}
-
-func uuidPtrFromString(s string) uuid.NullUUID {
-	if s == "" {
-		return uuid.NullUUID{Valid: false}
-	}
-	id, _ := uuid.Parse(s)
-	return uuid.NullUUID{UUID: id, Valid: true}
-}
-
-func vehicleTypePtr(vt *domain.VehicleType) string {
-	if vt == nil {
-		return ""
-	}
-	return string(*vt)
-}
-
-func vehicleStatusPtr(vs *domain.VehicleStatus) string {
-	if vs == nil {
-		return ""
-	}
-	return string(*vs)
 }

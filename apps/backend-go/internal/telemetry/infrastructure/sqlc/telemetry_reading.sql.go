@@ -13,8 +13,8 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
-const createTelemetryReading = `-- name: CreateTelemetryReading :INSERT
-one INTO telemetry_readings (
+const createTelemetryReading = `-- name: CreateTelemetryReading :one
+INSERT INTO telemetry_readings (
     id, tenant_id, device_id, vehicle_id, reading_type, value, string_value,
     location_lat, location_lng, location_alt, location_acc, location_speed, location_heading,
     timestamp, metadata

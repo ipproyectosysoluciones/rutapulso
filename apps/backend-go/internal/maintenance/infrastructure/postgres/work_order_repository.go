@@ -7,12 +7,12 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/maintenance/domain"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/maintenance/interfaces"
 	infrastructure "github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/maintenance/infrastructure/sqlc"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/maintenance/interfaces"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
+	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 // WorkOrderRepository implements interfaces.WorkOrderRepository
@@ -567,8 +567,8 @@ func (r *WorkOrderRepository) GetHistory(ctx context.Context, vehicleID uuid.UUI
 	}
 
 	history := &domain.MaintenanceHistory{
-		VehicleID:       vehicleID,
-		TotalWorkOrders: len(workOrders),
+		VehicleID:        vehicleID,
+		TotalWorkOrders:  len(workOrders),
 		UpcomingServices: []domain.WorkOrder{},
 	}
 
@@ -577,14 +577,15 @@ func (r *WorkOrderRepository) GetHistory(ctx context.Context, vehicleID uuid.UUI
 
 	for i := range workOrders {
 		wo := toDomainWorkOrder(&workOrders[i])
-		if wo.Status == domain.MaintenanceStatusCompleted {
+		switch wo.Status {
+		case domain.MaintenanceStatusCompleted:
 			history.CompletedCount++
 			totalHours += wo.ActualHours
 			totalCost += wo.ActualCost
 			if lastCompleted == nil || wo.CompletedAt != nil && (lastCompleted.CompletedAt == nil || wo.CompletedAt.After(*lastCompleted.CompletedAt)) {
 				lastCompleted = wo
 			}
-		} else if wo.Status == domain.MaintenanceStatusCancelled {
+		case domain.MaintenanceStatusCancelled:
 			history.CancelledCount++
 		}
 
@@ -989,7 +990,7 @@ func parseNumeric(n pgtype.Numeric) float64 {
 		// Try to parse from string representation
 		var f float64
 		numStr := fmt.Sprintf("%v", n)
-		fmt.Sscanf(numStr, "%f", &f)
+		_, _ = fmt.Sscanf(numStr, "%f", &f)
 		return f
 	}
 	return 0

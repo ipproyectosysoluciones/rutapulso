@@ -18,9 +18,9 @@ type ProtocolDecoder interface {
 
 // Registry manages protocol decoders
 type Registry struct {
-	mu        sync.RWMutex
-	decoders  map[string]ProtocolDecoder
-	byName    map[string]ProtocolDecoder
+	mu       sync.RWMutex
+	decoders map[string]ProtocolDecoder
+	byName   map[string]ProtocolDecoder
 }
 
 // NewRegistry creates a new protocol registry

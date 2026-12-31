@@ -18,10 +18,10 @@ import (
 type VehicleType string
 
 const (
-	VehicleTypeHeavy  VehicleType = "HEAVY"  // Carga pesada (> 10 ton)
-	VehicleTypeLight  VehicleType = "LIGHT"  // Carga liviana (<= 3.5 ton)
-	VehicleTypeNPR    VehicleType = "NPR"    // Nissan Diesel Pickup / Camión ligero 3-5 ton
-	VehicleTypeStake  VehicleType = "STAKE"  // Estacas / Plataforma con estacas removibles
+	VehicleTypeHeavy VehicleType = "HEAVY" // Carga pesada (> 10 ton)
+	VehicleTypeLight VehicleType = "LIGHT" // Carga liviana (<= 3.5 ton)
+	VehicleTypeNPR   VehicleType = "NPR"   // Nissan Diesel Pickup / Camión ligero 3-5 ton
+	VehicleTypeStake VehicleType = "STAKE" // Estacas / Plataforma con estacas removibles
 )
 
 func ParseVehicleType(s string) (VehicleType, error) {
@@ -76,12 +76,12 @@ func (vt VehicleType) DefaultMaintenanceIntervalKm() int64 {
 type VehicleStatus string
 
 const (
-	VehicleStatusActive       VehicleStatus = "ACTIVE"
+	VehicleStatusActive        VehicleStatus = "ACTIVE"
 	VehicleStatusInMaintenance VehicleStatus = "IN_MAINTENANCE"
-	VehicleStatusAvailable    VehicleStatus = "AVAILABLE"
-	VehicleStatusSold         VehicleStatus = "SOLD"
-	VehicleStatusRetired      VehicleStatus = "RETIRED"
-	VehicleStatusReserve      VehicleStatus = "RESERVE"
+	VehicleStatusAvailable     VehicleStatus = "AVAILABLE"
+	VehicleStatusSold          VehicleStatus = "SOLD"
+	VehicleStatusRetired       VehicleStatus = "RETIRED"
+	VehicleStatusReserve       VehicleStatus = "RESERVE"
 )
 
 func ParseVehicleStatus(s string) (VehicleStatus, error) {
@@ -200,15 +200,15 @@ func (v VIN) ModelYear() (int, error) {
 
 // LicensePlate formats by country
 var licensePlatePatterns = map[string]*regexp.Regexp{
-	"CO": regexp.MustCompile(`^[A-Z]{3}\d{3}$`),          // ABC123
-	"CL": regexp.MustCompile(`^[A-Z]{2}\d{2}[A-Z]{2}$`),  // AB12CD
-	"MX": regexp.MustCompile(`^[A-Z]{3}\d{3,4}$`),        // ABC1234
+	"CO": regexp.MustCompile(`^[A-Z]{3}\d{3}$`),           // ABC123
+	"CL": regexp.MustCompile(`^[A-Z]{2}\d{2}[A-Z]{2}$`),   // AB12CD
+	"MX": regexp.MustCompile(`^[A-Z]{3}\d{3,4}$`),         // ABC1234
 	"AR": regexp.MustCompile(`^[A-Z]{2,3}\d{3}[A-Z]{2}$`), // AB123CD
-	"US": regexp.MustCompile(`^[A-Z0-9]{1,7}$`),          // Variable
+	"US": regexp.MustCompile(`^[A-Z0-9]{1,7}$`),           // Variable
 }
 
 type LicensePlate struct {
-	Value  string
+	Value   string
 	Country string
 }
 
@@ -252,10 +252,10 @@ func (lp LicensePlate) Valid() bool {
 // =============================================================================
 
 type GPSLocation struct {
-	Latitude  float64 `json:"latitude"`
-	Longitude float64 `json:"longitude"`
-	Altitude  float64 `json:"altitude,omitempty"` // meters
-	Accuracy  float64 `json:"accuracy,omitempty"` // meters
+	Latitude  float64   `json:"latitude"`
+	Longitude float64   `json:"longitude"`
+	Altitude  float64   `json:"altitude,omitempty"` // meters
+	Accuracy  float64   `json:"accuracy,omitempty"` // meters
 	Timestamp time.Time `json:"timestamp"`
 }
 
@@ -297,9 +297,9 @@ func (g GPSLocation) DistanceTo(other GPSLocation) float64 {
 // =============================================================================
 
 type OdometerReading struct {
-	Value     int64     `json:"value"`      // kilometers
+	Value     int64     `json:"value"` // kilometers
 	Timestamp time.Time `json:"timestamp"`
-	Source    string    `json:"source"`     // GPS, MANUAL, CANBUS, OBDII
+	Source    string    `json:"source"` // GPS, MANUAL, CANBUS, OBDII
 	VehicleID uuid.UUID `json:"vehicle_id"`
 }
 
@@ -346,12 +346,12 @@ const (
 )
 
 type DriverLicense struct {
-	Number       string       `json:"number"`
-	Type         LicenseType  `json:"type"`
-	IssueDate    time.Time    `json:"issue_date"`
-	ExpiryDate   time.Time    `json:"expiry_date"`
-	Country      string       `json:"country"`       // CO, CL, MX, AR
-	Restrictions string       `json:"restrictions"`  // ej: "lentes", "auditivo"
+	Number       string      `json:"number"`
+	Type         LicenseType `json:"type"`
+	IssueDate    time.Time   `json:"issue_date"`
+	ExpiryDate   time.Time   `json:"expiry_date"`
+	Country      string      `json:"country"`      // CO, CL, MX, AR
+	Restrictions string      `json:"restrictions"` // ej: "lentes", "auditivo"
 }
 
 func (dl DriverLicense) Valid() bool {

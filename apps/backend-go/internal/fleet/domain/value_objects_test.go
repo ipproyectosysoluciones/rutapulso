@@ -137,10 +137,10 @@ func TestVIN(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name     string
-		input    string
-		valid    bool
-		wmi      string
+		name  string
+		input string
+		valid bool
+		wmi   string
 	}{
 		{"valid VIN", "1HGBH41JXMN109186", true, "1HG"},
 		{"valid VIN lowercase", "1hgbh41jxmn109186", true, "1HG"},
@@ -171,10 +171,10 @@ func TestVIN_ModelYear(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name     string
-		vin      string
-		year     int
-		valid    bool
+		name  string
+		vin   string
+		year  int
+		valid bool
 	}{
 		{"1990 (L)", "1HGBH41JXMN109186", 1990, true}, // 10th char = L (but our test VIN has L at pos 9? Let's check)
 		{"2000 (Y)", "1HGBH41JXMN109186", 2000, true},
@@ -206,10 +206,10 @@ func TestLicensePlate(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name     string
-		value    string
-		country  string
-		valid    bool
+		name    string
+		value   string
+		country string
+		valid   bool
 	}{
 		{"CO valid", "ABC123", "CO", true},
 		{"CO lowercase", "abc123", "CO", true},
@@ -355,7 +355,7 @@ func TestDriverLicense(t *testing.T) {
 	// Can drive vehicle types
 	heavyLicense := DriverLicense{Type: LicenseTypeC, ExpiryDate: now.AddDate(5, 0, 0)}
 	t.Logf("heavyLicense.Type: %q, VehicleTypeStake: %q", heavyLicense.Type, VehicleTypeStake)
-		assert.True(t, heavyLicense.CanDrive(VehicleTypeHeavy))
+	assert.True(t, heavyLicense.CanDrive(VehicleTypeHeavy))
 	assert.True(t, heavyLicense.CanDrive(VehicleTypeLight))
 	assert.True(t, heavyLicense.CanDrive(VehicleTypeNPR))
 	assert.True(t, heavyLicense.CanDrive(VehicleTypeStake))

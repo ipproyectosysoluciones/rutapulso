@@ -8,19 +8,6 @@ packages:
   # Shared Packages
   - 'packages/*'
 
-# Hoist configuration for better deduplication
-hoist:
-  - '**/types/**'
-  - '**/schemas/**'
-
-# Never hoist these (keep in each package)
-neverHoist:
-  - '@angular/**'
-  - '@nestjs/**'
-  - 'rxjs/**'
-  - 'zone.js/**'
-  - 'typescript/**'
-
 # Override peer dependency resolution
 packageExtensions:
   # Angular peer deps
@@ -38,3 +25,10 @@ packageExtensions:
   '@angular/router@*':
     peerDependencies:
       rxjs: '*'
+
+# Postinstall scripts permitidos (pnpm 10+ los bloquea por defecto)
+allowBuilds:
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+  nice-napi: true

@@ -5,11 +5,11 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/domain"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/infrastructure/sqlc"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/interfaces"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/infrastructure/sqlc"
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type StockMovementRepository struct {
@@ -22,27 +22,27 @@ func NewStockMovementRepository(queries *sqlc.Queries) *StockMovementRepository 
 
 func (r *StockMovementRepository) Create(ctx context.Context, movement *domain.StockMovement) error {
 	_, err := r.queries.CreateStockMovement(ctx, sqlc.CreateStockMovementParams{
-		ID:               movement.ID.UUID(),
-		TenantID:         movement.TenantID,
-		PartID:           movement.PartID.UUID(),
-		WarehouseID:      movement.WarehouseID.UUID(),
-		FromWarehouseID:  NullUUID(WarehouseIDToUUIDPtr(movement.FromWarehouseID)),
-		ToWarehouseID:    NullUUID(WarehouseIDToUUIDPtr(movement.ToWarehouseID)),
-		LocationCode:     movement.LocationCode.String(),
-		MovementType:     string(movement.MovementType),
-		Quantity:         DecimalToNumeric(movement.Quantity.Value()),
-		UnitCost:         DecimalToNumeric(movement.UnitCost.Value()),
-		ReferenceType:    NullString(&movement.ReferenceType),
-		ReferenceID:      NullUUID(movement.ReferenceID),
-		ReferenceNumber:  NullString(&movement.ReferenceNumber),
-		BatchNumber:      NullString(movement.BatchNumber),
-		SerialNumber:     NullString(movement.SerialNumber),
-		ExpiryDate:       NullTimeToPgTimestamptz(movement.ExpiryDate),
-		Notes:            NullStringToPgText(&movement.Notes),
-		PerformedBy:      movement.PerformedBy,
-		ApprovedBy:       NullStringToPgText(movement.ApprovedBy),
-		ApprovedAt:       NullTimeToPgTimestamptz(movement.ApprovedAt),
-		CreatedAt:        movement.CreatedAt,
+		ID:              movement.ID.UUID(),
+		TenantID:        movement.TenantID,
+		PartID:          movement.PartID.UUID(),
+		WarehouseID:     movement.WarehouseID.UUID(),
+		FromWarehouseID: NullUUID(WarehouseIDToUUIDPtr(movement.FromWarehouseID)),
+		ToWarehouseID:   NullUUID(WarehouseIDToUUIDPtr(movement.ToWarehouseID)),
+		LocationCode:    movement.LocationCode.String(),
+		MovementType:    string(movement.MovementType),
+		Quantity:        DecimalToNumeric(movement.Quantity.Value()),
+		UnitCost:        DecimalToNumeric(movement.UnitCost.Value()),
+		ReferenceType:   NullString(&movement.ReferenceType),
+		ReferenceID:     NullUUID(movement.ReferenceID),
+		ReferenceNumber: NullString(&movement.ReferenceNumber),
+		BatchNumber:     NullString(movement.BatchNumber),
+		SerialNumber:    NullString(movement.SerialNumber),
+		ExpiryDate:      NullTimeToPgTimestamptz(movement.ExpiryDate),
+		Notes:           NullStringToPgText(&movement.Notes),
+		PerformedBy:     movement.PerformedBy,
+		ApprovedBy:      NullStringToPgText(movement.ApprovedBy),
+		ApprovedAt:      NullTimeToPgTimestamptz(movement.ApprovedAt),
+		CreatedAt:       movement.CreatedAt,
 	})
 	return err
 }
@@ -108,15 +108,15 @@ func (r *StockMovementRepository) List(ctx context.Context, tenantID string, fil
 	}
 
 	rows, err := r.queries.ListStockMovements(ctx, sqlc.ListStockMovementsParams{
-		Column1: tenantID,
-		Column2: partIDVal,
-		Column3: warehouseIDVal,
-		Column4: movementTypeVal,
-		Column5: fromDate,
-		Column6: toDate,
-		Column7: filter.ReferenceType,
-		Column8: filter.PerformedBy,
-		Column9: int32(limit),
+		Column1:  tenantID,
+		Column2:  partIDVal,
+		Column3:  warehouseIDVal,
+		Column4:  movementTypeVal,
+		Column5:  fromDate,
+		Column6:  toDate,
+		Column7:  filter.ReferenceType,
+		Column8:  filter.PerformedBy,
+		Column9:  int32(limit),
 		Column10: int32(offset),
 	})
 	if err != nil {

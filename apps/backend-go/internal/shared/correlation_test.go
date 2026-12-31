@@ -81,10 +81,10 @@ func TestCorrelationMiddleware(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name           string
-		header         string
-		wantStatus     int
-		wantHeader     string
+		name       string
+		header     string
+		wantStatus int
+		wantHeader string
 	}{
 		{
 			name:       "with existing correlation ID",
@@ -153,7 +153,7 @@ func TestCorrelationRoundTripper(t *testing.T) {
 	roundTripper := &CorrelationRoundTripper{Base: nil}
 	// We can't actually make HTTP request in unit test without server
 	// Just verify header is set
-	roundTripper.RoundTrip(req)
+	_, _ = roundTripper.RoundTrip(req)
 
 	if req.Header.Get(CorrelationIDHeader) != correlationID {
 		t.Errorf("Request header = %s, want %s", req.Header.Get(CorrelationIDHeader), correlationID)
@@ -167,7 +167,7 @@ func TestCorrelationRoundTripper_NoCorrelation(t *testing.T) {
 	req = req.WithContext(context.Background())
 
 	roundTripper := &CorrelationRoundTripper{Base: nil}
-	roundTripper.RoundTrip(req)
+	_, _ = roundTripper.RoundTrip(req)
 
 	if req.Header.Get(CorrelationIDHeader) != "" {
 		t.Error("Request header should not have correlation ID when not in context")
@@ -285,18 +285,18 @@ func TestParseTraceparent(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name     string
-		input    string
-		wantTrace string
+		name       string
+		input      string
+		wantTrace  string
 		wantParent string
-		wantOK   bool
+		wantOK     bool
 	}{
 		{
-			name:      "valid traceparent",
-			input:     "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203301-01",
-			wantTrace: "0af7651916cd43dd8448eb211c80319c",
+			name:       "valid traceparent",
+			input:      "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203301-01",
+			wantTrace:  "0af7651916cd43dd8448eb211c80319c",
 			wantParent: "b7ad6b7169203301",
-			wantOK:    true,
+			wantOK:     true,
 		},
 		{
 			name:   "invalid format (too few parts)",

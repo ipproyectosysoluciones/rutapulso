@@ -2,7 +2,10 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "dom"],
+    "lib": [
+      "ES2022",
+      "dom"
+    ],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "preserve",
@@ -19,19 +22,48 @@
     "sourceMap": true,
     "baseUrl": ".",
     "paths": {
-      "@rutapulso/frontend/*": ["src/*"],
-      "@rutapulso/frontend/core": ["src/app/core"],
-      "@rutapulso/frontend/shared": ["src/app/shared"],
-      "@rutapulso/frontend/features": ["src/app/features"],
-      "@rutapulso/frontend/layout": ["src/app/layout"],
-      "@rutapulso/frontend/routing": ["src/app/routing"],
-      "@rutapulso/types": ["../../packages/types/src"],
-      "@rutapulso/schemas": ["../../packages/schemas/src"],
-      "@rutapulso/ui": ["../../packages/ui/src"],
-      "@rutapulso/design-tokens": ["../../packages/design-tokens/src"],
-      "@rutapulso/testing": ["../../packages/testing/src"]
+      "@rutapulso/frontend/*": [
+        "src/*"
+      ],
+      "@rutapulso/frontend/core": [
+        "src/app/core"
+      ],
+      "@rutapulso/frontend/shared": [
+        "src/app/shared"
+      ],
+      "@rutapulso/frontend/features": [
+        "src/app/features"
+      ],
+      "@rutapulso/frontend/layout": [
+        "src/app/layout"
+      ],
+      "@rutapulso/frontend/routing": [
+        "src/app/routing"
+      ],
+      "@rutapulso/types": [
+        "../../packages/types/src"
+      ],
+      "@rutapulso/schemas": [
+        "../../packages/schemas/src"
+      ],
+      "@rutapulso/ui": [
+        "../../packages/ui/src"
+      ],
+      "@rutapulso/design-tokens": [
+        "../../packages/design-tokens/src"
+      ],
+      "@rutapulso/testing": [
+        "../../packages/testing/src"
+      ]
     },
-    "types": ["node", "jest", "@angular/localize"]
+    "types": [
+      "node",
+      "jest"
+    ],
+    "typeRoots": [
+      "node_modules/@types",
+      "../../node_modules/@types"
+    ]
   },
   "include": [
     "src/**/*.ts",
@@ -39,5 +71,11 @@
     "*.config.ts",
     "*.config.js"
   ],
-  "exclude": ["node_modules", "dist", "**/*.spec.ts", "**/*.test.ts", "**/*.e2e.ts"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "**/*.e2e.ts"
+  ]
 }

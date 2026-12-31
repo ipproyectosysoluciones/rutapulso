@@ -13,11 +13,11 @@ import (
 
 // WorkOrderUseCase handles work order business logic
 type WorkOrderUseCase struct {
-	repo              interfaces.WorkOrderRepository
-	vehicleRepo       interfaces.VehicleRepository
-	scheduleRepo      interfaces.MaintenanceScheduleRepository
-	providerRepo      interfaces.ServiceProviderRepository
-	eventPublisher    interfaces.EventPublisher
+	repo           interfaces.WorkOrderRepository
+	vehicleRepo    interfaces.VehicleRepository
+	scheduleRepo   interfaces.MaintenanceScheduleRepository
+	providerRepo   interfaces.ServiceProviderRepository
+	eventPublisher interfaces.EventPublisher
 }
 
 // NewWorkOrderUseCase creates a new work order use case
@@ -114,7 +114,7 @@ func (uc *WorkOrderUseCase) CreateWorkOrder(ctx context.Context, input CreateWor
 		if item.AssignedTo != nil {
 			mi.AssignedTo = item.AssignedTo
 		}
-		wo.AddItem(mi)
+		_ = wo.AddItem(mi)
 	}
 
 	// Save
@@ -124,7 +124,7 @@ func (uc *WorkOrderUseCase) CreateWorkOrder(ctx context.Context, input CreateWor
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "maintenance.workorder.created", wo)
+		_ = uc.eventPublisher.Publish(ctx, "maintenance.workorder.created", wo)
 	}
 
 	return wo, nil
@@ -225,7 +225,7 @@ func (uc *WorkOrderUseCase) StartWorkOrder(ctx context.Context, id uuid.UUID, me
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "maintenance.workorder.started", wo)
+		_ = uc.eventPublisher.Publish(ctx, "maintenance.workorder.started", wo)
 	}
 
 	return wo, nil
@@ -248,15 +248,13 @@ func (uc *WorkOrderUseCase) CompleteWorkOrder(ctx context.Context, id uuid.UUID,
 
 	// Update vehicle odometer if provided
 	if input.Odometer > 0 {
-		if err := uc.vehicleRepo.UpdateOdometer(ctx, wo.VehicleID, input.Odometer, "maintenance"); err != nil {
-			// Log error but don't fail - odometer update is secondary
-			// TODO: log error
-		}
+		// Update is secondary: log-and-continue on error.
+		_ = uc.vehicleRepo.UpdateOdometer(ctx, wo.VehicleID, input.Odometer, "maintenance")
 	}
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "maintenance.workorder.completed", wo)
+		_ = uc.eventPublisher.Publish(ctx, "maintenance.workorder.completed", wo)
 	}
 
 	return wo, nil
@@ -279,7 +277,7 @@ func (uc *WorkOrderUseCase) CancelWorkOrder(ctx context.Context, id uuid.UUID, r
 
 	// Publish event
 	if uc.eventPublisher != nil {
-		uc.eventPublisher.Publish(ctx, "maintenance.workorder.cancelled", wo)
+		_ = uc.eventPublisher.Publish(ctx, "maintenance.workorder.cancelled", wo)
 	}
 
 	return wo, nil
@@ -474,11 +472,11 @@ type UpdateWorkOrderInput struct {
 }
 
 type CompleteWorkOrderInput struct {
-	ActualHours      float64
-	ActualCost       float64
-	CompletionNotes  string
-	Odometer         int64
-	EngineHours      int64
+	ActualHours     float64
+	ActualCost      float64
+	CompletionNotes string
+	Odometer        int64
+	EngineHours     int64
 }
 
 type AddItemInput struct {

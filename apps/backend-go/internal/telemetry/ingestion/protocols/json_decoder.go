@@ -6,19 +6,19 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/domain"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/domain"
 )
 
 // JSONPayload represents the standard JSON telemetry payload
 type JSONPayload struct {
-	DeviceID  string                 `json:"device_id"`
-	Timestamp int64                  `json:"timestamp"` // Unix ms
-	Type      string                 `json:"type"`      // location, speed, rpm, fuel, dtc, harsh, etc.
-	Value     float64                `json:"value,omitempty"`
-	StringVal string                 `json:"string_value,omitempty"`
-	Location  *JSONLocation          `json:"location,omitempty"`
-	Metadata  map[string]string      `json:"metadata,omitempty"`
+	DeviceID  string            `json:"device_id"`
+	Timestamp int64             `json:"timestamp"` // Unix ms
+	Type      string            `json:"type"`      // location, speed, rpm, fuel, dtc, harsh, etc.
+	Value     float64           `json:"value,omitempty"`
+	StringVal string            `json:"string_value,omitempty"`
+	Location  *JSONLocation     `json:"location,omitempty"`
+	Metadata  map[string]string `json:"metadata,omitempty"`
 }
 
 type JSONLocation struct {
@@ -134,9 +134,9 @@ func (d *JSONDecoder) Decode(deviceIDStr, tenantIDStr string, payload []byte, ti
 
 // BatchJSONPayload for batch JSON messages
 type BatchJSONPayload struct {
-	DeviceID  string        `json:"device_id"`
-	TenantID  string        `json:"tenant_id"`
-	Readings  []JSONPayload `json:"readings"`
+	DeviceID string        `json:"device_id"`
+	TenantID string        `json:"tenant_id"`
+	Readings []JSONPayload `json:"readings"`
 }
 
 // DecodeBatch decodes a batch of JSON readings

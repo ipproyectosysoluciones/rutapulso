@@ -1,15 +1,26 @@
-import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';
-import { provideHttpClient, withInterceptors, withFetch } from '@angular/common/http';
-import { provideAnimations } from '@angular/platform-browser/animations';
-import { provideServiceWorker } from '@angular/service-worker';
-import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query-experimental';
-import { provideZonelessChangeDetection } from '@angular/core';
+import { bootstrapApplication } from "@angular/platform-browser";
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withViewTransitions,
+} from "@angular/router";
+import {
+  provideHttpClient,
+  withInterceptors,
+  withFetch,
+} from "@angular/common/http";
+import { provideAnimations } from "@angular/platform-browser/animations";
+import { provideServiceWorker } from "@angular/service-worker";
+import {
+  provideTanStackQuery,
+  QueryClient,
+} from "@tanstack/angular-query-experimental";
+import { provideZonelessChangeDetection } from "@angular/core";
 
-import { AppComponent } from './app/app.component';
-import { routes } from './app/app.routes';
-import { httpInterceptors } from './app/core/interceptors';
-import { environment } from './environments/environment';
+import { AppComponent } from "./app/app.component";
+import { routes } from "./app/app.routes";
+import { httpInterceptors } from "./app/core/interceptors";
+import { environment } from "./environments/environment";
 
 // Initialize Query Client
 const queryClient = new QueryClient({
@@ -18,7 +29,11 @@ const queryClient = new QueryClient({
       staleTime: 30000, // 30 seconds
       gcTime: 300000, // 5 minutes
       retry: (failureCount, error: unknown) => {
-        if (error instanceof Response && error.status >= 400 && error.status < 500) {
+        if (
+          error instanceof Response &&
+          error.status >= 400 &&
+          error.status < 500
+        ) {
           return false; // Don't retry client errors
         }
         return failureCount < 3;
@@ -50,9 +65,9 @@ bootstrapApplication(AppComponent, {
     provideTanStackQuery(queryClient),
 
     // Service Worker (PWA)
-    provideServiceWorker('ngsw-worker.js', {
+    provideServiceWorker("ngsw-worker.js", {
       enabled: environment.production,
-      registrationStrategy: 'registerWhenStable:30000',
+      registrationStrategy: "registerWhenStable:30000",
     }),
   ],
-}).catch((err) => console.error('Bootstrap failed:', err));
+}).catch((err) => console.error("Bootstrap failed:", err));

@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/lestrrat-go/jwx/v4/jwk"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
+	"github.com/lestrrat-go/jwx/v4/jwk"
 	"go.uber.org/zap"
 )
 
@@ -79,7 +79,7 @@ func (j *JWKSClient) fetchKeys(kid string) (interface{}, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode != http.StatusOK {
 		return nil, ErrJWKSFetchFailed
@@ -186,15 +186,15 @@ func AuthMiddleware(cfg AuthConfig) func(http.Handler) http.Handler {
 func writeError(w http.ResponseWriter, status int, message string) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	w.Write([]byte(`{"error":"` + message + `"}`))
+	_, _ = w.Write([]byte(`{"error":"` + message + `"}`))
 }
 
 // Custom errors
 var (
-	ErrJWKSFetchFailed     = &AuthError{Message: "failed to fetch JWKS"}
-	ErrKeyNotFound         = &AuthError{Message: "key not found in JWKS"}
+	ErrJWKSFetchFailed      = &AuthError{Message: "failed to fetch JWKS"}
+	ErrKeyNotFound          = &AuthError{Message: "key not found in JWKS"}
 	ErrInvalidSigningMethod = &AuthError{Message: "invalid signing method"}
-	ErrMissingKeyID        = &AuthError{Message: "missing key ID in token header"}
+	ErrMissingKeyID         = &AuthError{Message: "missing key ID in token header"}
 )
 
 type AuthError struct {

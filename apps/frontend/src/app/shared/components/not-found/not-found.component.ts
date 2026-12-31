@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { LucideAngularModule, Home, Search, HelpCircle, RotateCcw } from 'lucide-angular';
+import { Component } from "@angular/core";
+import { RouterLink } from "@angular/router";
+import {
+  LucideAngularModule,
+  Home,
+  Search,
+  HelpCircle,
+  RotateCcw,
+} from "lucide-angular";
 
 @Component({
-  selector: 'rtp-not-found',
+  selector: "rtp-not-found",
   standalone: true,
   imports: [RouterLink, LucideAngularModule],
   template: `
@@ -11,27 +17,37 @@ import { LucideAngularModule, Home, Search, HelpCircle, RotateCcw } from 'lucide
       <div class="text-center max-w-md">
         <!-- Error code -->
         <div class="mb-6">
-          <span class="font-display font-bold text-9xl lg:text-[12rem] text-navy-100 dark:text-navy-900">404</span>
+          <span
+            class="font-display font-bold text-9xl lg:text-[12rem] text-navy-100 dark:text-navy-900"
+            >404</span
+          >
         </div>
 
         <!-- Icon -->
         <div class="mb-6">
-          <lucide-icon [img]="SearchIcon" class="w-16 h-16 mx-auto text-navy-300 dark:text-navy-600" />
+          <lucide-icon
+            [img]="SearchIcon"
+            class="w-16 h-16 mx-auto text-navy-300 dark:text-navy-600"
+          />
         </div>
 
         <!-- Title -->
-        <h1 class="text-2xl lg:text-3xl font-display font-bold text-navy-900 dark:text-white mb-3">
+        <h1
+          class="text-2xl lg:text-3xl font-display font-bold text-navy-900 dark:text-white mb-3"
+        >
           Página No Encontrada
         </h1>
 
         <!-- Description -->
         <p class="text-navy-600 dark:text-navy-300 mb-8 text-lg">
-          Lo sentimos, la página que buscas no existe o ha sido movida.
-          Verifica la URL o navega desde el menú principal.
+          Lo sentimos, la página que buscas no existe o ha sido movida. Verifica
+          la URL o navega desde el menú principal.
         </p>
 
         <!-- Actions -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div
+          class="flex flex-col sm:flex-row items-center justify-center gap-4"
+        >
           <a
             routerLink="/dashboard"
             class="btn btn-primary btn-lg w-full sm:w-auto"
@@ -75,11 +91,13 @@ import { LucideAngularModule, Home, Search, HelpCircle, RotateCcw } from 'lucide
       </div>
     </div>
   `,
-  styles: [`
-    :host {
-      display: block;
-    }
-  `],
+  styles: [
+    `
+      :host {
+        display: block;
+      }
+    `,
+  ],
 })
 export class NotFoundComponent {
   readonly HomeIcon = Home;

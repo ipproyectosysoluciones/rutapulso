@@ -3,7 +3,6 @@ package shared
 import (
 	"context"
 	"net/http"
-	"strings"
 
 	"github.com/google/uuid"
 )
@@ -92,15 +91,8 @@ func TenantMiddleware(next http.Handler) http.Handler {
 			return
 		}
 
-		// Try subdomain (tenant.rutapulso.com)
-		host := r.Host
-		if idx := strings.Index(host, "."); idx > 0 {
-			subdomain := host[:idx]
-			if subdomain != "api" && subdomain != "app" && subdomain != "www" {
-				// In real implementation, lookup tenant by subdomain
-				// For now, require explicit header
-			}
-		}
+		// Subdomain routing (tenant.rutapulso.com) is future work;
+		// tenant lookup currently requires the explicit header.
 
 		http.Error(w, "Tenant ID required", http.StatusBadRequest)
 	})
@@ -128,28 +120,28 @@ func ValidateTenantAccess(ctx context.Context, resourceTenantID uuid.UUID) error
 // =============================================================================
 
 type TenantConfig struct {
-	ID          uuid.UUID `json:"id"`
-	Name        string    `json:"name"`
-	Country     string    `json:"country"`      // CO, CL, MX, AR
-	Currency    string    `json:"currency"`     // COP, CLP, MXN, ARS, USD
-	Timezone    string    `json:"timezone"`     // America/Bogota, etc.
-	Locale      string    `json:"locale"`       // es-CO, es-CL, es-MX, es-AR, en-US
-	Subdomain   string    `json:"subdomain"`    // tenant subdomain
-	Active      bool      `json:"active"`
-	Settings    TenantSettings `json:"settings"`
+	ID        uuid.UUID      `json:"id"`
+	Name      string         `json:"name"`
+	Country   string         `json:"country"`   // CO, CL, MX, AR
+	Currency  string         `json:"currency"`  // COP, CLP, MXN, ARS, USD
+	Timezone  string         `json:"timezone"`  // America/Bogota, etc.
+	Locale    string         `json:"locale"`    // es-CO, es-CL, es-MX, es-AR, en-US
+	Subdomain string         `json:"subdomain"` // tenant subdomain
+	Active    bool           `json:"active"`
+	Settings  TenantSettings `json:"settings"`
 }
 
 type TenantSettings struct {
-	EinvoicingProvider string `json:"einvoicing_provider"` // carvajal, tecnoimpresores, etc.
-	AccountingStandard string `json:"accounting_standard"` // NIIF_PLENAS, IFRS, NIF, RT_FACPCE
+	EinvoicingProvider string          `json:"einvoicing_provider"` // carvajal, tecnoimpresores, etc.
+	AccountingStandard string          `json:"accounting_standard"` // NIIF_PLENAS, IFRS, NIF, RT_FACPCE
 	Features           map[string]bool `json:"features"`
-	Limits             TenantLimits `json:"limits"`
+	Limits             TenantLimits    `json:"limits"`
 }
 
 type TenantLimits struct {
-	MaxVehicles    int `json:"max_vehicles"`
-	MaxDrivers     int `json:"max_drivers"`
-	MaxUsers       int `json:"max_users"`
-	MaxStorageGB   int `json:"max_storage_gb"`
-	APIRateLimit   int `json:"api_rate_limit"` // requests per minute
+	MaxVehicles  int `json:"max_vehicles"`
+	MaxDrivers   int `json:"max_drivers"`
+	MaxUsers     int `json:"max_users"`
+	MaxStorageGB int `json:"max_storage_gb"`
+	APIRateLimit int `json:"api_rate_limit"` // requests per minute
 }

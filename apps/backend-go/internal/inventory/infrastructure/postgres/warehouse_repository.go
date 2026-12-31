@@ -3,11 +3,11 @@ package postgres
 import (
 	"context"
 
-	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/domain"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/infrastructure/sqlc"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/interfaces"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/infrastructure/sqlc"
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type WarehouseRepository struct {
@@ -20,27 +20,27 @@ func NewWarehouseRepository(queries *sqlc.Queries) *WarehouseRepository {
 
 func (r *WarehouseRepository) Create(ctx context.Context, warehouse *domain.Warehouse) error {
 	_, err := r.queries.CreateWarehouse(ctx, sqlc.CreateWarehouseParams{
-		ID:          warehouse.ID.UUID(),
-		TenantID:    warehouse.TenantID,
-		Code:        warehouse.Code.String(),
-		Name:        warehouse.Name,
-		Description: NullStringToPgText(&warehouse.Description),
-		Street:      NullStringToPgText(&warehouse.Address.Street),
-		City:        NullStringToPgText(&warehouse.Address.City),
-		State:       NullStringToPgText(&warehouse.Address.State),
-		PostalCode:  NullStringToPgText(&warehouse.Address.PostalCode),
-		Country:     NullStringToPgText(&warehouse.Address.Country),
-		ContactName: NullStringToPgText(&warehouse.Contact.Name),
+		ID:           warehouse.ID.UUID(),
+		TenantID:     warehouse.TenantID,
+		Code:         warehouse.Code.String(),
+		Name:         warehouse.Name,
+		Description:  NullStringToPgText(&warehouse.Description),
+		Street:       NullStringToPgText(&warehouse.Address.Street),
+		City:         NullStringToPgText(&warehouse.Address.City),
+		State:        NullStringToPgText(&warehouse.Address.State),
+		PostalCode:   NullStringToPgText(&warehouse.Address.PostalCode),
+		Country:      NullStringToPgText(&warehouse.Address.Country),
+		ContactName:  NullStringToPgText(&warehouse.Contact.Name),
 		ContactPhone: NullStringToPgText(&warehouse.Contact.Phone),
 		ContactEmail: NullStringToPgText(&warehouse.Contact.Email),
-		IsDefault:   warehouse.IsDefault,
-		IsActive:    warehouse.IsActive,
-		Timezone:    warehouse.Timezone,
-		Metadata:    []byte("{}"),
-		CreatedAt:   warehouse.CreatedAt,
-		UpdatedAt:   warehouse.UpdatedAt,
-		CreatedBy:   warehouse.CreatedBy,
-		UpdatedBy:   warehouse.UpdatedBy,
+		IsDefault:    warehouse.IsDefault,
+		IsActive:     warehouse.IsActive,
+		Timezone:     warehouse.Timezone,
+		Metadata:     []byte("{}"),
+		CreatedAt:    warehouse.CreatedAt,
+		UpdatedAt:    warehouse.UpdatedAt,
+		CreatedBy:    warehouse.CreatedBy,
+		UpdatedBy:    warehouse.UpdatedBy,
 	})
 	return err
 }
@@ -186,26 +186,26 @@ func (r *WarehouseRepository) SetDefault(ctx context.Context, tenantID string, i
 func (r *WarehouseRepository) rowToWarehouse(row sqlc.InventoryWarehouse) (*domain.Warehouse, error) {
 	code, _ := domain.NewWarehouseCode(row.Code)
 	return &domain.Warehouse{
-		ID: domain.WarehouseID(PgUUIDToUUID(pgtype.UUID{Bytes: row.ID, Valid: true})),
-		TenantID: row.TenantID,
-		Code: code,
-		Name: row.Name,
+		ID:          domain.WarehouseID(PgUUIDToUUID(pgtype.UUID{Bytes: row.ID, Valid: true})),
+		TenantID:    row.TenantID,
+		Code:        code,
+		Name:        row.Name,
 		Description: row.Description.String,
 		Address: &domain.Address{
-			Street: row.Street.String,
-			City: row.City.String,
-			State: row.State.String,
+			Street:     row.Street.String,
+			City:       row.City.String,
+			State:      row.State.String,
 			PostalCode: row.PostalCode.String,
-			Country: row.Country.String,
+			Country:    row.Country.String,
 		},
 		Contact: &domain.Contact{
-			Name: row.ContactName.String,
+			Name:  row.ContactName.String,
 			Phone: row.ContactPhone.String,
 			Email: row.ContactEmail.String,
 		},
 		IsDefault: row.IsDefault,
-		IsActive: row.IsActive,
-		Timezone: row.Timezone,
+		IsActive:  row.IsActive,
+		Timezone:  row.Timezone,
 		CreatedAt: row.CreatedAt,
 		UpdatedAt: row.UpdatedAt,
 		CreatedBy: row.CreatedBy,

@@ -16,7 +16,7 @@ import (
 type correlationIDKey string
 
 const (
-	CorrelationIDHeader = "X-Correlation-ID"
+	CorrelationIDHeader                  = "X-Correlation-ID"
 	CorrelationIDKey    correlationIDKey = "correlation_id"
 )
 

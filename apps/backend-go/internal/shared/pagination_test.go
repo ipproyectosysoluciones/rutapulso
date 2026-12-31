@@ -72,66 +72,66 @@ func TestPageRequest_Validate(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name        string
-		req         PageRequest
-		maxLimit    int
-		wantError   bool
-		errorCode   ErrorCode
+		name      string
+		req       PageRequest
+		maxLimit  int
+		wantError bool
+		errorCode ErrorCode
 	}{
 		{
-			name:     "default values",
-			req:      PageRequest{},
-			maxLimit: 100,
+			name:      "default values",
+			req:       PageRequest{},
+			maxLimit:  100,
 			wantError: false,
 		},
 		{
-			name:     "valid limit",
-			req:      PageRequest{Limit: 50},
-			maxLimit: 100,
+			name:      "valid limit",
+			req:       PageRequest{Limit: 50},
+			maxLimit:  100,
 			wantError: false,
 		},
 		{
-			name:     "limit exceeds max",
-			req:      PageRequest{Limit: 150},
-			maxLimit: 100,
+			name:      "limit exceeds max",
+			req:       PageRequest{Limit: 150},
+			maxLimit:  100,
 			wantError: true,
 			errorCode: ErrCodeValidation,
 		},
 		{
-			name:     "zero limit (defaults to 20)",
-			req:      PageRequest{Limit: 0},
-			maxLimit: 100,
+			name:      "zero limit (defaults to 20)",
+			req:       PageRequest{Limit: 0},
+			maxLimit:  100,
 			wantError: false,
 		},
 		{
-			name:     "negative limit (defaults to 20)",
-			req:      PageRequest{Limit: -10},
-			maxLimit: 100,
+			name:      "negative limit (defaults to 20)",
+			req:       PageRequest{Limit: -10},
+			maxLimit:  100,
 			wantError: false,
 		},
 		{
-			name:     "valid sort",
-			req:      PageRequest{Sort: "created_at"},
-			maxLimit: 100,
+			name:      "valid sort",
+			req:       PageRequest{Sort: "created_at"},
+			maxLimit:  100,
 			wantError: false,
 		},
 		{
-			name:     "valid sort descending",
-			req:      PageRequest{Sort: "-created_at"},
-			maxLimit: 100,
+			name:      "valid sort descending",
+			req:       PageRequest{Sort: "-created_at"},
+			maxLimit:  100,
 			wantError: false,
 		},
 		{
-			name:     "invalid sort field",
-			req:      PageRequest{Sort: "invalid_field"},
-			maxLimit: 100,
+			name:      "invalid sort field",
+			req:       PageRequest{Sort: "invalid_field"},
+			maxLimit:  100,
 			wantError: true,
 			errorCode: ErrCodeValidation,
 		},
 		{
-			name:     "valid cursor",
-			req:      PageRequest{Cursor: EncodeCursor(50)},
-			maxLimit: 100,
+			name:      "valid cursor",
+			req:       PageRequest{Cursor: EncodeCursor(50)},
+			maxLimit:  100,
 			wantError: false,
 		},
 	}
@@ -244,11 +244,11 @@ func TestParseSort(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name       string
-		input      string
-		wantField  string
-		wantDir    SortDirection
-		wantError  bool
+		name      string
+		input     string
+		wantField string
+		wantDir   SortDirection
+		wantError bool
 	}{
 		{
 			name:      "empty (default)",

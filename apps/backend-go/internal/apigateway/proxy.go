@@ -1,6 +1,7 @@
 package apigateway
 
 import (
+	"net"
 	"net/http"
 	"net/http/httputil"
 	"net/url"
@@ -32,57 +33,54 @@ func NewProxyHandler(cfg ProxyConfig) *ProxyHandler {
 			continue
 		}
 
-		proxy := httputil.NewSingleHostReverseProxy(targetURL)
+		proxy := &httputil.ReverseProxy{
+			Rewrite: func(pr *httputil.ProxyRequest) {
+				pr.SetURL(targetURL)
+				pr.Out.Host = pr.In.Host
 
-		// Customize director to handle path stripping and headers
-		originalDirector := proxy.Director
-		proxy.Director = func(req *http.Request) {
-			originalDirector(req)
-
-			// Strip path prefix if configured
-			if route.StripPrefix {
-				req.URL.Path = strings.TrimPrefix(req.URL.Path, route.PathPrefix)
-				if req.URL.Path == "" || !strings.HasPrefix(req.URL.Path, "/") {
-					req.URL.Path = "/" + req.URL.Path
+				// Strip path prefix if configured
+				if route.StripPrefix {
+					pr.Out.URL.Path = strings.TrimPrefix(pr.Out.URL.Path, route.PathPrefix)
+					if pr.Out.URL.Path == "" || !strings.HasPrefix(pr.Out.URL.Path, "/") {
+						pr.Out.URL.Path = "/" + pr.Out.URL.Path
+					}
 				}
-			}
 
-			// Add custom headers
-			for k, v := range route.Headers {
-				req.Header.Set(k, v)
-			}
+				// Add custom headers
+				for k, v := range route.Headers {
+					pr.Out.Header.Set(k, v)
+				}
 
-			// Forward correlation ID
-			if correlationID := req.Header.Get("X-Correlation-ID"); correlationID != "" {
-				req.Header.Set("X-Correlation-ID", correlationID)
-			}
+				// Forward correlation ID
+				if correlationID := pr.In.Header.Get("X-Correlation-ID"); correlationID != "" {
+					pr.Out.Header.Set("X-Correlation-ID", correlationID)
+				}
 
-			// Add X-Forwarded headers
-			req.Header.Set("X-Forwarded-Host", req.Host)
-			req.Header.Set("X-Forwarded-Proto", "http")
-		}
+				// Add X-Forwarded headers
+				pr.Out.Header.Set("X-Forwarded-Host", pr.In.Host)
+				pr.Out.Header.Set("X-Forwarded-Proto", "http")
+			},
 
-		// Customize error handler
-		proxy.ErrorHandler = func(w http.ResponseWriter, r *http.Request, err error) {
-			logger.Error("Proxy error",
-				zap.String("route", name),
-				zap.String("target", route.Target),
-				zap.Error(err),
-			)
-			w.Header().Set("Content-Type", "application/json")
-			w.WriteHeader(http.StatusBadGateway)
-			w.Write([]byte(`{"error":"bad gateway"}`))
-		}
+			ErrorHandler: func(w http.ResponseWriter, r *http.Request, err error) {
+				logger.Error("Proxy error",
+					zap.String("route", name),
+					zap.String("target", route.Target),
+					zap.Error(err),
+				)
+				w.Header().Set("Content-Type", "application/json")
+				w.WriteHeader(http.StatusBadGateway)
+				_, _ = w.Write([]byte(`{"error":"bad gateway"}`))
+			},
 
-		// Customize transport for timeouts and retries
-		proxy.Transport = &http.Transport{
-			Proxy:                 http.ProxyFromEnvironment,
-			DialContext:           proxy.Transport.(*http.Transport).DialContext,
-			MaxIdleConns:          100,
-			IdleConnTimeout:       90 * time.Second,
-			TLSHandshakeTimeout:   10 * time.Second,
-			ExpectContinueTimeout: 1 * time.Second,
-			ResponseHeaderTimeout: route.Timeout,
+			Transport: &http.Transport{
+				Proxy:                 http.ProxyFromEnvironment,
+				DialContext:           (&net.Dialer{Timeout: 30 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
+				MaxIdleConns:          100,
+				IdleConnTimeout:       90 * time.Second,
+				TLSHandshakeTimeout:   10 * time.Second,
+				ExpectContinueTimeout: 1 * time.Second,
+				ResponseHeaderTimeout: route.Timeout,
+			},
 		}
 
 		ph.proxies[name] = proxy
@@ -106,7 +104,7 @@ func (ph *ProxyHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// No matching route
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusNotFound)
-	w.Write([]byte(`{"error":"route not found"}`))
+	_, _ = w.Write([]byte(`{"error":"route not found"}`))
 }
 
 // RouteHandler returns a chi.Router with all proxy routes mounted
@@ -129,8 +127,8 @@ func RetryableProxy(proxy *httputil.ReverseProxy, maxRetries int, retryInterval 
 	originalTransport := retryProxy.Transport
 
 	retryProxy.Transport = &retryTransport{
-		transport:   originalTransport,
-		maxRetries:  maxRetries,
+		transport:     originalTransport,
+		maxRetries:    maxRetries,
 		retryInterval: retryInterval,
 	}
 

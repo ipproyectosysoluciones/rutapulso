@@ -5,9 +5,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/domain"
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/shopspring/decimal"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/inventory/domain"
 )
 
 // UUIDToPgUUID convierte uuid.UUID a pgtype.UUID
@@ -26,7 +26,7 @@ func PgUUIDToUUID(pg pgtype.UUID) uuid.UUID {
 // DecimalToNumeric convierte decimal.Decimal a pgtype.Numeric
 func DecimalToNumeric(d decimal.Decimal) pgtype.Numeric {
 	var n pgtype.Numeric
-	n.Scan(d.String())
+	_ = n.Scan(d.String())
 	return n
 }
 

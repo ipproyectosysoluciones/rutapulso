@@ -141,15 +141,15 @@ func TestTenantMiddleware(t *testing.T) {
 	tenantID := uuid.New()
 
 	tests := []struct {
-		name           string
-		headers        map[string]string
-		wantStatus     int
-		wantTenantID   uuid.UUID
+		name         string
+		headers      map[string]string
+		wantStatus   int
+		wantTenantID uuid.UUID
 	}{
 		{
-			name:       "valid X-Tenant-ID header",
-			headers:    map[string]string{"X-Tenant-ID": tenantID.String()},
-			wantStatus: http.StatusOK,
+			name:         "valid X-Tenant-ID header",
+			headers:      map[string]string{"X-Tenant-ID": tenantID.String()},
+			wantStatus:   http.StatusOK,
 			wantTenantID: tenantID,
 		},
 		{
@@ -201,14 +201,14 @@ func TestTenantConfig(t *testing.T) {
 	t.Parallel()
 
 	config := TenantConfig{
-		ID:       uuid.New(),
-		Name:     "Test Tenant",
-		Country:  "CO",
-		Currency: "COP",
-		Timezone: "America/Bogota",
-		Locale:   "es-CO",
+		ID:        uuid.New(),
+		Name:      "Test Tenant",
+		Country:   "CO",
+		Currency:  "COP",
+		Timezone:  "America/Bogota",
+		Locale:    "es-CO",
 		Subdomain: "test",
-		Active:   true,
+		Active:    true,
 		Settings: TenantSettings{
 			EinvoicingProvider: "carvajal",
 			AccountingStandard: "NIIF_PLENAS",

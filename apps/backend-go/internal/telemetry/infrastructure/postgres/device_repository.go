@@ -8,12 +8,12 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/domain"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/interfaces"
-	infrastructure "github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/infrastructure/sqlc"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/domain"
+	infrastructure "github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/infrastructure/sqlc"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/interfaces"
+	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 // DeviceRepository implements interfaces.DeviceRepository
@@ -36,21 +36,21 @@ var _ interfaces.DeviceRepository = (*DeviceRepository)(nil)
 func (r *DeviceRepository) Create(ctx context.Context, device *domain.Device) error {
 	dbDevice := toDBDevice(device)
 	_, err := r.queries.CreateDevice(ctx, infrastructure.CreateDeviceParams{
-		ID:               dbDevice.ID,
-		TenantID:         dbDevice.TenantID,
-		FleetID:          dbDevice.FleetID,
-		VehicleID:        dbDevice.VehicleID,
-		DeviceID:         dbDevice.DeviceID,
-		Name:             dbDevice.Name,
-		Description:      dbDevice.Description,
-		Type:             dbDevice.Type,
-		Protocol:         dbDevice.Protocol,
-		Status:           dbDevice.Status,
-		Imei:             dbDevice.Imei,
-		Iccid:            dbDevice.Iccid,
-		FirmwareVersion:  dbDevice.FirmwareVersion,
-		HardwareVersion:  dbDevice.HardwareVersion,
-		Config:           dbDevice.Config,
+		ID:              dbDevice.ID,
+		TenantID:        dbDevice.TenantID,
+		FleetID:         dbDevice.FleetID,
+		VehicleID:       dbDevice.VehicleID,
+		DeviceID:        dbDevice.DeviceID,
+		Name:            dbDevice.Name,
+		Description:     dbDevice.Description,
+		Type:            dbDevice.Type,
+		Protocol:        dbDevice.Protocol,
+		Status:          dbDevice.Status,
+		Imei:            dbDevice.Imei,
+		Iccid:           dbDevice.Iccid,
+		FirmwareVersion: dbDevice.FirmwareVersion,
+		HardwareVersion: dbDevice.HardwareVersion,
+		Config:          dbDevice.Config,
 	})
 	if err != nil {
 		return fmt.Errorf("create device: %w", err)
@@ -159,25 +159,25 @@ func (r *DeviceRepository) GetByFleetID(ctx context.Context, fleetID uuid.UUID, 
 func (r *DeviceRepository) Update(ctx context.Context, device *domain.Device) error {
 	dbDevice := toDBDevice(device)
 	_, err := r.queries.UpdateDevice(ctx, infrastructure.UpdateDeviceParams{
-		ID:               dbDevice.ID,
-		Column2:          dbDevice.TenantID,
-		FleetID:          dbDevice.FleetID,
-		VehicleID:        dbDevice.VehicleID,
-		Name:             dbDevice.Name,
-		Description:      dbDevice.Description,
-		Status:           dbDevice.Status,
-		Imei:             dbDevice.Imei,
-		Iccid:            dbDevice.Iccid,
-		FirmwareVersion:  dbDevice.FirmwareVersion,
-		HardwareVersion:  dbDevice.HardwareVersion,
-		Config:           dbDevice.Config,
-		LastSeenAt:       dbDevice.LastSeenAt,
-		LastLocationLat:  dbDevice.LastLocationLat,
-		LastLocationLng:  dbDevice.LastLocationLng,
-		LastReadingAt:    dbDevice.LastReadingAt,
-		TotalReadings:    dbDevice.TotalReadings,
-		ErrorCount:       dbDevice.ErrorCount,
-		LastError:        dbDevice.LastError,
+		ID:              dbDevice.ID,
+		Column2:         dbDevice.TenantID,
+		FleetID:         dbDevice.FleetID,
+		VehicleID:       dbDevice.VehicleID,
+		Name:            dbDevice.Name,
+		Description:     dbDevice.Description,
+		Status:          dbDevice.Status,
+		Imei:            dbDevice.Imei,
+		Iccid:           dbDevice.Iccid,
+		FirmwareVersion: dbDevice.FirmwareVersion,
+		HardwareVersion: dbDevice.HardwareVersion,
+		Config:          dbDevice.Config,
+		LastSeenAt:      dbDevice.LastSeenAt,
+		LastLocationLat: dbDevice.LastLocationLat,
+		LastLocationLng: dbDevice.LastLocationLng,
+		LastReadingAt:   dbDevice.LastReadingAt,
+		TotalReadings:   dbDevice.TotalReadings,
+		ErrorCount:      dbDevice.ErrorCount,
+		LastError:       dbDevice.LastError,
 	})
 	if err != nil {
 		return fmt.Errorf("update device: %w", err)
@@ -218,14 +218,14 @@ func (r *DeviceRepository) List(ctx context.Context, filter interfaces.DeviceFil
 	if filter.FleetID != nil {
 		fleetID = *filter.FleetID
 	} else {
-		fleetID = uuid.UUID{}  // 
+		fleetID = uuid.UUID{} //
 	}
 
 	var vehicleID uuid.UUID
 	if filter.VehicleID != nil {
 		vehicleID = *filter.VehicleID
 	} else {
-		vehicleID = uuid.UUID{}  // 
+		vehicleID = uuid.UUID{} //
 	}
 
 	var deviceType infrastructure.DeviceType
@@ -335,8 +335,8 @@ func (r *DeviceRepository) UpdateLastSeen(ctx context.Context, deviceID uuid.UUI
 	}
 
 	err := r.queries.UpdateDeviceLastSeen(ctx, infrastructure.UpdateDeviceLastSeenParams{
-		ID:             deviceID,
-		Column2:        r.getTenantID(ctx),
+		ID:              deviceID,
+		Column2:         r.getTenantID(ctx),
 		LastLocationLat: lat,
 		LastLocationLng: lng,
 	})
@@ -360,9 +360,9 @@ func (r *DeviceRepository) IncrementErrorCount(ctx context.Context, deviceID uui
 
 func (r *DeviceRepository) AssignVehicle(ctx context.Context, deviceID uuid.UUID, vehicleID uuid.UUID) error {
 	err := r.queries.AssignVehicleToDevice(ctx, infrastructure.AssignVehicleToDeviceParams{
-		ID:         deviceID,
-		Column2:    r.getTenantID(ctx),
-		VehicleID:  pgtype.UUID{Bytes: vehicleID, Valid: true},
+		ID:        deviceID,
+		Column2:   r.getTenantID(ctx),
+		VehicleID: pgtype.UUID{Bytes: vehicleID, Valid: true},
 	})
 	if err != nil {
 		return fmt.Errorf("assign vehicle to device: %w", err)
@@ -436,28 +436,28 @@ func toDBDevice(d *domain.Device) *infrastructure.Device {
 	}
 
 	return &infrastructure.Device{
-		ID:                d.ID,
-		TenantID:          d.TenantID,
-		FleetID:           pgFleetID,
-		VehicleID:         pgVehicleID,
-		DeviceID:          d.DeviceID.String(),
-		Name:              d.Name,
-		Description:       pgtype.Text{String: d.Description, Valid: d.Description != ""},
-		Type:              infrastructure.DeviceType(d.Type),
-		Protocol:          d.Protocol,
-		Status:            infrastructure.DeviceStatus(d.Status),
-		Imei:              pgtype.Text{String: d.IMEI, Valid: d.IMEI != ""},
-		Iccid:             pgtype.Text{String: d.ICCID, Valid: d.ICCID != ""},
-		FirmwareVersion:   pgtype.Text{String: d.FirmwareVersion, Valid: d.FirmwareVersion != ""},
-		HardwareVersion:   pgtype.Text{String: d.HardwareVersion, Valid: d.HardwareVersion != ""},
-		Config:            pgConfig,
-		LastSeenAt:        pgLastSeenAt,
-		LastLocationLat:   pgLastLocationLat,
-		LastLocationLng:   pgLastLocationLng,
-		LastReadingAt:     pgLastReadingAt,
-		TotalReadings:     d.TotalReadings,
-		ErrorCount:        d.ErrorCount,
-		LastError:         pgtype.Text{String: d.LastError, Valid: d.LastError != ""},
+		ID:              d.ID,
+		TenantID:        d.TenantID,
+		FleetID:         pgFleetID,
+		VehicleID:       pgVehicleID,
+		DeviceID:        d.DeviceID.String(),
+		Name:            d.Name,
+		Description:     pgtype.Text{String: d.Description, Valid: d.Description != ""},
+		Type:            infrastructure.DeviceType(d.Type),
+		Protocol:        d.Protocol,
+		Status:          infrastructure.DeviceStatus(d.Status),
+		Imei:            pgtype.Text{String: d.IMEI, Valid: d.IMEI != ""},
+		Iccid:           pgtype.Text{String: d.ICCID, Valid: d.ICCID != ""},
+		FirmwareVersion: pgtype.Text{String: d.FirmwareVersion, Valid: d.FirmwareVersion != ""},
+		HardwareVersion: pgtype.Text{String: d.HardwareVersion, Valid: d.HardwareVersion != ""},
+		Config:          pgConfig,
+		LastSeenAt:      pgLastSeenAt,
+		LastLocationLat: pgLastLocationLat,
+		LastLocationLng: pgLastLocationLng,
+		LastReadingAt:   pgLastReadingAt,
+		TotalReadings:   d.TotalReadings,
+		ErrorCount:      d.ErrorCount,
+		LastError:       pgtype.Text{String: d.LastError, Valid: d.LastError != ""},
 	}
 }
 

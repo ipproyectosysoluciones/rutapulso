@@ -12,12 +12,12 @@ import (
 
 // VehicleUseCase handles vehicle-related business logic
 type VehicleUseCase struct {
-	vehicleRepo   interfaces.VehicleRepository
-	driverRepo    interfaces.DriverRepository
-	fleetRepo     interfaces.FleetRepository
-	docRepo       interfaces.DocumentRepository
+	vehicleRepo    interfaces.VehicleRepository
+	driverRepo     interfaces.DriverRepository
+	fleetRepo      interfaces.FleetRepository
+	docRepo        interfaces.DocumentRepository
 	assignmentRepo interfaces.AssignmentRepository
-	odometerRepo  interfaces.OdometerRepository
+	odometerRepo   interfaces.OdometerRepository
 }
 
 // NewVehicleUseCase creates a new vehicle use case
@@ -41,23 +41,23 @@ func NewVehicleUseCase(
 
 // CreateVehicleCommand represents the command to create a vehicle
 type CreateVehicleCommand struct {
-	TenantID      uuid.UUID
-	FleetID       *uuid.UUID
-	VIN           string
-	LicensePlate  string
+	TenantID            uuid.UUID
+	FleetID             *uuid.UUID
+	VIN                 string
+	LicensePlate        string
 	LicensePlateCountry string
-	VehicleType   string
-	Brand         string
-	Model         string
-	Year          int
-	Engine        string
-	Transmission  string
-	TareWeight    int64
-	PayloadCapacity int64
-	AxleConfig    string
-	FuelType      string
-	Color         string
-	Notes         string
+	VehicleType         string
+	Brand               string
+	Model               string
+	Year                int
+	Engine              string
+	Transmission        string
+	TareWeight          int64
+	PayloadCapacity     int64
+	AxleConfig          string
+	FuelType            string
+	Color               string
+	Notes               string
 }
 
 // CreateVehicleResult represents the result of creating a vehicle
@@ -208,23 +208,23 @@ func (uc *VehicleUseCase) ListVehicles(ctx context.Context, query ListVehiclesQu
 
 // UpdateVehicleCommand represents the command to update a vehicle
 type UpdateVehicleCommand struct {
-	ID             uuid.UUID
-	FleetID        *uuid.UUID
-	LicensePlate   *string
+	ID                  uuid.UUID
+	FleetID             *uuid.UUID
+	LicensePlate        *string
 	LicensePlateCountry *string
-	VehicleType    *string
-	Brand          *string
-	Model          *string
-	Year           *int
-	Engine         *string
-	Transmission   *string
-	TareWeight     *int64
-	PayloadCapacity *int64
-	AxleConfig     *string
-	FuelType       *string
-	Color          *string
-	Notes          *string
-	Status         *string
+	VehicleType         *string
+	Brand               *string
+	Model               *string
+	Year                *int
+	Engine              *string
+	Transmission        *string
+	TareWeight          *int64
+	PayloadCapacity     *int64
+	AxleConfig          *string
+	FuelType            *string
+	Color               *string
+	Notes               *string
+	Status              *string
 }
 
 // UpdateVehicle updates an existing vehicle

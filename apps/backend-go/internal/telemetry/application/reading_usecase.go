@@ -6,15 +6,15 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/domain"
 	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/telemetry/interfaces"
-	"github.com/ipproyectosysoluciones/rutapulso/backend-go/internal/shared"
 )
 
 // ReadingUseCase handles telemetry reading business logic
 type ReadingUseCase struct {
-	repo        interfaces.TelemetryReadingRepository
-	deviceRepo  interfaces.DeviceRepository
+	repo           interfaces.TelemetryReadingRepository
+	deviceRepo     interfaces.DeviceRepository
 	eventPublisher interfaces.EventPublisher
 }
 
@@ -25,8 +25,8 @@ func NewReadingUseCase(
 	eventPublisher interfaces.EventPublisher,
 ) *ReadingUseCase {
 	return &ReadingUseCase{
-		repo:          repo,
-		deviceRepo:    deviceRepo,
+		repo:           repo,
+		deviceRepo:     deviceRepo,
 		eventPublisher: eventPublisher,
 	}
 }
@@ -177,12 +177,12 @@ func (uc *ReadingUseCase) CountReadings(ctx context.Context, deviceID uuid.UUID,
 
 // Input types
 type CreateReadingInput struct {
-	TenantID     uuid.UUID
-	DeviceID     domain.DeviceID
-	ReadingType  domain.ReadingType
-	Value        float64
-	StringValue  string
-	Location     *domain.GPSLocation
-	Timestamp    time.Time
-	Metadata     map[string]string
+	TenantID    uuid.UUID
+	DeviceID    domain.DeviceID
+	ReadingType domain.ReadingType
+	Value       float64
+	StringValue string
+	Location    *domain.GPSLocation
+	Timestamp   time.Time
+	Metadata    map[string]string
 }

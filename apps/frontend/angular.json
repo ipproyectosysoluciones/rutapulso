@@ -47,7 +47,9 @@
             "outputPath": "dist/apps/frontend",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "polyfills": ["zone.js"],
+            "polyfills": [
+              "zone.js"
+            ],
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
@@ -160,7 +162,10 @@
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
             "tsConfig": "tsconfig.spec.json",
             "assets": [
               {
@@ -177,18 +182,14 @@
             ],
             "scripts": []
           }
-        },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tsc",
-          "options": {
-            "tsConfig": "tsconfig.app.json"
-          }
         }
       }
     }
   },
   "cli": {
     "analytics": false,
-    "schematicCollections": ["@angular/material"]
+    "schematicCollections": [
+      "@angular/material"
+    ]
   }
 }

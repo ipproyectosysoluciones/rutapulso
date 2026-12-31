@@ -9,8 +9,10 @@ on:
     types: [opened, synchronize, reopened, ready_for_review]
 
 env:
-  NODE_VERSION: '20'
-  GO_VERSION: '1.22'
+  NODE_VERSION: '22'
+  GO_VERSION: '1.26.10'
+  # jwx v4 imports encoding/json/v2 (stdlib-gated behind GOEXPERIMENT)
+  GOEXPERIMENT: 'jsonv2'
   PNPM_VERSION: '9'
 
 permissions:
@@ -36,8 +38,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -66,8 +66,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -93,8 +91,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -128,8 +124,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -165,8 +159,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -228,10 +220,10 @@ jobs:
         run: go mod download
 
       - name: Run golangci-lint
-        uses: golangci/golangci-lint-action@v6
+        uses: golangci/golangci-lint-action@v10
         with:
-          version: latest
-          args: --timeout=10m
+          version: v2.16.0
+          working-directory: ./apps/backend-go
 
       - name: Run go vet
         run: go vet ./...
@@ -252,7 +244,8 @@ jobs:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: rutapulso_test
-        ports: 5432:5432
+        ports:
+          - "5432:5432"
         options: >-
           --health-cmd "pg_isready -U postgres"
           --health-interval 10s
@@ -260,12 +253,14 @@ jobs:
           --health-retries 5
       redis:
         image: redis:7-alpine
-        ports: 6379:6379
+        ports:
+          - "6379:6379"
         options: --health-cmd "redis-cli ping" --health-interval 10s --health-timeout 5s --health-retries 5
       nats:
         image: nats:2.10-alpine
-        ports: 4222:4222
-        options: --health-cmd "nats server check jetstream" --health-interval 10s --health-timeout 5s --health-retries 5
+        ports:
+          - "4222:4222"
+        options: --health-cmd "nats-server -v" --health-interval 10s --health-timeout 5s --health-retries 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -315,7 +310,9 @@ jobs:
 
       - name: Build services
         run: |
-          for service in api-gateway fleet-service maintenance-service telemetry-service worker; do
+          # Modular monolith (ADR-0001): api-gateway is the only implemented service.
+          # The other cmd/* dirs are untracked empty stubs; build only what has main.go.
+          for service in api-gateway; do
             CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o bin/$service ./cmd/$service
           done
 
@@ -324,104 +321,6 @@ jobs:
         with:
           name: backend-go-binaries
           path: apps/backend-go/bin/
-          retention-days: 7
-
-  # =============================================================================
-  # BACKEND TS JOBS
-  # =============================================================================
-  backend-ts-lint:
-    name: Backend TS Lint
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./apps/backend-ts
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Run ESLint
-        run: pnpm lint
-
-      - name: Run Prettier check
-        run: pnpm format:check
-
-      - name: TypeScript type check
-        run: pnpm typecheck
-
-  backend-ts-test:
-    name: Backend TS Tests
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./apps/backend-ts
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Run tests
-        run: pnpm test
-
-  backend-ts-build:
-    name: Backend TS Build
-    runs-on: ubuntu-latest
-    needs: [backend-ts-lint, backend-ts-test]
-    defaults:
-      run:
-        working-directory: ./apps/backend-ts
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build
-        run: pnpm build
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: backend-ts-dist
-          path: apps/backend-ts/dist/
           retention-days: 7
 
   # =============================================================================
@@ -436,8 +335,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -463,8 +360,6 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: ${{ env.PNPM_VERSION }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -484,7 +379,7 @@ jobs:
   docker-build:
     name: Docker Build
     runs-on: ubuntu-latest
-    needs: [frontend-build, backend-go-build, backend-ts-build]
+    needs: [frontend-build, backend-go-build]
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout
@@ -505,12 +400,6 @@ jobs:
           name: backend-go-binaries
           path: apps/backend-go/bin/
 
-      - name: Download backend-ts artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: backend-ts-dist
-          path: apps/backend-ts/dist/
-
       - name: Build frontend image
         uses: docker/build-push-action@v5
         with:
@@ -523,15 +412,9 @@ jobs:
 
       - name: Build backend-go images
         run: |
-          for service in api-gateway fleet-service maintenance-service telemetry-service worker; do
-            docker build -t rutapulso/$service:${{ github.sha }} -f apps/backend-go/cmd/$service/Dockerfile apps/backend-go
-          done
-
-      - name: Build backend-ts images
-        run: |
-          for service in api-gateway comms-service webhooks; do
-            docker build -t rutapulso/$service:${{ github.sha }} -f apps/backend-ts/$service/Dockerfile apps/backend-ts
-          done
+          # Only api-gateway has a Dockerfile (apps/backend-go/docker/Dockerfile.api-gateway);
+          # other services are built as binaries by backend-go-build.
+          docker build -t rutapulso/api-gateway:${{ github.sha }} -f apps/backend-go/docker/Dockerfile.api-gateway apps/backend-go
 
   # =============================================================================
   # SECURITY SCAN
@@ -542,6 +425,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
 
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master

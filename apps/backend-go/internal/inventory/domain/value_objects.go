@@ -146,8 +146,8 @@ func ParsePartID(s string) (PartID, error) {
 	return PartID(id), err
 }
 
-func (p PartID) String() string { return uuid.UUID(p).String() }
-func (p PartID) UUID() uuid.UUID  { return uuid.UUID(p) }
+func (p PartID) String() string  { return uuid.UUID(p).String() }
+func (p PartID) UUID() uuid.UUID { return uuid.UUID(p) }
 
 // WarehouseID identifica un almacén
 type WarehouseID uuid.UUID
@@ -161,8 +161,8 @@ func ParseWarehouseID(s string) (WarehouseID, error) {
 	return WarehouseID(id), err
 }
 
-func (w WarehouseID) String() string { return uuid.UUID(w).String() }
-func (w WarehouseID) UUID() uuid.UUID  { return uuid.UUID(w) }
+func (w WarehouseID) String() string  { return uuid.UUID(w).String() }
+func (w WarehouseID) UUID() uuid.UUID { return uuid.UUID(w) }
 
 // StockMovementID identifica un movimiento de stock
 type StockMovementID uuid.UUID
@@ -176,8 +176,8 @@ func ParseStockMovementID(s string) (StockMovementID, error) {
 	return StockMovementID(id), err
 }
 
-func (s StockMovementID) String() string { return uuid.UUID(s).String() }
-func (s StockMovementID) UUID() uuid.UUID  { return uuid.UUID(s) }
+func (s StockMovementID) String() string  { return uuid.UUID(s).String() }
+func (s StockMovementID) UUID() uuid.UUID { return uuid.UUID(s) }
 
 // PurchaseOrderID identifica una orden de compra
 type PurchaseOrderID uuid.UUID
@@ -191,8 +191,8 @@ func ParsePurchaseOrderID(s string) (PurchaseOrderID, error) {
 	return PurchaseOrderID(id), err
 }
 
-func (p PurchaseOrderID) String() string { return uuid.UUID(p).String() }
-func (p PurchaseOrderID) UUID() uuid.UUID  { return uuid.UUID(p) }
+func (p PurchaseOrderID) String() string  { return uuid.UUID(p).String() }
+func (p PurchaseOrderID) UUID() uuid.UUID { return uuid.UUID(p) }
 
 // SupplierID identifica un proveedor
 type SupplierID uuid.UUID
@@ -206,5 +206,5 @@ func ParseSupplierID(s string) (SupplierID, error) {
 	return SupplierID(id), err
 }
 
-func (s SupplierID) String() string { return uuid.UUID(s).String() }
-func (s SupplierID) UUID() uuid.UUID  { return uuid.UUID(s) }
+func (s SupplierID) String() string  { return uuid.UUID(s).String() }
+func (s SupplierID) UUID() uuid.UUID { return uuid.UUID(s) }

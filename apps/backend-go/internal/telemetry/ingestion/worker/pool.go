@@ -16,24 +16,23 @@ import (
 
 // WorkerPool manages a pool of workers for processing telemetry messages
 type WorkerPool struct {
-	config      nats.WorkerConfig
-	registry    *protocols.Registry
-	writer      *timescale.Writer
-	
+	config   nats.WorkerConfig
+	registry *protocols.Registry
+	writer   *timescale.Writer
+
 	// Channels
-	taskChan    chan nats.ProcessingTask
-	resultChan  chan nats.ProcessingResult
-	
+	taskChan chan nats.ProcessingTask
+
 	// Workers
 	workers     []*Worker
 	workerCount int
-	
+
 	// Metrics
-	tasksProcessed   atomic.Int64
-	tasksFailed      atomic.Int64
-	avgDecodeTimeMs  atomic.Int64 // stored as nanoseconds
-	avgStoreTimeMs   atomic.Int64
-	
+	tasksProcessed  atomic.Int64
+	tasksFailed     atomic.Int64
+	avgDecodeTimeMs atomic.Int64 // stored as nanoseconds
+	avgStoreTimeMs  atomic.Int64
+
 	// Lifecycle
 	ctx    context.Context
 	cancel context.CancelFunc
@@ -58,14 +57,14 @@ type WorkerConfig = nats.WorkerConfig
 // NewWorkerPool creates a new worker pool
 func NewWorkerPool(config nats.WorkerConfig, registry *protocols.Registry, writer *timescale.Writer) *WorkerPool {
 	ctx, cancel := context.WithCancel(context.Background())
-	
+
 	return &WorkerPool{
-		config:   config,
-		registry: registry,
-		writer:   writer,
-		taskChan: make(chan nats.ProcessingTask, config.BufferSize),
-		ctx:      ctx,
-		cancel:   cancel,
+		config:      config,
+		registry:    registry,
+		writer:      writer,
+		taskChan:    make(chan nats.ProcessingTask, config.BufferSize),
+		ctx:         ctx,
+		cancel:      cancel,
 		workerCount: config.NumWorkers,
 	}
 }
@@ -121,7 +120,7 @@ func (p *WorkerPool) Submit(task nats.ProcessingTask) {
 // run runs the worker loop
 func (w *Worker) run() {
 	defer w.wg.Done()
-	
+
 	for {
 		select {
 		case task := <-w.taskChan:
@@ -135,7 +134,7 @@ func (w *Worker) run() {
 // processTask processes a single task
 func (w *Worker) processTask(task nats.ProcessingTask) {
 	decodeStart := time.Now()
-	
+
 	// Find appropriate decoder
 	decoder, found := w.pool.registry.GetByPayload(task.Message.Payload)
 	if !found {
@@ -159,7 +158,7 @@ func (w *Worker) processTask(task nats.ProcessingTask) {
 		task.Message.Timestamp,
 	)
 	decodeTime := time.Since(decodeStart)
-	
+
 	if err != nil {
 		task.ResultChan <- nats.ProcessingResult{
 			Error:        err,
@@ -185,18 +184,18 @@ func (w *Worker) processTask(task nats.ProcessingTask) {
 			}
 		}
 		timescaleReadings[i] = timescale.DecodedTelemetry{
-			ID:           r.ID,
-			TenantID:     r.TenantID,
-			DeviceID:     r.DeviceID,
-			VehicleID:    r.VehicleID,
-			ReadingType:  r.ReadingType,
-			Value:        r.Value,
-			StringValue:  r.StringValue,
-			Location:     loc,
-			Timestamp:    r.Timestamp,
-			Metadata:     r.Metadata,
-			RawPayload:   r.RawPayload,
-			DecodedAt:    r.DecodedAt,
+			ID:          r.ID,
+			TenantID:    r.TenantID,
+			DeviceID:    r.DeviceID,
+			VehicleID:   r.VehicleID,
+			ReadingType: r.ReadingType,
+			Value:       r.Value,
+			StringValue: r.StringValue,
+			Location:    loc,
+			Timestamp:   r.Timestamp,
+			Metadata:    r.Metadata,
+			RawPayload:  r.RawPayload,
+			DecodedAt:   r.DecodedAt,
 		}
 	}
 
@@ -231,18 +230,18 @@ func (w *Worker) processTask(task nats.ProcessingTask) {
 			}
 		}
 		natsReadings[i] = nats.DecodedTelemetry{
-			ID:           r.ID,
-			TenantID:     r.TenantID,
-			DeviceID:     r.DeviceID,
-			VehicleID:    r.VehicleID,
-			ReadingType:  r.ReadingType,
-			Value:        r.Value,
-			StringValue:  r.StringValue,
-			Location:     loc,
-			Timestamp:    r.Timestamp,
-			Metadata:     r.Metadata,
-			RawPayload:   r.RawPayload,
-			DecodedAt:    r.DecodedAt,
+			ID:          r.ID,
+			TenantID:    r.TenantID,
+			DeviceID:    r.DeviceID,
+			VehicleID:   r.VehicleID,
+			ReadingType: r.ReadingType,
+			Value:       r.Value,
+			StringValue: r.StringValue,
+			Location:    loc,
+			Timestamp:   r.Timestamp,
+			Metadata:    r.Metadata,
+			RawPayload:  r.RawPayload,
+			DecodedAt:   r.DecodedAt,
 		}
 	}
 
@@ -254,7 +253,7 @@ func (w *Worker) processTask(task nats.ProcessingTask) {
 	}
 
 	w.pool.tasksProcessed.Add(1)
-	
+
 	// Update average times
 	w.pool.avgDecodeTimeMs.Add(int64(decodeTime.Nanoseconds()))
 	w.pool.avgStoreTimeMs.Add(int64(storeTime.Nanoseconds()))
@@ -263,16 +262,16 @@ func (w *Worker) processTask(task nats.ProcessingTask) {
 // collectResults collects results from workers
 func (p *WorkerPool) collectResults() {
 	defer p.wg.Done()
-	
+
 	ticker := time.NewTicker(p.config.FlushInterval)
 	defer ticker.Stop()
-	
+
 	for {
 		select {
 		case <-ticker.C:
-			p.writer.Flush()
+			_ = p.writer.Flush()
 		case <-p.ctx.Done():
-			p.writer.Flush()
+			_ = p.writer.Flush()
 			return
 		}
 	}
@@ -281,10 +280,10 @@ func (p *WorkerPool) collectResults() {
 // flushMetrics periodically logs metrics
 func (p *WorkerPool) flushMetrics() {
 	defer p.wg.Done()
-	
+
 	ticker := time.NewTicker(10 * time.Second)
 	defer ticker.Stop()
-	
+
 	for {
 		select {
 		case <-ticker.C:
@@ -324,8 +323,8 @@ func (p *WorkerPool) Stop() error {
 	p.wg.Wait()
 
 	// Flush any remaining writes
-	p.writer.Flush()
-	p.writer.Close()
+	_ = p.writer.Flush()
+	_ = p.writer.Close()
 
 	return nil
 }
@@ -334,7 +333,7 @@ func (p *WorkerPool) Stop() error {
 func (p *WorkerPool) Stats() map[string]interface{} {
 	processed := p.tasksProcessed.Load()
 	failed := p.tasksFailed.Load()
-	
+
 	var avgDecode, avgStore float64
 	if processed > 0 {
 		avgDecode = float64(p.avgDecodeTimeMs.Load()) / float64(processed) / 1e6
@@ -342,11 +341,11 @@ func (p *WorkerPool) Stats() map[string]interface{} {
 	}
 
 	return map[string]interface{}{
-		"tasks_processed":   processed,
-		"tasks_failed":      failed,
+		"tasks_processed":    processed,
+		"tasks_failed":       failed,
 		"avg_decode_time_ms": avgDecode,
 		"avg_store_time_ms":  avgStore,
-		"buffer_size":       len(p.taskChan),
-		"workers":           p.config.NumWorkers,
+		"buffer_size":        len(p.taskChan),
+		"workers":            p.config.NumWorkers,
 	}
 }

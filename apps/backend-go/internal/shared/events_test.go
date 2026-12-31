@@ -14,14 +14,14 @@ func TestNewEvent(t *testing.T) {
 
 	tenantID := uuid.New()
 	payload := VehicleRegisteredPayload{
-		VIN:          "1HGBH41JXMN109186",
-		LicensePlate: "ABC123",
+		VIN:           "1HGBH41JXMN109186",
+		LicensePlate:  "ABC123",
 		VehicleTypeID: "type-1",
-		Brand:        "Mercedes",
-		Model:        "Actros",
-		Year:         2023,
-		Odometer:     0,
-		RegisteredBy: "user-123",
+		Brand:         "Mercedes",
+		Model:         "Actros",
+		Year:          2023,
+		Odometer:      0,
+		RegisteredBy:  "user-123",
 	}
 
 	event, err := NewEvent(EventVehicleRegistered, "vehicle-123", tenantID, payload)
@@ -90,14 +90,14 @@ func TestEvent_UnmarshalPayload(t *testing.T) {
 
 	tenantID := uuid.New()
 	original := VehicleRegisteredPayload{
-		VIN:          "VIN123",
-		LicensePlate: "ABC123",
+		VIN:           "VIN123",
+		LicensePlate:  "ABC123",
 		VehicleTypeID: "type-1",
-		Brand:        "Volvo",
-		Model:        "FH16",
-		Year:         2024,
-		Odometer:     50000,
-		RegisteredBy: "user-456",
+		Brand:         "Volvo",
+		Model:         "FH16",
+		Year:          2024,
+		Odometer:      50000,
+		RegisteredBy:  "user-456",
 	}
 
 	event, err := NewEvent(EventVehicleRegistered, "vehicle-123", tenantID, original)
@@ -215,14 +215,14 @@ func TestPayloadTypes(t *testing.T) {
 
 	// Test VehicleRegisteredPayload
 	payload1 := VehicleRegisteredPayload{
-		VIN:          "1HGBH41JXMN109186",
-		LicensePlate: "ABC123",
+		VIN:           "1HGBH41JXMN109186",
+		LicensePlate:  "ABC123",
 		VehicleTypeID: "type-1",
-		Brand:        "Mercedes",
-		Model:        "Actros",
-		Year:         2023,
-		Odometer:     0,
-		RegisteredBy: "user-123",
+		Brand:         "Mercedes",
+		Model:         "Actros",
+		Year:          2023,
+		Odometer:      0,
+		RegisteredBy:  "user-123",
 	}
 	data1, err := json.Marshal(payload1)
 	if err != nil {
@@ -238,13 +238,13 @@ func TestPayloadTypes(t *testing.T) {
 
 	// Test MaintenanceScheduledPayload
 	payload2 := MaintenanceScheduledPayload{
-		VehicleID:    "vehicle-123",
-		PlanID:       "plan-456",
-		OrderID:      "order-789",
+		VehicleID:     "vehicle-123",
+		PlanID:        "plan-456",
+		OrderID:       "order-789",
 		ScheduledDate: time.Date(2024, 1, 15, 10, 0, 0, 0, time.UTC),
-		DueOdometer:  50000,
-		DueDate:      time.Date(2024, 1, 20, 10, 0, 0, 0, time.UTC),
-		Priority:     "high",
+		DueOdometer:   50000,
+		DueDate:       time.Date(2024, 1, 20, 10, 0, 0, 0, time.UTC),
+		Priority:      "high",
 	}
 	data2, err := json.Marshal(payload2)
 	if err != nil {
@@ -293,14 +293,14 @@ func TestPayloadTypes(t *testing.T) {
 
 	// Test FuelTransactionCreatedPayload
 	payload4 := FuelTransactionCreatedPayload{
-		VehicleID:    "vehicle-123",
-		DriverID:     "driver-456",
-		StationID:    "station-789",
-		FuelType:     "diesel",
-		Volume:       150.5,
-		PricePerUnit: 4500.0,
-		TotalAmount:  677250.0,
-		Odometer:     50000,
+		VehicleID:       "vehicle-123",
+		DriverID:        "driver-456",
+		StationID:       "station-789",
+		FuelType:        "diesel",
+		Volume:          150.5,
+		PricePerUnit:    4500.0,
+		TotalAmount:     677250.0,
+		Odometer:        50000,
 		TransactionDate: time.Date(2024, 1, 15, 10, 30, 0, 0, time.UTC),
 	}
 	data4, err := json.Marshal(payload4)
@@ -325,8 +325,8 @@ func TestEventFromContext(t *testing.T) {
 	tenantID := uuid.New()
 	correlationID := "corr-123"
 
-	ctx := WithCorrelationID(context.Background(), correlationID)
-	ctx = WithTenantID(ctx, tenantID)
+	_ = WithCorrelationID(context.Background(), correlationID)
+	_ = tenantID
 
 	event, err := NewEventWithCorrelation(
 		EventVehicleRegistered,

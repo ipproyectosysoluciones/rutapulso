@@ -17,12 +17,12 @@ import (
 type MaintenanceType string
 
 const (
-	MaintenanceTypePreventive   MaintenanceType = "PREVENTIVE"
-	MaintenanceTypeCorrective   MaintenanceType = "CORRECTIVE"
-	MaintenanceTypePredictive   MaintenanceType = "PREDICTIVE"
-	MaintenanceTypeInspection   MaintenanceType = "INSPECTION"
-	MaintenanceTypeWarranty     MaintenanceType = "WARRANTY"
-	MaintenanceTypeRecall       MaintenanceType = "RECALL"
+	MaintenanceTypePreventive MaintenanceType = "PREVENTIVE"
+	MaintenanceTypeCorrective MaintenanceType = "CORRECTIVE"
+	MaintenanceTypePredictive MaintenanceType = "PREDICTIVE"
+	MaintenanceTypeInspection MaintenanceType = "INSPECTION"
+	MaintenanceTypeWarranty   MaintenanceType = "WARRANTY"
+	MaintenanceTypeRecall     MaintenanceType = "RECALL"
 )
 
 func ParseMaintenanceType(s string) (MaintenanceType, error) {
@@ -222,21 +222,21 @@ func (won WorkOrderNumber) Valid() bool {
 // =============================================================================
 
 type ServiceProvider struct {
-	ID          uuid.UUID `json:"id"`
-	TenantID    uuid.UUID `json:"tenant_id"`
-	Name        string    `json:"name"`
-	Code        string    `json:"code"`          // short code
-	Type        string    `json:"type"`          // internal, external, dealer
-	ContactName string    `json:"contact_name"`
-	Email       string    `json:"email,omitempty"`
-	Phone       string    `json:"phone,omitempty"`
-	Address     string    `json:"address,omitempty"`
-	TaxID       string    `json:"tax_id,omitempty"` // NIT, RUT, etc.
-	IsActive    bool      `json:"is_active"`
-	Rating      float64   `json:"rating,omitempty"` // 1-5
-	Notes       string    `json:"notes,omitempty"`
-	CreatedAt   time.Time `json:"created_at"`
-	UpdatedAt   time.Time `json:"updated_at"`
+	ID          uuid.UUID  `json:"id"`
+	TenantID    uuid.UUID  `json:"tenant_id"`
+	Name        string     `json:"name"`
+	Code        string     `json:"code"` // short code
+	Type        string     `json:"type"` // internal, external, dealer
+	ContactName string     `json:"contact_name"`
+	Email       string     `json:"email,omitempty"`
+	Phone       string     `json:"phone,omitempty"`
+	Address     string     `json:"address,omitempty"`
+	TaxID       string     `json:"tax_id,omitempty"` // NIT, RUT, etc.
+	IsActive    bool       `json:"is_active"`
+	Rating      float64    `json:"rating,omitempty"` // 1-5
+	Notes       string     `json:"notes,omitempty"`
+	CreatedAt   time.Time  `json:"created_at"`
+	UpdatedAt   time.Time  `json:"updated_at"`
 	DeletedAt   *time.Time `json:"deleted_at,omitempty"`
 }
 
@@ -252,12 +252,12 @@ func NewServiceProvider(tenantID uuid.UUID, name, code, providerType string) (*S
 	}
 	now := time.Now().UTC()
 	return &ServiceProvider{
-		ID:       uuid.New(),
-		TenantID: tenantID,
-		Name:     name,
-		Code:     strings.ToUpper(code),
-		Type:     providerType,
-		IsActive: true,
+		ID:        uuid.New(),
+		TenantID:  tenantID,
+		Name:      name,
+		Code:      strings.ToUpper(code),
+		Type:      providerType,
+		IsActive:  true,
 		CreatedAt: now,
 		UpdatedAt: now,
 	}, nil
@@ -270,28 +270,28 @@ func NewServiceProvider(tenantID uuid.UUID, name, code, providerType string) (*S
 type MaintenanceItemStatus string
 
 const (
-	MaintenanceItemStatusPending  MaintenanceItemStatus = "PENDING"
+	MaintenanceItemStatusPending    MaintenanceItemStatus = "PENDING"
 	MaintenanceItemStatusInProgress MaintenanceItemStatus = "IN_PROGRESS"
-	MaintenanceItemStatusCompleted MaintenanceItemStatus = "COMPLETED"
-	MaintenanceItemStatusSkipped  MaintenanceItemStatus = "SKIPPED"
-	MaintenanceItemStatusFailed   MaintenanceItemStatus = "FAILED"
+	MaintenanceItemStatusCompleted  MaintenanceItemStatus = "COMPLETED"
+	MaintenanceItemStatusSkipped    MaintenanceItemStatus = "SKIPPED"
+	MaintenanceItemStatusFailed     MaintenanceItemStatus = "FAILED"
 )
 
 type MaintenanceItem struct {
-	ID              uuid.UUID             `json:"id"`
-	TenantID        uuid.UUID             `json:"tenant_id"`
-	WorkOrderID     uuid.UUID             `json:"work_order_id"`
-	Sequence        int                   `json:"sequence"`         // order of execution
-	Name            string                `json:"name"`             // e.g., "Cambio de aceite", "Inspección frenos"
-	Description     string                `json:"description,omitempty"`
-	Category        string                `json:"category,omitempty"` // engine, brakes, transmission, electrical, etc.
-	EstimatedHours  float64               `json:"estimated_hours"`
-	ActualHours     float64               `json:"actual_hours,omitempty"`
-	Status          MaintenanceItemStatus `json:"status"`
-	AssignedTo      *uuid.UUID            `json:"assigned_to,omitempty"` // mechanic ID
-	Notes           string                `json:"notes,omitempty"`
-	CreatedAt       time.Time             `json:"created_at"`
-	UpdatedAt       time.Time             `json:"updated_at"`
+	ID             uuid.UUID             `json:"id"`
+	TenantID       uuid.UUID             `json:"tenant_id"`
+	WorkOrderID    uuid.UUID             `json:"work_order_id"`
+	Sequence       int                   `json:"sequence"` // order of execution
+	Name           string                `json:"name"`     // e.g., "Cambio de aceite", "Inspección frenos"
+	Description    string                `json:"description,omitempty"`
+	Category       string                `json:"category,omitempty"` // engine, brakes, transmission, electrical, etc.
+	EstimatedHours float64               `json:"estimated_hours"`
+	ActualHours    float64               `json:"actual_hours,omitempty"`
+	Status         MaintenanceItemStatus `json:"status"`
+	AssignedTo     *uuid.UUID            `json:"assigned_to,omitempty"` // mechanic ID
+	Notes          string                `json:"notes,omitempty"`
+	CreatedAt      time.Time             `json:"created_at"`
+	UpdatedAt      time.Time             `json:"updated_at"`
 }
 
 func NewMaintenanceItem(tenantID, workOrderID uuid.UUID, sequence int, name string, estimatedHours float64) (*MaintenanceItem, error) {
@@ -351,23 +351,23 @@ const (
 )
 
 type MaintenanceSchedule struct {
-	ID              uuid.UUID         `json:"id"`
-	TenantID        uuid.UUID         `json:"tenant_id"`
-	FleetID         *uuid.UUID        `json:"fleet_id,omitempty"`   // if null, applies to all fleets
-	VehicleType     *VehicleType      `json:"vehicle_type,omitempty"` // if null, applies to all types
-	Name            string            `json:"name"`                 // e.g., "Mantenimiento 10k km"
-	Description     string            `json:"description,omitempty"`
-	Frequency       ScheduleFrequency `json:"frequency"`
-	Interval        int64             `json:"interval"`             // e.g., 10000 for 10k km
-	Type            MaintenanceType   `json:"type"`
-	Priority        MaintenancePriority `json:"priority"`
-	Items           []ScheduleItem    `json:"items"`                // predefined tasks
-	IsActive        bool              `json:"is_active"`
-	LastRunAt       *time.Time        `json:"last_run_at,omitempty"`
-	NextDueAt       *time.Time        `json:"next_due_at,omitempty"`
-	CreatedAt       time.Time         `json:"created_at"`
-	UpdatedAt       time.Time         `json:"updated_at"`
-	DeletedAt       *time.Time        `json:"deleted_at,omitempty"`
+	ID          uuid.UUID           `json:"id"`
+	TenantID    uuid.UUID           `json:"tenant_id"`
+	FleetID     *uuid.UUID          `json:"fleet_id,omitempty"`     // if null, applies to all fleets
+	VehicleType *VehicleType        `json:"vehicle_type,omitempty"` // if null, applies to all types
+	Name        string              `json:"name"`                   // e.g., "Mantenimiento 10k km"
+	Description string              `json:"description,omitempty"`
+	Frequency   ScheduleFrequency   `json:"frequency"`
+	Interval    int64               `json:"interval"` // e.g., 10000 for 10k km
+	Type        MaintenanceType     `json:"type"`
+	Priority    MaintenancePriority `json:"priority"`
+	Items       []ScheduleItem      `json:"items"` // predefined tasks
+	IsActive    bool                `json:"is_active"`
+	LastRunAt   *time.Time          `json:"last_run_at,omitempty"`
+	NextDueAt   *time.Time          `json:"next_due_at,omitempty"`
+	CreatedAt   time.Time           `json:"created_at"`
+	UpdatedAt   time.Time           `json:"updated_at"`
+	DeletedAt   *time.Time          `json:"deleted_at,omitempty"`
 }
 
 type ScheduleItem struct {
@@ -398,17 +398,17 @@ func NewMaintenanceSchedule(tenantID uuid.UUID, name string, frequency ScheduleF
 	}
 	now := time.Now().UTC()
 	return &MaintenanceSchedule{
-		ID:          uuid.New(),
-		TenantID:    tenantID,
-		Name:        name,
-		Frequency:   frequency,
-		Interval:    interval,
-		Type:        mType,
-		Priority:    MaintenancePriorityNormal,
-		Items:       []ScheduleItem{},
-		IsActive:    true,
-		CreatedAt:   now,
-		UpdatedAt:   now,
+		ID:        uuid.New(),
+		TenantID:  tenantID,
+		Name:      name,
+		Frequency: frequency,
+		Interval:  interval,
+		Type:      mType,
+		Priority:  MaintenancePriorityNormal,
+		Items:     []ScheduleItem{},
+		IsActive:  true,
+		CreatedAt: now,
+		UpdatedAt: now,
 	}, nil
 }
 

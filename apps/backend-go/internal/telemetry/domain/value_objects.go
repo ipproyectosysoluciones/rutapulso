@@ -101,11 +101,11 @@ func (dt DeviceType) DefaultProtocol() string {
 type DeviceStatus string
 
 const (
-	DeviceStatusOnline        DeviceStatus = "ONLINE"
-	DeviceStatusOffline       DeviceStatus = "OFFLINE"
-	DeviceStatusProvisioning  DeviceStatus = "PROVISIONING"
-	DeviceStatusError         DeviceStatus = "ERROR"
-	DeviceStatusMaintenance   DeviceStatus = "MAINTENANCE"
+	DeviceStatusOnline         DeviceStatus = "ONLINE"
+	DeviceStatusOffline        DeviceStatus = "OFFLINE"
+	DeviceStatusProvisioning   DeviceStatus = "PROVISIONING"
+	DeviceStatusError          DeviceStatus = "ERROR"
+	DeviceStatusMaintenance    DeviceStatus = "MAINTENANCE"
 	DeviceStatusDecommissioned DeviceStatus = "DECOMMISSIONED"
 )
 
@@ -458,12 +458,12 @@ func (did DeviceID) Valid() bool {
 // =============================================================================
 
 type GPSLocation struct {
-	Latitude  float64 `json:"latitude"`
-	Longitude float64 `json:"longitude"`
-	Altitude  float64 `json:"altitude,omitempty"`
-	Accuracy  float64 `json:"accuracy,omitempty"`
-	Speed     float64 `json:"speed,omitempty"`
-	Heading   float64 `json:"heading,omitempty"`
+	Latitude  float64   `json:"latitude"`
+	Longitude float64   `json:"longitude"`
+	Altitude  float64   `json:"altitude,omitempty"`
+	Accuracy  float64   `json:"accuracy,omitempty"`
+	Speed     float64   `json:"speed,omitempty"`
+	Heading   float64   `json:"heading,omitempty"`
 	Timestamp time.Time `json:"timestamp"`
 }
 
@@ -504,17 +504,17 @@ func (g GPSLocation) DistanceTo(other GPSLocation) float64 {
 // =============================================================================
 
 type TelemetryReading struct {
-	ID           uuid.UUID   `json:"id"`
-	TenantID     uuid.UUID   `json:"tenant_id"`
-	DeviceID     uuid.UUID   `json:"device_id"`
-	VehicleID    *uuid.UUID  `json:"vehicle_id,omitempty"`
-	ReadingType  ReadingType `json:"reading_type"`
-	Value        float64     `json:"value,omitempty"`
-	StringValue  string      `json:"string_value,omitempty"`
-	Location     *GPSLocation `json:"location,omitempty"`
-	Timestamp    time.Time   `json:"timestamp"`
-	Metadata     map[string]string `json:"metadata,omitempty"`
-	CreatedAt    time.Time   `json:"created_at"`
+	ID          uuid.UUID         `json:"id"`
+	TenantID    uuid.UUID         `json:"tenant_id"`
+	DeviceID    uuid.UUID         `json:"device_id"`
+	VehicleID   *uuid.UUID        `json:"vehicle_id,omitempty"`
+	ReadingType ReadingType       `json:"reading_type"`
+	Value       float64           `json:"value,omitempty"`
+	StringValue string            `json:"string_value,omitempty"`
+	Location    *GPSLocation      `json:"location,omitempty"`
+	Timestamp   time.Time         `json:"timestamp"`
+	Metadata    map[string]string `json:"metadata,omitempty"`
+	CreatedAt   time.Time         `json:"created_at"`
 }
 
 func NewTelemetryReading(
@@ -531,15 +531,15 @@ func NewTelemetryReading(
 
 	now := time.Now().UTC()
 	return &TelemetryReading{
-		ID:           uuid.New(),
-		TenantID:     tenantID,
-		DeviceID:     deviceID,
-		ReadingType:  readingType,
-		Value:        value,
-		StringValue:  stringValue,
-		Location:     location,
-		Timestamp:    now,
-		CreatedAt:    now,
+		ID:          uuid.New(),
+		TenantID:    tenantID,
+		DeviceID:    deviceID,
+		ReadingType: readingType,
+		Value:       value,
+		StringValue: stringValue,
+		Location:    location,
+		Timestamp:   now,
+		CreatedAt:   now,
 	}, nil
 }
 
@@ -554,4 +554,3 @@ func (tr *TelemetryReading) IsDTC() bool {
 func (tr *TelemetryReading) IsHarshEvent() bool {
 	return tr.ReadingType == ReadingTypeHarshEvent
 }
-

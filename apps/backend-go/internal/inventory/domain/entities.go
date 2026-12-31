@@ -23,16 +23,16 @@ const (
 type PartCategory string
 
 const (
-	PartCategoryConsumable   PartCategory = "consumable"
-	PartCategoryRepairable   PartCategory = "repairable"
-	PartCategoryRotating     PartCategory = "rotating"
-	PartCategoryTool         PartCategory = "tool"
-	PartCategorySafety       PartCategory = "safety"
-	PartCategoryFluid        PartCategory = "fluid"
-	PartCategoryElectrical   PartCategory = "electrical"
-	PartCategoryMechanical   PartCategory = "mechanical"
-	PartCategoryBody         PartCategory = "body"
-	PartCategoryAccessory    PartCategory = "accessory"
+	PartCategoryConsumable PartCategory = "consumable"
+	PartCategoryRepairable PartCategory = "repairable"
+	PartCategoryRotating   PartCategory = "rotating"
+	PartCategoryTool       PartCategory = "tool"
+	PartCategorySafety     PartCategory = "safety"
+	PartCategoryFluid      PartCategory = "fluid"
+	PartCategoryElectrical PartCategory = "electrical"
+	PartCategoryMechanical PartCategory = "mechanical"
+	PartCategoryBody       PartCategory = "body"
+	PartCategoryAccessory  PartCategory = "accessory"
 )
 
 // Part representa una parte/repuesto en el catálogo
@@ -75,12 +75,12 @@ type Dimensions struct {
 }
 
 type CrossReference struct {
-	PartID          PartID            `json:"part_id"`
-	PartNumber      PartNumber        `json:"part_number"`
-	SupplierID      SupplierID        `json:"supplier_id"`
+	PartID          PartID             `json:"part_id"`
+	PartNumber      PartNumber         `json:"part_number"`
+	SupplierID      SupplierID         `json:"supplier_id"`
 	SupplierPartNum SupplierPartNumber `json:"supplier_part_number"`
-	RelationType    string            `json:"relation_type"` // equivalent, substitute, upgrade, kit
-	Notes           string            `json:"notes"`
+	RelationType    string             `json:"relation_type"` // equivalent, substitute, upgrade, kit
+	Notes           string             `json:"notes"`
 }
 
 type VehicleCompatibility struct {
@@ -94,13 +94,13 @@ type VehicleCompatibility struct {
 }
 
 type Attachment struct {
-	ID          string    `json:"id"`
-	Name        string    `json:"name"`
-	URL         string    `json:"url"`
-	Type        string    `json:"type"` // image, pdf, manual, datasheet
-	SizeBytes   int64     `json:"size_bytes"`
-	UploadedAt  time.Time `json:"uploaded_at"`
-	UploadedBy  string    `json:"uploaded_by"`
+	ID         string    `json:"id"`
+	Name       string    `json:"name"`
+	URL        string    `json:"url"`
+	Type       string    `json:"type"` // image, pdf, manual, datasheet
+	SizeBytes  int64     `json:"size_bytes"`
+	UploadedAt time.Time `json:"uploaded_at"`
+	UploadedBy string    `json:"uploaded_by"`
 }
 
 // NewPart crea una nueva parte con valores por defecto
@@ -117,28 +117,28 @@ func NewPart(tenantID string, partNumber PartNumber, name, description string, c
 
 	now := time.Now().UTC()
 	return &Part{
-		ID:              NewPartID(),
-		TenantID:        tenantID,
-		PartNumber:      partNumber,
-		Name:            name,
-		Description:     description,
-		Category:        category,
-		Status:          PartStatusActive,
-		UnitOfMeasure:   uom,
-		UnitCost:        unitCost,
-		StandardCost:    unitCost,
-		ListPrice:       unitCost,
-		MinOrderQty:     Quantity{value: decimal.NewFromInt(1)},
-		MaxOrderQty:     Quantity{value: decimal.NewFromInt(999999)},
-		ReorderPoint:    Quantity{value: decimal.NewFromInt(10)},
-		ReorderQty:      Quantity{value: decimal.NewFromInt(50)},
-		LeadTimeDays:    7,
-		CrossReferences: []CrossReference{},
+		ID:                 NewPartID(),
+		TenantID:           tenantID,
+		PartNumber:         partNumber,
+		Name:               name,
+		Description:        description,
+		Category:           category,
+		Status:             PartStatusActive,
+		UnitOfMeasure:      uom,
+		UnitCost:           unitCost,
+		StandardCost:       unitCost,
+		ListPrice:          unitCost,
+		MinOrderQty:        Quantity{value: decimal.NewFromInt(1)},
+		MaxOrderQty:        Quantity{value: decimal.NewFromInt(999999)},
+		ReorderPoint:       Quantity{value: decimal.NewFromInt(10)},
+		ReorderQty:         Quantity{value: decimal.NewFromInt(50)},
+		LeadTimeDays:       7,
+		CrossReferences:    []CrossReference{},
 		CompatibleVehicles: []VehicleCompatibility{},
-		Attachments:     []Attachment{},
-		Metadata:        make(map[string]string),
-		CreatedAt:       now,
-		UpdatedAt:       now,
+		Attachments:        []Attachment{},
+		Metadata:           make(map[string]string),
+		CreatedAt:          now,
+		UpdatedAt:          now,
 	}, nil
 }
 
@@ -294,20 +294,20 @@ func (w *Warehouse) SetActive(isActive bool) {
 
 // StockLevel representa el nivel de stock de una parte en un almacén
 type StockLevel struct {
-	ID               uuid.UUID
-	TenantID         string
-	PartID           PartID
-	WarehouseID      WarehouseID
-	LocationCode     LocationCode
-	QuantityOnHand   Quantity
-	QuantityReserved Quantity
+	ID                uuid.UUID
+	TenantID          string
+	PartID            PartID
+	WarehouseID       WarehouseID
+	LocationCode      LocationCode
+	QuantityOnHand    Quantity
+	QuantityReserved  Quantity
 	QuantityAvailable Quantity
-	LastCountedAt    *time.Time
-	LastMovementAt   *time.Time
-	MinLevel         Quantity
-	MaxLevel         Quantity
-	CreatedAt        time.Time
-	UpdatedAt        time.Time
+	LastCountedAt     *time.Time
+	LastMovementAt    *time.Time
+	MinLevel          Quantity
+	MaxLevel          Quantity
+	CreatedAt         time.Time
+	UpdatedAt         time.Time
 }
 
 // AvailableQuantity calcula la cantidad disponible
@@ -360,17 +360,17 @@ func (s *StockLevel) Adjust(newQty Quantity) error {
 type MovementType string
 
 const (
-	MovementTypeReceipt        MovementType = "receipt"         // Entrada por compra
-	MovementTypeIssue          MovementType = "issue"           // Salida por consumo/OT
-	MovementTypeTransferIn     MovementType = "transfer_in"     // Entrada por transferencia
-	MovementTypeTransferOut    MovementType = "transfer_out"    // Salida por transferencia
-	MovementTypeAdjustment     MovementType = "adjustment"      // Ajuste de inventario
-	MovementTypeReturn         MovementType = "return"          // Devolución
-	MovementTypeScrap          MovementType = "scrap"           // Baja/Descarte
-	MovementTypeCycleCount     MovementType = "cycle_count"     // Conteo cíclico
-	MovementTypeInitial        MovementType = "initial"         // Carga inicial
-	MovementTypeProductionIn   MovementType = "production_in"   // Entrada por producción
-	MovementTypeProductionOut  MovementType = "production_out"  // Salida por producción
+	MovementTypeReceipt       MovementType = "receipt"        // Entrada por compra
+	MovementTypeIssue         MovementType = "issue"          // Salida por consumo/OT
+	MovementTypeTransferIn    MovementType = "transfer_in"    // Entrada por transferencia
+	MovementTypeTransferOut   MovementType = "transfer_out"   // Salida por transferencia
+	MovementTypeAdjustment    MovementType = "adjustment"     // Ajuste de inventario
+	MovementTypeReturn        MovementType = "return"         // Devolución
+	MovementTypeScrap         MovementType = "scrap"          // Baja/Descarte
+	MovementTypeCycleCount    MovementType = "cycle_count"    // Conteo cíclico
+	MovementTypeInitial       MovementType = "initial"        // Carga inicial
+	MovementTypeProductionIn  MovementType = "production_in"  // Entrada por producción
+	MovementTypeProductionOut MovementType = "production_out" // Salida por producción
 )
 
 // StockMovement representa un movimiento de stock
@@ -385,7 +385,7 @@ type StockMovement struct {
 	MovementType    MovementType
 	Quantity        Quantity
 	UnitCost        UnitCost
-	ReferenceType   string          // purchase_order, work_order, transfer, adjustment, etc.
+	ReferenceType   string // purchase_order, work_order, transfer, adjustment, etc.
 	ReferenceID     *uuid.UUID
 	ReferenceNumber string
 	BatchNumber     *string
@@ -493,62 +493,62 @@ func (m *StockMovement) IsOutbound() bool {
 type PurchaseOrderStatus string
 
 const (
-	POStatusDraft        PurchaseOrderStatus = "draft"
-	POStatusPending      PurchaseOrderStatus = "pending_approval"
-	POStatusApproved     PurchaseOrderStatus = "approved"
-	POStatusOrdered      PurchaseOrderStatus = "ordered"
-	POStatusPartial      PurchaseOrderStatus = "partially_received"
-	POStatusReceived     PurchaseOrderStatus = "received"
-	POStatusClosed       PurchaseOrderStatus = "closed"
-	POStatusCancelled    PurchaseOrderStatus = "cancelled"
+	POStatusDraft     PurchaseOrderStatus = "draft"
+	POStatusPending   PurchaseOrderStatus = "pending_approval"
+	POStatusApproved  PurchaseOrderStatus = "approved"
+	POStatusOrdered   PurchaseOrderStatus = "ordered"
+	POStatusPartial   PurchaseOrderStatus = "partially_received"
+	POStatusReceived  PurchaseOrderStatus = "received"
+	POStatusClosed    PurchaseOrderStatus = "closed"
+	POStatusCancelled PurchaseOrderStatus = "cancelled"
 )
 
 // PurchaseOrderLine línea de orden de compra
 type PurchaseOrderLine struct {
-	ID                   uuid.UUID
-	PartID               PartID
-	SupplierPartNumber   SupplierPartNumber
-	Description          string
-	QuantityOrdered      Quantity
-	QuantityReceived     Quantity
-	QuantityInvoiced     Quantity
-	UnitCost             UnitCost
-	TotalCost            decimal.Decimal
-	TaxRate              decimal.Decimal
-	TaxAmount            decimal.Decimal
-	ExpectedDate         *time.Time
-	ReceivedDate         *time.Time
-	WarehouseID          WarehouseID
-	LocationCode         LocationCode
-	Notes                string
+	ID                 uuid.UUID
+	PartID             PartID
+	SupplierPartNumber SupplierPartNumber
+	Description        string
+	QuantityOrdered    Quantity
+	QuantityReceived   Quantity
+	QuantityInvoiced   Quantity
+	UnitCost           UnitCost
+	TotalCost          decimal.Decimal
+	TaxRate            decimal.Decimal
+	TaxAmount          decimal.Decimal
+	ExpectedDate       *time.Time
+	ReceivedDate       *time.Time
+	WarehouseID        WarehouseID
+	LocationCode       LocationCode
+	Notes              string
 }
 
 // PurchaseOrder orden de compra
 type PurchaseOrder struct {
-	ID              PurchaseOrderID
-	TenantID        string
-	SupplierID      SupplierID
-	SupplierName    string
-	Status          PurchaseOrderStatus
-	OrderNumber     string
-	OrderDate       time.Time
-	ExpectedDate    *time.Time
-	Currency        string
-	ExchangeRate    decimal.Decimal
-	SubTotal        decimal.Decimal
-	TaxTotal        decimal.Decimal
-	DiscountTotal   decimal.Decimal
-	GrandTotal      decimal.Decimal
-	Lines           []PurchaseOrderLine
-	Terms           string
-	Notes           string
-	RequestedBy     string
-	ApprovedBy      *string
-	ApprovedAt      *time.Time
-	CreatedAt       time.Time
-	UpdatedAt       time.Time
-	CreatedBy       string
-	UpdatedBy       string
+	ID            PurchaseOrderID
+	TenantID      string
+	SupplierID    SupplierID
+	SupplierName  string
+	Status        PurchaseOrderStatus
+	OrderNumber   string
+	OrderDate     time.Time
+	ExpectedDate  *time.Time
+	Currency      string
+	ExchangeRate  decimal.Decimal
+	SubTotal      decimal.Decimal
+	TaxTotal      decimal.Decimal
+	DiscountTotal decimal.Decimal
+	GrandTotal    decimal.Decimal
+	Lines         []PurchaseOrderLine
+	Terms         string
+	Notes         string
+	RequestedBy   string
+	ApprovedBy    *string
+	ApprovedAt    *time.Time
+	CreatedAt     time.Time
+	UpdatedAt     time.Time
+	CreatedBy     string
+	UpdatedBy     string
 }
 
 // NewPurchaseOrder crea una nueva orden de compra
