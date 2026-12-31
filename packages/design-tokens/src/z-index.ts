@@ -89,7 +89,7 @@ export const semanticZIndex = {
 
 // CSS Variable mappings
 export const zIndexCssVariables = Object.fromEntries(
-  Object.entries(zIndex).map(([key, value]) => [`--z-${key}`, value])
+  Object.entries(zIndex).map(([key, value]) => [`--z-${key}`, String(value)])
 ) as Record<string, string>;
 
 export const semanticZIndexCssVariables = {
