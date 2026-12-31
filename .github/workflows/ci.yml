@@ -45,16 +45,15 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
-      - name: Debug pnpm environment
+      - name: Debug pnpm install reproduction
         run: |
-          pnpm --version
-          node --version
-          echo "config onlyBuiltDependencies:"
-          pnpm config get onlyBuiltDependencies
-          echo "workspace yaml:"
-          head -30 pnpm-workspace.yaml
-          echo "root pkg packageManager:"
-          node -e "console.log(require('./package.json').packageManager)"
+          cd apps/frontend
+          pnpm install --frozen-lockfile --loglevel info 2>&1 | grep -iE "ignored|ERR_|approved|onlyBuilt|workspace" | head -20
+          echo "=== exit: ${PIPESTATUS[0]}"
+          echo "=== root install:"
+          cd ../..
+          pnpm install --frozen-lockfile --loglevel info 2>&1 | grep -iE "ignored|ERR_|approved|onlyBuilt" | head -20
+          echo "=== exit: ${PIPESTATUS[0]}"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
