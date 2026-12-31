@@ -19,7 +19,11 @@
     "./motion": "./src/motion.ts",
     "./breakpoints": "./src/breakpoints.ts",
     "./z-index": "./src/z-index.ts",
-    "./css-variables": "./css-variables.css"
+    "./css-variables": {
+      "style": "./css-variables.css",
+      "default": "./css-variables.css"
+    },
+    "./css-variables.css": "./css-variables.css"
   },
   "scripts": {
     "build": "tsc --noEmit",
