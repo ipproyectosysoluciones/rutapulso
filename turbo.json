@@ -1,6 +1,6 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "pipeline": {
+  "tasks": {
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**", "build/**", ".next/**", "!.next/cache/**"],
@@ -68,10 +68,5 @@
     "NATS_URL",
     "KEYCLOAK_URL",
     "JWT_SECRET"
-  ],
-  "tasks": {
-    "build": {
-      "dependsOn": ["^build"]
-    }
-  }
+  ]
 }

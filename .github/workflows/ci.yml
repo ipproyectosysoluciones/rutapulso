@@ -310,7 +310,9 @@ jobs:
 
       - name: Build services
         run: |
-          for service in api-gateway fleet-service maintenance-service telemetry-service worker; do
+          # Modular monolith (ADR-0001): api-gateway is the only implemented service.
+          # The other cmd/* dirs are untracked empty stubs; build only what has main.go.
+          for service in api-gateway; do
             CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o bin/$service ./cmd/$service
           done
 
