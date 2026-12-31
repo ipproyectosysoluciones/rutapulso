@@ -27,10 +27,10 @@ export * from './z-index';
 
 import { colors } from './colors';
 import { spacing, semanticSpacing } from './spacing';
-import { typography, semanticTypography, fontFamilies, fontWeights, lineHeights, letterSpacings } from './typography';
+import { fontFamilies, fontWeights, lineHeights, letterSpacings, semanticTypography, fontSizes } from './typography';
 import { borderRadius, semanticBorderRadius } from './border-radius';
 import { shadows, semanticShadows } from './shadows';
-import { motion, durations, easings, motionPatterns, componentMotion } from './motion';
+import { durations, easings, motionPatterns, componentMotion } from './motion';
 import { breakpoints, semanticBreakpoints, containerMaxWidths } from './breakpoints';
 import { zIndex, semanticZIndex } from './z-index';
 
@@ -44,17 +44,16 @@ export const designTokens = {
   colors,
   spacing,
   semanticSpacing,
-  typography,
-  semanticTypography,
   fontFamilies,
   fontWeights,
   lineHeights,
   letterSpacings,
+  semanticTypography,
+  fontSizes,
   borderRadius,
   semanticBorderRadius,
   shadows,
   semanticShadows,
-  motion,
   durations,
   easings,
   motionPatterns,
@@ -355,7 +354,7 @@ export const figmaTokens = {
       Object.entries(letterSpacings).map(([key, value]) => [key, { $value: value, $type: 'letterSpacing' }])
     ),
     fontSizes: Object.fromEntries(
-      Object.entries(typography).filter(([key]) => typeof typography[key as keyof typeof typography] === 'object' && 'value' in typography[key as keyof typeof typography])
+      Object.entries(fontSizes).filter(([key]) => typeof fontSizes[key as keyof typeof fontSizes] === 'object' && 'value' in fontSizes[key as keyof typeof fontSizes])
         .map(([key, value]) => [key, { $value: (value as any).value, $type: 'fontSize' }])
     ),
   },
