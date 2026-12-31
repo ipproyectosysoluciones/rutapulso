@@ -45,16 +45,6 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
-      - name: Debug pnpm install reproduction
-        run: |
-          cd apps/frontend
-          pnpm install --frozen-lockfile --loglevel info 2>&1 | grep -iE "ignored|ERR_|approved|onlyBuilt|workspace" | head -20
-          echo "=== exit: ${PIPESTATUS[0]}"
-          echo "=== root install:"
-          cd ../..
-          pnpm install --frozen-lockfile --loglevel info 2>&1 | grep -iE "ignored|ERR_|approved|onlyBuilt" | head -20
-          echo "=== exit: ${PIPESTATUS[0]}"
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 

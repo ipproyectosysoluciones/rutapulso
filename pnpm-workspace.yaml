@@ -27,10 +27,8 @@ packageExtensions:
       rxjs: '*'
 
 # Postinstall scripts permitidos (pnpm 10+ los bloquea por defecto)
-onlyBuiltDependencies:
-  - esbuild
-  - esbuild@0.21.5
-  - esbuild@0.23.0
-  - lmdb
-  - msgpackr-extract
-  - nice-napi
+allowBuilds:
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+  nice-napi: true
