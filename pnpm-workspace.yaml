@@ -26,6 +26,26 @@ packageExtensions:
     peerDependencies:
       rxjs: '*'
 
+# Override transitive dependencies to fix vulnerabilities
+overrides:
+  tar: ^8.0.2
+  websocket-driver: ^0.8.3
+  http-proxy-middleware: ^3.0.11
+  piscina: ^4.9.4
+  postcss: ^8.5.18
+  vite: ^6.4.6
+  domutils: ^4.1.0
+  node-forge: ^1.5.0
+  ws: ^8.23.4
+  rollup: ^4.59.0
+  serialize-javascript: ^7.0.3
+  picomatch: ^4.0.4
+  tmp: ^0.2.6
+  sigstore: ^4.1.1
+  pacote: ^21.5.1
+  parse5: ^8.1.1
+  webpack-dev-middleware: ^7.4.6
+
 # Postinstall scripts permitidos (pnpm 10+ los bloquea por defecto)
 allowBuilds:
   esbuild: true
