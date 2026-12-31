@@ -2,11 +2,16 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
-    "types": ["jest", "node", "@angular/localize"]
+    "types": [
+      "jest",
+      "node",
+      "@angular/localize"
+    ]
   },
   "include": [
     "src/**/*.spec.ts",
     "src/**/*.test.ts",
     "src/**/*.d.ts"
-  ]
+  ],
+  "exclude": []
 }

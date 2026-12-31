@@ -1,0 +1,278 @@
+name: "PR Validation Rules"
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled, edited]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: read
+  statuses: write
+
+jobs:
+  validate-pr-rules:
+    name: Validate PR Rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup GitHub CLI
+        uses: actions/setup-github-cli@v2
+
+      - name: Get PR info
+        id: pr-info
+        run: |
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+          PR_TITLE="${{ github.event.pull_request.title }}"
+          PR_BODY="${{ github.event.pull_request.body }}"
+          PR_BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          PR_HEAD_SHA="${{ github.event.pull_request.head.sha }}"
+          PR_AUTHOR="${{ github.event.pull_request.user.login }}"
+
+          echo "pr_number=$PR_NUMBER" >> $GITHUB_OUTPUT
+          echo "pr_title=$PR_TITLE" >> $GITHUB_OUTPUT
+          echo "pr_body=$PR_BODY" >> $GITHUB_OUTPUT
+          echo "pr_base_sha=$PR_BASE_SHA" >> $GITHUB_OUTPUT
+          echo "pr_head_sha=$PR_HEAD_SHA" >> $GITHUB_OUTPUT
+          echo "pr_author=$PR_AUTHOR" >> $GITHUB_OUTPUT
+
+      - name: Validate PR Title Format (Conventional Commits)
+        id: validate-title
+        run: |
+          TITLE="${{ steps.pr-info.outputs.pr_title }}"
+          echo "Validating title: $TITLE"
+
+          if [[ ! "$TITLE" =~ ^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\(.+\))?: .+ ]]; then
+            echo "::error::PR title must follow Conventional Commits format: type(scope): description"
+            echo "Example: feat(backend): add api-gateway core"
+            exit 1
+          fi
+
+          # Check for chained PR marker
+          if [[ "$TITLE" =~ \(chained\ PR\ [0-9]+/[0-9]+\) ]]; then
+            echo "chained=true" >> $GITHUB_OUTPUT
+          else
+            echo "chained=false" >> $GITHUB_OUTPUT
+          fi
+
+          echo "✅ Title format valid"
+
+      - name: Validate Labels
+        id: validate-labels
+        run: |
+          PR_NUMBER="${{ steps.pr-info.outputs.pr_number }}"
+
+          # Get labels via gh
+          LABELS=$(gh pr view "$PR_NUMBER" --json labels --jq '.labels[].name' | tr '\n' ',' | sed 's/,$//')
+          echo "Current labels: $LABELS"
+
+          # Required label categories
+          HAS_TYPE=false
+          HAS_AREA=false
+          HAS_PHASE=false
+          HAS_LANG=false
+
+          for label in $(echo "$LABELS" | tr ',' '\n'); do
+            case "$label" in
+              type:*) HAS_TYPE=true ;;
+              area:*) HAS_AREA=true ;;
+              phase-*) HAS_PHASE=true ;;
+              go|typescript|python|yaml|dockerfile) HAS_LANG=true ;;
+            esac
+          done
+
+          ERRORS=0
+          if [ "$HAS_TYPE" = false ]; then
+            echo "::error::Missing required label: type:* (feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert|security)"
+            ERRORS=1
+          fi
+          if [ "$HAS_AREA" = false ]; then
+            echo "::error::Missing required label: area:* (backend|frontend|infra|docs|security|telemetry)"
+            ERRORS=1
+          fi
+          if [ "$HAS_PHASE" = false ]; then
+            echo "::error::Missing required label: phase-* (phase-0|phase-1|phase-2|phase-3|phase-4|phase-5|phase-6|phase-7)"
+            ERRORS=1
+          fi
+          if [ "$HAS_LANG" = false ]; then
+            echo "::error::Missing required label: language (go|typescript|python|yaml|dockerfile)"
+            ERRORS=1
+          fi
+
+          if [ "$ERRORS" -eq 1 ]; then
+            exit 1
+          fi
+
+          echo "✅ All required labels present"
+
+      - name: Validate Milestone
+        id: validate-milestone
+        run: |
+          PR_NUMBER="${{ steps.pr-info.outputs.pr_number }}"
+          MILESTONE=$(gh pr view "$PR_NUMBER" --json milestone --jq '.milestone?.title // "none"')
+          echo "Milestone: $MILESTONE"
+
+          if [ "$MILESTONE" = "none" ] || [ -z "$MILESTONE" ]; then
+            echo "::error::PR must have a milestone assigned"
+            echo "Available milestones: Phase 0: Foundation, Phase 1: Core Domains, Phase 2: Telemetry, Phase 3: Comms/Automation, Phase 4: CRM/Finance, Phase 5: Mobile/PWA, Phase 6: Multi-Country, Phase 7: Hardening/Launch"
+            exit 1
+          fi
+
+          echo "✅ Milestone assigned: $MILESTONE"
+
+      - name: Validate Assignee
+        id: validate-assignee
+        run: |
+          PR_NUMBER="${{ steps.pr-info.outputs.pr_number }}"
+          ASSIGNEES=$(gh pr view "$PR_NUMBER" --json assignees --jq '.assignees[].login' | tr '\n' ',' | sed 's/,$//')
+          echo "Assignees: $ASSIGNEES"
+
+          if [[ ! "$ASSIGNEES" =~ "ipproyectosysoluciones" ]]; then
+            echo "::error::PR must be assigned to @ipproyectosysoluciones"
+            exit 1
+          fi
+
+          echo "✅ Assigned to @ipproyectosysoluciones"
+
+      - name: Validate PR Size (≤400 lines)
+        id: validate-size
+        run: |
+          BASE_SHA="${{ steps.pr-info.outputs.pr_base_sha }}"
+          HEAD_SHA="${{ steps.pr-info.outputs.pr_head_sha }}"
+
+          # Get total changed lines
+          TOTAL_LINES=$(git diff --stat "$BASE_SHA..$HEAD_SHA" | tail -1 | awk '{print $4}' | tr -d '+')
+          echo "Total changed lines: $TOTAL_LINES"
+
+          if [ -z "$TOTAL_LINES" ] || [ "$TOTAL_LINES" -eq 0 ]; then
+            echo "::warning::No changed lines detected"
+            TOTAL_LINES=0
+          fi
+
+          if [ "$TOTAL_LINES" -gt 400 ]; then
+            echo "::error::PR exceeds 400 lines limit ($TOTAL_LINES lines). Split into chained PRs."
+            echo "Consider splitting into multiple PRs of ≤400 lines each."
+            exit 1
+          fi
+
+          # Check individual file sizes
+          OVERSIZED_FILES=$(git diff --stat "$BASE_SHA..$HEAD_SHA" | awk -F'|' '{print $1}' | sed 's/^[[:space:]]*//' | while read -r file; do
+            lines=$(git show "$HEAD_SHA:$file" 2>/dev/null | wc -l)
+            if [ "$lines" -gt 400 ]; then
+              echo "$file: $lines lines"
+            fi
+          done || true)
+
+          if [ -n "$OVERSIZED_FILES" ]; then
+            echo "::error::Files exceeding 400 lines:"
+            echo "$OVERSIZED_FILES"
+            exit 1
+          fi
+
+          echo "✅ PR size OK: $TOTAL_LINES lines (≤400)"
+
+      - name: Validate Chained PR Structure
+        if: steps.validate-title.outputs.chained == 'true'
+        id: validate-chained
+        run: |
+          PR_BODY="${{ steps.pr-info.outputs.pr_body }}"
+          PR_NUMBER="${{ steps.pr-info.outputs.pr_number }}"
+
+          echo "Validating chained PR structure..."
+
+          # Check for "Depends On" or "Part of" in body
+          if [[ ! "$PR_BODY" =~ (Depends\ On|Part\ of) ]]; then
+            echo "::error::Chained PR must include 'Depends On: #PR_NUMBER' or 'Part of #ISSUE' in body"
+            exit 1
+          fi
+
+          # Check for issue reference
+          if [[ ! "$PR_BODY" =~ \#[0-9]+ ]]; then
+            echo "::error::Chained PR must reference parent issue (#XXX)"
+            exit 1
+          fi
+
+          # Verify dependency PR exists and is merged/closed
+          DEPS=$(echo "$PR_BODY" | grep -oE 'Depends On: #[0-9]+' | sed 's/Depends On: #//' || true)
+          for dep in $DEPS; do
+            STATE=$(gh pr view "$dep" --json state --jq '.state' 2>/dev/null || echo "NOT_FOUND")
+            if [ "$STATE" != "MERGED" ] && [ "$STATE" != "CLOSED" ]; then
+              echo "::error::Dependency PR #$dep is not merged/closed (state: $STATE)"
+              exit 1
+            fi
+          done
+
+          echo "✅ Chained PR structure valid"
+
+      - name: Validate Commit History (No Merge Commits)
+        id: validate-commits
+        run: |
+          BASE_SHA="${{ steps.pr-info.outputs.pr_base_sha }}"
+          HEAD_SHA="${{ steps.pr-info.outputs.pr_head_sha }}"
+
+          # Check for merge commits
+          MERGE_COMMITS=$(git log --format="%s" "$BASE_SHA..$HEAD_SHA" | grep -E "^Merge (branch|pull request|remote)" || true)
+
+          if [ -n "$MERGE_COMMITS" ]; then
+            echo "::error::Merge commits detected in PR history:"
+            echo "$MERGE_COMMITS"
+            echo "Use 'git rebase origin/dev' instead of merging dev into feature branch"
+            exit 1
+          fi
+
+          # Check conventional commits format for all commits
+          INVALID_COMMITS=$(git log --format="%s" "$BASE_SHA..$HEAD_SHA" | grep -vE "^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\(.+\))?: .+" || true)
+
+          if [ -n "$INVALID_COMMITS" ]; then
+            echo "::error::Non-conventional commit messages found:"
+            echo "$INVALID_COMMITS"
+            exit 1
+          fi
+
+          echo "✅ Commit history valid (no merge commits, all conventional)"
+
+      - name: Validate Force Push Not Used
+        id: validate-force-push
+        run: |
+          # Check if PR was force pushed by looking at commit history
+          # This is a best-effort check
+          PR_NUMBER="${{ steps.pr-info.outputs.pr_number }}"
+          UPDATED_AT="${{ github.event.pull_request.updated_at }}"
+
+          # We can't easily detect force push, but we can warn
+          echo "::notice::Ensure no force-push was used. Use 'git push' (not --force). Rebase locally instead."
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "## PR Validation Summary"
+          echo ""
+          echo "| Check | Status |"
+          echo "|-------|--------|"
+          echo "| Title Format | ${{ steps.validate-title.outcome }} |"
+          echo "| Labels | ${{ steps.validate-labels.outcome }} |"
+          echo "| Milestone | ${{ steps.validate-milestone.outcome }} |"
+          echo "| Assignee | ${{ steps.validate-assignee.outcome }} |"
+          echo "| PR Size (≤400) | ${{ steps.validate-size.outcome }} |"
+          echo "| Chained PR Structure | ${{ steps.validate-chained.outcome }} |"
+          echo "| Commit History | ${{ steps.validate-commits.outcome }} |"
+          echo "| Force Push Check | ${{ steps.validate-force-push.outcome }} |"
+          echo ""
+          if [[ "${{ steps.validate-title.outcome }}" != "success" ]] || \
+             [[ "${{ steps.validate-labels.outcome }}" != "success" ]] || \
+             [[ "${{ steps.validate-milestone.outcome }}" != "success" ]] || \
+             [[ "${{ steps.validate-assignee.outcome }}" != "success" ]] || \
+             [[ "${{ steps.validate-size.outcome }}" != "success" ]] || \
+             [[ "${{ steps.validate-chained.outcome }}" != "success" ]] || \
+             [[ "${{ steps.validate-commits.outcome }}" != "success" ]]; then
+            echo "❌ **VALIDATION FAILED** - Fix errors above before merge"
+            exit 1
+          else
+            echo "✅ **ALL VALIDATIONS PASSED** - PR ready for review"
+          fi

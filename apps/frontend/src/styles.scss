@@ -3,7 +3,9 @@
  * Design tokens imported from @rutapulso/design-tokens
  */
 
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 @import "@rutapulso/design-tokens/css-variables.css";
 
 @theme {
@@ -291,11 +293,11 @@
   .btn-sm {
     padding: var(--space-2) var(--space-3);
     font-size: 0.75rem;
-    gap: var(--space-1.5);
+    gap: var(--space-1-5);
   }
 
   .btn-md {
-    padding: var(--space-2.5) var(--space-4);
+    padding: var(--space-2-5) var(--space-4);
   }
 
   .btn-lg {
@@ -417,7 +419,7 @@
   .input {
     display: block;
     width: 100%;
-    padding: var(--space-2.5) var(--space-3);
+    padding: var(--space-2-5) var(--space-3);
     font-family: var(--font-body);
     font-size: 0.875rem;
     line-height: 1.5;
@@ -457,7 +459,7 @@
   }
 
   .input-sm {
-    padding: var(--space-1.5) var(--space-2.5);
+    padding: var(--space-1-5) var(--space-2-5);
     font-size: 0.75rem;
   }
 
@@ -469,7 +471,7 @@
   /* Label */
   .label {
     display: block;
-    margin-bottom: var(--space-1.5);
+    margin-bottom: var(--space-1-5);
     font-size: 0.75rem;
     font-weight: 500;
     color: var(--color-navy-700);

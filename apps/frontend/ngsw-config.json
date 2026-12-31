@@ -11,9 +11,7 @@
           "/index.html",
           "/manifest.webmanifest",
           "/*.css",
-          "/*.js"
-        ],
-        "versionedFiles": [
+          "/*.js",
           "/assets/**",
           "/*.woff2"
         ]

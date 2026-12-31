@@ -120,17 +120,15 @@ import { CardComponent } from "../../../shared/components/ui/card/card.component
             </rtp-button>
 
             <!-- Error Message -->
-            @if (authError()) {
-              <div class="p-3 rounded-lg bg-error-50 dark:bg-error-900/20 border border-error-200 dark:border-error-800 flex items-center gap-2 text-error-700 dark:text-error-400">
-                <lucide-icon [img]="AlertCircleIcon" class="w-5 h-5 flex-shrink-0" />
-                <span class="text-sm">{{ authError() }}</span>
-              </div>
-            }
+            <div *ngIf="authError()" class="p-3 rounded-lg bg-error-50 dark:bg-error-900/20 border border-error-200 dark:border-error-800 flex items-center gap-2 text-error-700 dark:text-error-400">
+              <lucide-icon [img]="AlertCircleIcon" class="w-5 h-5 flex-shrink-0" />
+              <span class="text-sm">{{ authError() }}</span>
+            </div>
 
             <!-- Divider -->
             <div class="relative my-6">
               <div class="absolute inset-0 flex items-center">
-                <div class="w-full border-t border-navy-200 dark:border-navy-700" />
+                <div class="w-full border-t border-navy-200 dark:border-navy-700"></div>
               </div>
               <div class="relative flex justify-center text-sm">
                 <span class="px-4 bg-white dark:bg-navy-800 text-navy-500 dark:text-navy-400">O continúa con</span>
@@ -170,25 +168,23 @@ import { CardComponent } from "../../../shared/components/ui/card/card.component
 
         <!-- Register Link -->
         <p class="mt-6 text-center text-navy-600 dark:text-navy-400">
-          ¿No tienes cuenta?{' '}
+          ¿No tienes cuenta? 
           <a routerLink="/auth/register" class="font-medium text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300">
             Regístrate
           </a>
         </p>
 
         <!-- Demo Credentials (Development only) -->
-        @if (isDevelopment()) {
-          <details class="mt-6">
-            <summary class="cursor-pointer text-sm text-navy-500 dark:text-navy-400 hover:text-navy-700 dark:hover:text-navy-200">
-              Credenciales de prueba (desarrollo)
-            </summary>
-            <div class="mt-3 p-3 bg-navy-50 dark:bg-navy-900 rounded-lg text-sm font-mono text-navy-700 dark:text-navy-300 space-y-1">
-              <div>admin@rutapulso.com / admin123</div>
-              <div>demo@rutapulso.com / demo123</div>
-              <div>mechanic@rutapulso.com / demo123</div>
-            </div>
-          </details>
-        }
+        <details *ngIf="isDevelopment()" class="mt-6">
+          <summary class="cursor-pointer text-sm text-navy-500 dark:text-navy-400 hover:text-navy-700 dark:hover:text-navy-200">
+            Credenciales de prueba (desarrollo)
+          </summary>
+          <div class="mt-3 p-3 bg-navy-50 dark:bg-navy-900 rounded-lg text-sm font-mono text-navy-700 dark:text-navy-300 space-y-1">
+            <div>admin&#64;rutapulso.com / admin123</div>
+            <div>demo&#64;rutapulso.com / demo123</div>
+            <div>mechanic&#64;rutapulso.com / demo123</div>
+          </div>
+        </details>
       </div>
     </div>
   `,
