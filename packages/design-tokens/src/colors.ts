@@ -218,7 +218,7 @@ export const darkCssVariables = {
   // Semantic (lighter for dark mode)
   '--color-success-50': semanticColors.success[700],
   '--color-success-100': semanticColors.success[600],
-  '--color-success-500': semanticColors.success[400] ?? '#34D399',
+  '--color-success-500': semanticColors.success[500] ?? '#34D399',
   '--color-success-600': semanticColors.success[500],
   '--color-success-700': semanticColors.success[600],
 
