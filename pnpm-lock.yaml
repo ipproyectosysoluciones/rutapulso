@@ -238,9 +238,6 @@ importers:
       '@angular/forms':
         specifier: ^18.2.0
         version: 18.2.14(@angular/common@18.2.14(@angular/core@18.2.14(rxjs@7.8.2)(zone.js@0.14.10))(rxjs@7.8.2)(zone.js@0.14.10))(@angular/core@18.2.14(rxjs@7.8.2)(zone.js@0.14.10))(@angular/platform-browser@18.2.14(@angular/animations@18.2.14(@angular/core@18.2.14(rxjs@7.8.2)(zone.js@0.14.10)))(@angular/common@18.2.14(@angular/core@18.2.14(rxjs@7.8.2)(zone.js@0.14.10))(rxjs@7.8.2)(zone.js@0.14.10))(@angular/core@18.2.14(rxjs@7.8.2)(zone.js@0.14.10)))(rxjs@7.8.2)
-      '@angular/localize':
-        specifier: ^18.2.0
-        version: 18.2.14(@angular/compiler-cli@18.2.14(@angular/compiler@18.2.14(@angular/core@18.2.14(rxjs@7.8.2)(zone.js@0.14.10)))(supports-color@8.1.1)(typescript@5.9.3))(@angular/compiler@18.2.14(@angular/core@18.2.14(rxjs@7.8.2)(zone.js@0.14.10)))(supports-color@8.1.1)
       '@angular/material':
         specifier: ^18.2.0
         version: 18.2.14(38460104686cba90c44fa0e841626da2)
@@ -302,6 +299,9 @@ importers:
       '@angular/language-service':
         specifier: ^18.2.0
         version: 18.2.14
+      '@angular/localize':
+        specifier: ^18.2.0
+        version: 18.2.14(@angular/compiler-cli@18.2.14(@angular/compiler@18.2.14(@angular/core@18.2.14(rxjs@7.8.2)(zone.js@0.14.10)))(supports-color@8.1.1)(typescript@5.9.3))(@angular/compiler@18.2.14(@angular/core@18.2.14(rxjs@7.8.2)(zone.js@0.14.10)))(supports-color@8.1.1)
       '@playwright/test':
         specifier: ^1.45.0
         version: 1.66.1

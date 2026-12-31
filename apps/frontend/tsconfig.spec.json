@@ -3,9 +3,8 @@
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
     "types": [
-      "jest",
-      "node",
-      "@angular/localize"
+      "jasmine",
+      "node"
     ]
   },
   "include": [
