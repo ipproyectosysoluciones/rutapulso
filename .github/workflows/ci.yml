@@ -45,6 +45,17 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: 'pnpm'
 
+      - name: Debug pnpm environment
+        run: |
+          pnpm --version
+          node --version
+          echo "config onlyBuiltDependencies:"
+          pnpm config get onlyBuiltDependencies
+          echo "workspace yaml:"
+          head -30 pnpm-workspace.yaml
+          echo "root pkg packageManager:"
+          node -e "console.log(require('./package.json').packageManager)"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
