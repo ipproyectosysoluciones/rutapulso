@@ -1,7 +1,7 @@
 # Epic: Frontend Tests Migration to Vitest
 
-**Status**: Documented - Ready to resume  
-**Branch**: `dev` (commit `be81c26`)  
+**Status**: Executed on `epic/frontend-tests-vitest` — migration complete, 32 tests GREEN, ready for review/merge  
+**Branch**: `epic/frontend-tests-vitest` (from `dev` @ `be81c26`)  
 **Priority**: Medium (unblocks CI `frontend-test` job)
 
 ---
@@ -17,8 +17,8 @@
 - CI Core: Quality Gates, CodeQL, PR Validation ✅
 
 ### What's Blocked
-- **Frontend Tests (Karma)**: Discovers 0 tests (builder issue with `@angular-devkit/build-angular:karma` 18.2.21)
-- **Vitest Migration**: Angular zone.js + ProxyZone integration incomplete
+- ~~**Frontend Tests (Karma)**: Discovers 0 tests~~ — resolved: Karma replaced by Vitest on `epic/frontend-tests-vitest`
+- ~~**Vitest Migration**: Angular zone.js + ProxyZone integration incomplete~~ — resolved: see "Epic Execution" below
 
 ---
 
@@ -96,14 +96,56 @@ test('works', () => {
 
 ---
 
+## Epic Execution (epic/frontend-tests-vitest)
+
+Milestones: branch created → migration state repaired → 1 test passing (RED→GREEN) → coverage expanded to 32 tests.
+
+### Corrections applied to the original Working Pattern
+
+1. **Override order**: `@angular/core/testing` registers its cleanup hooks via `globalThis.beforeEach`/`globalThis.afterEach` at module load, and those hooks assert ProxyZone presence. The global wrappers (test, beforeEach **and afterEach**) must be installed BEFORE `@angular/core/testing` is evaluated — done with dynamic `await import()` inside `test-init.ts`.
+2. **Globals, not ESM imports**: specs must use the global `test`/`beforeEach`/`describe` (vitest `globals: true`). `import { test } from 'vitest'` binds the original function and bypasses the ProxyZone wrappers.
+3. **Custom environment removed**: the custom environment's module graph is isolated from test files (its `initTestEnvironment` never reached them) and it provided no DOM. Replaced with built-in `environment: 'jsdom'`.
+4. **CI was already wired**: `.github/workflows/ci.yml` `frontend-test` already runs `pnpm test:ci` (= `vitest run --coverage`); no workflow change needed. Coverage output was realigned to `apps/frontend/coverage/lcov.info` (the path the job uploads) — commit `462410e`.
+
+### Key finding: signal inputs need JIT registration in specs
+
+TestBed compiles components with Angular's **JIT** compiler, which only registers signal inputs declared via field decorators (`@angular/compiler`: "For JIT, decorators are used to declare signal inputs"). The components' bare `x = input(...)` fields are AOT-only discoveries, so the compiled def had `inputs: []` and `componentRef.setInput()` was a silent no-op (and in Angular 18.2 InputSignals are read-only callable functions — `instance.input.set()` throws by design).
+
+**Fix pattern (test-only)**: at spec module scope, before the first `ɵcmp` access, register the metadata:
+
+```typescript
+import { Input } from '@angular/core';
+for (const field of ['variant', 'size', /* ...all signal inputs... */]) {
+  Input({ isSignal: true } as any)(MyComponent.prototype, field);
+}
+```
+
+The AOT application build is unaffected. Revisit if Angular is upgraded past 18 (AOT test compilation may obsolete this).
+
+### Verification (all re-run by the parent, not self-reported)
+
+- `pnpm test`: 6 files, **32 tests passing**
+- `pnpm test:ci`: 32 passing + `apps/frontend/coverage/lcov.info` produced (matches CI upload path)
+- `pnpm lint` (tsc --noEmit): exit 0
+- `pnpm typecheck` (tsconfig.app.json): exit 0
+- `pnpm build` (production): exit 0
+
+### Commits on the epic branch
+
+- `2f0f6cb` chore(frontend): untrack Angular build cache and fix gitignore pattern
+- `ab340db` test(frontend): migrate unit tests from Karma to Vitest
+- `8569e31` test(frontend): expand coverage for UI components and toaster
+- `35c33dd` fix(frontend): resolve vitest globals types for spec files
+- `462410e` fix(frontend): align vitest coverage output with CI upload path
+
 ## Next Steps for Resume
 
-1. **Create feature branch**: `git checkout -b epic/frontend-tests-vitest`
-2. **Use existing files** as base (don't start from scratch)
-3. **Fix test-init.ts** - ensure global override happens before vitest loads
-5. **Add more test files** progressively
-6. **Update CI** (`.github/workflows/ci.yml`) to use `pnpm test:ci` instead of `ng test`
-6. **Target**: 1 test passing → expand coverage
+1. ~~Create feature branch~~ — done: `epic/frontend-tests-vitest`
+2. ~~Use existing files as base~~ — done (leftovers removed: `custom-test-environment.ts`, `global-setup.ts`, `test-zone-helper.ts`, duplicate `vitest.config.ts`, broken custom environment)
+3. ~~Fix test-init.ts~~ — done (see corrections above)
+4. ~~Add more test files~~ — done: app, button, badge, card, toaster service + component (32 tests)
+5. ~~Update CI~~ — already wired to `pnpm test:ci`; coverage path fixed
+6. **Remaining**: merge decision (user), further coverage (e.g. `InputComponent` CVA, auth guards, `AuthService`), and optionally evaluating AOT test compilation to retire the JIT `@Input` registration workaround.
 
 ---
 
