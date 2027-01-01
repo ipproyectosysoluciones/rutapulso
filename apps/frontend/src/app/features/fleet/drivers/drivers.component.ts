@@ -77,7 +77,6 @@ interface Driver {
 
 @Component({
   selector: "rtp-fleet-drivers",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

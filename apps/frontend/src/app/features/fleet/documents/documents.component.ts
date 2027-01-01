@@ -80,7 +80,6 @@ interface VehicleDocument {
 
 @Component({
   selector: "rtp-fleet-documents",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

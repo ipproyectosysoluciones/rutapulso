@@ -46,7 +46,6 @@ interface Template {
 
 @Component({
   selector: "rtp-communications-templates",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

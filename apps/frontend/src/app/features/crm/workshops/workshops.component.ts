@@ -91,7 +91,6 @@ interface Workshop {
 
 @Component({
   selector: "rtp-crm-workshops",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

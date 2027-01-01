@@ -68,7 +68,6 @@ interface Receivable {
 
 @Component({
   selector: "rtp-finance-receivables",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

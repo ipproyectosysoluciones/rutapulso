@@ -31,7 +31,6 @@ type AuditAction =
 
 @Component({
   selector: "rtp-admin-audit",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

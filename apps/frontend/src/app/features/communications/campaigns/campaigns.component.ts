@@ -50,7 +50,6 @@ interface Campaign {
 
 @Component({
   selector: "rtp-communications-campaigns",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

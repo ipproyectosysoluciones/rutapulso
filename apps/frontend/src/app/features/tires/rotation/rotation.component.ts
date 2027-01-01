@@ -50,7 +50,6 @@ interface TireRotation {
 
 @Component({
   selector: "rtp-tires-rotation",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

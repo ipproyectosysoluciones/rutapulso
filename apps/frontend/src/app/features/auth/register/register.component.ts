@@ -29,7 +29,6 @@ import { CardComponent } from "../../../shared/components/ui/card/card.component
 
 @Component({
   selector: "rtp-register",
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

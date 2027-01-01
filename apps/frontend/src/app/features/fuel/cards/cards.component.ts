@@ -75,7 +75,6 @@ interface FuelCard {
 
 @Component({
   selector: "rtp-fuel-cards",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

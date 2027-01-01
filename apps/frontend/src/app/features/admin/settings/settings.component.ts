@@ -7,7 +7,6 @@ import { ButtonComponent } from "../../../shared/components/ui/button/button.com
 @Component({
   selector: "rtp-admin-settings",
   exportAs: "rtpAdminSettings",
-  standalone: true,
   imports: [CommonModule, LucideAngularModule, CardComponent, ButtonComponent],
   template: `
     <div class="container mx-auto px-4 py-8 max-w-4xl">

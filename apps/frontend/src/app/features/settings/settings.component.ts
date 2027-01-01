@@ -32,7 +32,6 @@ type SettingsTab =
 
 @Component({
   selector: "rtp-settings",
-  standalone: true,
   imports: [
     CommonModule,
     ReactiveFormsModule,

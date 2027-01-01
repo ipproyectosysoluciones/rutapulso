@@ -31,7 +31,6 @@ interface ChannelConfig {
 
 @Component({
   selector: "rtp-communications-settings",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

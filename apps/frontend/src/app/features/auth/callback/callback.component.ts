@@ -14,7 +14,6 @@ import { ButtonComponent } from "../../../shared/components/ui/button/button.com
 
 @Component({
   selector: "rtp-auth-callback",
-  standalone: true,
   imports: [CommonModule, LucideAngularModule, CardComponent, ButtonComponent],
   template: `
     <div

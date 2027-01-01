@@ -64,7 +64,6 @@ interface PlanTask {
 
 @Component({
   selector: "rtp-maintenance-plans",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

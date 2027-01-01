@@ -19,7 +19,6 @@ import { clsx } from "clsx";
 
 @Component({
   selector: "rtp-input",
-  standalone: true,
   imports: [CommonModule, FormsModule, LucideAngularModule],
   template: `
     <div class="w-full">

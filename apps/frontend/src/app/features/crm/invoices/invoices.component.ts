@@ -83,7 +83,6 @@ interface InvoiceItem {
 
 @Component({
   selector: "rtp-crm-invoices",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

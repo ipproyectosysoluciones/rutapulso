@@ -58,7 +58,6 @@ interface TelemetryDevice {
 
 @Component({
   selector: "rtp-telemetry-devices",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

@@ -85,7 +85,6 @@ interface Workshop {
 
 @Component({
   selector: "rtp-maintenance-workshops",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

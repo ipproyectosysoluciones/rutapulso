@@ -57,7 +57,6 @@ interface FuelStation {
 
 @Component({
   selector: "rtp-fuel-stations",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

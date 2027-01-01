@@ -10,7 +10,6 @@ import {
 
 @Component({
   selector: "rtp-not-found",
-  standalone: true,
   imports: [RouterLink, LucideAngularModule],
   template: `
     <div class="min-h-[60vh] flex items-center justify-center px-4">

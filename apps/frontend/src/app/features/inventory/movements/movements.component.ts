@@ -54,7 +54,6 @@ interface StockMovement {
 
 @Component({
   selector: "rtp-inventory-movements",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

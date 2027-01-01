@@ -77,7 +77,6 @@ interface Alert {
 
 @Component({
   selector: "rtp-telemetry-alerts",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

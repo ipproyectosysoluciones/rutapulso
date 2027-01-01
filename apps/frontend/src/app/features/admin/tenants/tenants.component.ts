@@ -23,7 +23,6 @@ type TenantStatus = "active" | "inactive" | "suspended" | "trial";
 
 @Component({
   selector: "rtp-admin-tenants",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

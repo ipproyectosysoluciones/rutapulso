@@ -12,7 +12,6 @@ import { ToasterService, Toast } from "./toaster.service";
 
 @Component({
   selector: "rtp-toaster",
-  standalone: true,
   imports: [CommonModule, LucideAngularModule],
   template: `
     <div

@@ -77,7 +77,6 @@ interface BudgetLine {
 
 @Component({
   selector: "rtp-finance-budget",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

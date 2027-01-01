@@ -55,7 +55,6 @@ interface CalendarEvent {
 
 @Component({
   selector: "rtp-maintenance-calendar",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

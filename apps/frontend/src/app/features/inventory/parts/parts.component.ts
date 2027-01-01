@@ -71,7 +71,6 @@ interface Part {
 
 @Component({
   selector: "rtp-inventory-parts",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

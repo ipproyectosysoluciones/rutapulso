@@ -55,7 +55,6 @@ interface NavItem {
 
 @Component({
   selector: "rtp-layout",
-  standalone: true,
   imports: [RouterOutlet, RouterLink, RouterLinkActive, LucideAngularModule],
   template: `
     <div

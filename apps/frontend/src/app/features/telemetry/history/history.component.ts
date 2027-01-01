@@ -63,7 +63,6 @@ interface TelemetryHistory {
 
 @Component({
   selector: "rtp-telemetry-history",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

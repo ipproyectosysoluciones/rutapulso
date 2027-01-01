@@ -43,7 +43,6 @@ interface Message {
 
 @Component({
   selector: "rtp-communications-inbox",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

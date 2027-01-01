@@ -8,6 +8,24 @@ packages:
   # Shared Packages
   - 'packages/*'
 
+# Security overrides: patched versions for transitive deps with high/critical
+# advisories (odd/tasks/security-deps.md, T3). The http-proxy-middleware key is
+# a version-selector override so the unflagged 2.0.12 instance stays untouched.
+overrides:
+  vite: '>=7.3.8 <8'
+  tar: '>=8.0.2'
+  # domutils 4 alone breaks the build: domutils 4 removed isTag(), which
+  # css-select@6 uses as its selector adapter (the domutils namespace is its
+  # default adapter) — see odd/tasks/security-deps.md L8. The three lines below
+  # must move together: beasties@0.5.7 -> css-select@7 -> domutils@4 is the
+  # upstream-compatible stack (css-select@7 uses the domutils-4 API).
+  beasties: '0.5.7'
+  css-select: '7.0.0'
+  domutils: '>=4.1.0'
+  websocket-driver: '>=0.8.3'
+  ws: '>=8.23.4'
+  'http-proxy-middleware@>=3.0.0-beta.0': '>=3.0.11 <4'
+
 # Override peer dependency resolution
 packageExtensions:
   # Angular peer deps
@@ -32,3 +50,7 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
   nice-napi: true
+  # @parcel/watcher ships a native build script; the Angular 20 toolchain
+  # (@angular/build -> esbuild watcher) pulls it in. Without this entry a
+  # fresh CI install fails with ERR_PNPM_IGNORED_BUILDS.
+  '@parcel/watcher': true

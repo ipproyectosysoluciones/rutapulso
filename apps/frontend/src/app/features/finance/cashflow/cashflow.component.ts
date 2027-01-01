@@ -44,7 +44,6 @@ interface CashflowEntry {
 
 @Component({
   selector: "rtp-finance-cashflow",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,
