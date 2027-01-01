@@ -4,8 +4,8 @@
 // every test and hook inside the ProxyZone so Angular's testing hooks
 // (resetFakeAsyncZoneIfExists -> ProxyZoneSpec.assertPresent) work.
 // See docs/VITEST_MIGRATION_EPIC.md "Working Pattern".
-import 'zone.js';
-import 'zone.js/testing';
+import "zone.js";
+import "zone.js/testing";
 
 const ZoneGlobal = (globalThis as any).Zone as {
   current: any;
@@ -28,28 +28,36 @@ const originalTest = g.test;
 const originalBeforeEach = g.beforeEach;
 const originalAfterEach = g.afterEach;
 
-if (typeof originalTest === 'function') {
+if (typeof originalTest === "function") {
   g.test = (name: string, fn: (...args: any[]) => any, ...rest: any[]) =>
-    originalTest(name, (...args: any[]) => sharedProxyZone.run(() => fn(...args)), ...rest);
+    originalTest(
+      name,
+      (...args: any[]) => sharedProxyZone.run(() => fn(...args)),
+      ...rest,
+    );
 }
 
-if (typeof originalBeforeEach === 'function') {
+if (typeof originalBeforeEach === "function") {
   g.beforeEach = (fn: (...args: any[]) => any, ...rest: any[]) =>
-    originalBeforeEach((...args: any[]) => sharedProxyZone.run(() => fn(...args)), ...rest);
+    originalBeforeEach(
+      (...args: any[]) => sharedProxyZone.run(() => fn(...args)),
+      ...rest,
+    );
 }
 
-if (typeof originalAfterEach === 'function') {
+if (typeof originalAfterEach === "function") {
   g.afterEach = (fn: (...args: any[]) => any, ...rest: any[]) =>
-    originalAfterEach((...args: any[]) => sharedProxyZone.run(() => fn(...args)), ...rest);
+    originalAfterEach(
+      (...args: any[]) => sharedProxyZone.run(() => fn(...args)),
+      ...rest,
+    );
 }
 
 // Dynamic import AFTER the overrides: evaluating @angular/core/testing
 // registers the cleanup hooks through the wrapped globals above.
-const { getTestBed } = await import('@angular/core/testing');
-const {
-  BrowserDynamicTestingModule,
-  platformBrowserDynamicTesting,
-} = await import('@angular/platform-browser-dynamic/testing');
+const { getTestBed } = await import("@angular/core/testing");
+const { BrowserDynamicTestingModule, platformBrowserDynamicTesting } =
+  await import("@angular/platform-browser-dynamic/testing");
 
 getTestBed().initTestEnvironment(
   BrowserDynamicTestingModule,
