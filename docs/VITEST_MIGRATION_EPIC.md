@@ -137,6 +137,21 @@ The AOT application build is unaffected. Revisit if Angular is upgraded past 18 
 - `8569e31` test(frontend): expand coverage for UI components and toaster
 - `35c33dd` fix(frontend): resolve vitest globals types for spec files
 - `462410e` fix(frontend): align vitest coverage output with CI upload path
+- `ea7803e` style(frontend): format test infrastructure files with prettier
+- `63a8555` docs(frontend): record Vitest epic execution and JIT signal-input finding
+
+### CI validation repairs (delivery of the chain)
+
+Delivering the chained PRs surfaced four dormant bugs in `.github/workflows/pr-validation.yml` — each previously masked because an earlier step failed first — plus one aspirational job:
+
+1. **Size checks counted lockfiles** (issue #210): the budget now counts authored lines (numstat additions + deletions, excluding `pnpm-lock.yaml`, `package-lock.json`, `yarn.lock`, `dist/`, `coverage/`, `node_modules/`, `.angular/`) and honors the documented `size:exception` label.
+2. **Unescaped PR body interpolation** (issue #213): PR values now arrive via `env:` and the multi-line body via a heredoc-delimited `$GITHUB_OUTPUT` entry. Note: a literal empty-expression token inside a workflow comment breaks GitHub's expression compiler (0-job runs, degraded registration) — avoid it in comments.
+3. **Title regex bash syntax error**: an unquoted space inside an inline `[[ =~ ]]` regex is a parse error; the regex now lives in a variable used unquoted.
+4. **Missing `GH_TOKEN`**: steps reading PR labels/milestone/assignees with `gh` need an explicit job-level token (previously failed silently with an empty label list).
+5. **Summary treated the skipped chained check as failure**: non-chained PRs could never pass; `skipped` is now tolerated for that step only.
+6. **`frontend-e2e` job guarded**: the repo has no Playwright config or specs, so the job (which ran `playwright test` with nothing to run) is guarded with `hashFiles` and activates automatically once a config or spec files exist.
+
+Workflow semantics verified by live probe: `pull_request` workflows resolve from the **base branch**, so check repairs must land in `dev` before stacked slices validate. The pre-existing `Security Scan` failure (145 dependency vulnerabilities on the `dev` baseline) is documented debt, tracked as a separate security epic per maintainer decision.
 
 ## Next Steps for Resume
 
@@ -145,7 +160,7 @@ The AOT application build is unaffected. Revisit if Angular is upgraded past 18 
 3. ~~Fix test-init.ts~~ — done (see corrections above)
 4. ~~Add more test files~~ — done: app, button, badge, card, toaster service + component (32 tests)
 5. ~~Update CI~~ — already wired to `pnpm test:ci`; coverage path fixed
-6. **Remaining**: merge decision (user), further coverage (e.g. `InputComponent` CVA, auth guards, `AuthService`), and optionally evaluating AOT test compilation to retire the JIT `@Input` registration workaround.
+6. **Remaining**: chained delivery in progress — PR #212 (migration + CI repair) awaiting merge, then PR 2 (coverage, `size:exception`) and PR 3 (docs) land in order on `dev`; further coverage (e.g. `InputComponent` CVA, auth guards, `AuthService`); Security Scan dependency debt (separate epic); optionally evaluating AOT test compilation to retire the JIT `@Input` registration workaround.
 
 ---
 
@@ -160,11 +175,11 @@ The AOT application build is unaffected. Revisit if Angular is upgraded past 18 
 
 ## Commit Reference
 
-All Vitest migration work is in `dev` branch:
-- `vitest.config.mjs` - ESM config
-- `src/test-init.ts` - Global test initialization
-- `src/vitest-environment-angular.ts` - Custom environment
+All Vitest migration work is on `epic/frontend-tests-vitest` (see "Commits on the epic branch" above):
+- `vitest.config.mjs` - ESM config (jsdom environment)
+- `src/test-init.ts` - Global test initialization (ProxyZone + TestBed)
 - `src/setup-tests.ts` - Per-file setup
+- `src/app/**/*.spec.ts` - specs (6 files, 32 tests)
 - `package.json` - `"type": "module"` + vitest scripts
 
-**Ready to resume when epic is prioritized.**
+**Epic executed — delivery via chained PRs to `dev`; see "Epic Execution" above.**
