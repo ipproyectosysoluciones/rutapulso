@@ -15,7 +15,7 @@ import {
   provideTanStackQuery,
   QueryClient,
 } from "@tanstack/angular-query-experimental";
-import { provideZonelessChangeDetection } from "@angular/core";
+import { provideZoneChangeDetection } from "@angular/core";
 
 import { AppComponent } from "./app/app.component";
 import { routes } from "./app/app.routes";
@@ -49,8 +49,8 @@ const queryClient = new QueryClient({
 
 bootstrapApplication(AppComponent, {
   providers: [
-    // Zoneless change detection (Angular 18+)
-    provideZonelessChangeDetection(),
+    // Zone.js change detection with event coalescing (Angular 18+)
+    provideZoneChangeDetection({ eventCoalescing: true }),
 
     // Router with TanStack Router integration
     provideRouter(routes, withComponentInputBinding(), withViewTransitions()),

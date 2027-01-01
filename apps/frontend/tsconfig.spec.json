@@ -3,15 +3,15 @@
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
     "types": [
-      "jest",
-      "node",
-      "@angular/localize"
+      "jasmine",
+      "node"
     ]
   },
   "include": [
     "src/**/*.spec.ts",
     "src/**/*.test.ts",
-    "src/**/*.d.ts"
+    "src/**/*.d.ts",
+    "src/test.ts"
   ],
   "exclude": []
 }

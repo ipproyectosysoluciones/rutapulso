@@ -51,6 +51,7 @@ export const semanticColors = {
   success: {
     50: '#ECFDF5',
     100: '#D1FAE5',
+    400: '#34D399', // Added for CSS variable compatibility
     500: '#10B981',
     600: '#059669',
     700: '#047857',
@@ -140,6 +141,7 @@ export const lightCssVariables = {
   // Semantic
   '--color-success-50': semanticColors.success[50],
   '--color-success-100': semanticColors.success[100],
+  '--color-success-400': semanticColors.success[400],
   '--color-success-500': semanticColors.success[500],
   '--color-success-600': semanticColors.success[600],
   '--color-success-700': semanticColors.success[700],
@@ -218,9 +220,10 @@ export const darkCssVariables = {
   // Semantic (lighter for dark mode)
   '--color-success-50': semanticColors.success[700],
   '--color-success-100': semanticColors.success[600],
-  '--color-success-500': semanticColors.success[400] ?? '#34D399',
-  '--color-success-600': semanticColors.success[500],
-  '--color-success-700': semanticColors.success[600],
+  '--color-success-400': semanticColors.success[400],
+  '--color-success-500': semanticColors.success[500],
+  '--color-success-600': semanticColors.success[600],
+  '--color-success-700': semanticColors.success[700],
 
   '--color-warning-50': semanticColors.warning[700],
   '--color-warning-100': semanticColors.warning[600],
