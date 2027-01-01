@@ -61,7 +61,11 @@ jobs:
           # special characters stored in the value.
           echo "Validating title: $TITLE"
 
-          if [[ ! "$TITLE" =~ ^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\(.+\))?: .+ ]]; then
+          # The regex lives in a variable used unquoted: an unquoted space
+          # inside an inline [[ =~ ]] regex is a bash syntax error (this was
+          # a dormant bug — earlier runs never reached this step).
+          CONVENTIONAL='^(feat|fix|docs|style|refactor|perf|test|chore|ci|build|revert)(\(.+\))?: .+'
+          if [[ ! "$TITLE" =~ $CONVENTIONAL ]]; then
             echo "::error::PR title must follow Conventional Commits format: type(scope): description"
             echo "Example: feat(backend): add api-gateway core"
             exit 1
