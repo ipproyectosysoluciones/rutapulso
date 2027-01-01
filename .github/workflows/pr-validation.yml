@@ -34,8 +34,11 @@ jobs:
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
-          # Values arrive via env, not inline ${{ }} interpolation: a PR body
-          # with backticks, quotes or $ would break (or execute in) the shell.
+          # Values arrive via env, not inline expression interpolation: a PR
+          # body with backticks, quotes or dollar signs would break (or
+          # execute in) the shell. Avoid literal empty-expression tokens in
+          # comments: GitHub's expression engine compiles them anywhere in
+          # the file and rejects the workflow.
           # The body is multi-line, so it goes to the output with a heredoc
           # delimiter instead of a bare echo.
           {
