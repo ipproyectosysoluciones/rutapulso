@@ -11,7 +11,9 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html', 'lcov'],
-      reportsDirectory: '../coverage/frontend',
+      // CI (.github/workflows/ci.yml frontend-test job) uploads
+      // ./apps/frontend/coverage/lcov.info — keep the output there.
+      reportsDirectory: 'coverage',
       exclude: [
         'src/**/*.spec.ts',
         'src/**/*.test.ts',
