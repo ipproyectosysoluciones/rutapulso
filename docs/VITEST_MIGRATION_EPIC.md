@@ -107,6 +107,8 @@ Milestones: branch created → migration state repaired → 1 test passing (RED�
 3. **Custom environment removed**: the custom environment's module graph is isolated from test files (its `initTestEnvironment` never reached them) and it provided no DOM. Replaced with built-in `environment: 'jsdom'`.
 4. **CI was already wired**: `.github/workflows/ci.yml` `frontend-test` already runs `pnpm test:ci` (= `vitest run --coverage`); no workflow change needed. Coverage output was realigned to `apps/frontend/coverage/lcov.info` (the path the job uploads) — commit `462410e`.
 
+5. **Format test files before committing**: hand-written spec files failed the frontend-lint prettier check twice during delivery (PR #212: three migration files; PR #214: the five new specs plus test-globals.d.ts). Run `pnpm format` on new/changed test files before pushing — CI's frontend-lint job runs `pnpm format:check` and fails on any deviation.
+
 ### Key finding: signal inputs need JIT registration in specs
 
 TestBed compiles components with Angular's **JIT** compiler, which only registers signal inputs declared via field decorators (`@angular/compiler`: "For JIT, decorators are used to declare signal inputs"). The components' bare `x = input(...)` fields are AOT-only discoveries, so the compiled def had `inputs: []` and `componentRef.setInput()` was a silent no-op (and in Angular 18.2 InputSignals are read-only callable functions — `instance.input.set()` throws by design).
