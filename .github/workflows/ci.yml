@@ -456,7 +456,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
+          # No pnpm cache here: this job runs trivy/npm-audit/govulncheck
+          # without `pnpm install`, so the cache path never exists and
+          # setup-node's post cache-save fails with a Path Validation Error.
 
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
