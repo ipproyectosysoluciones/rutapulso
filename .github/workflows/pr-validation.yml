@@ -22,8 +22,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Setup GitHub CLI
-        uses: actions/setup-github-cli@v2
+      # gh CLI is pre-installed on GitHub Actions runners - no setup needed
 
       - name: Get PR info
         id: pr-info
