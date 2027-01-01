@@ -6,7 +6,6 @@ export type CardVariant = "elevated" | "outlined" | "filled" | "interactive";
 
 @Component({
   selector: "rtp-card",
-  standalone: true,
   imports: [CommonModule],
   template: `
     <article

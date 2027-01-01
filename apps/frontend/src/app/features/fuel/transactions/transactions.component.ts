@@ -59,7 +59,6 @@ interface FuelTransaction {
 
 @Component({
   selector: "rtp-fuel-transactions",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

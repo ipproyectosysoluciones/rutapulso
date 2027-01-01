@@ -68,7 +68,6 @@ interface FleetEfficiencySummary {
 
 @Component({
   selector: "rtp-fuel-efficiency",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

@@ -57,7 +57,6 @@ interface LiveTelemetry {
 
 @Component({
   selector: "rtp-telemetry-live",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

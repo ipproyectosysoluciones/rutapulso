@@ -80,7 +80,6 @@ interface WorkOrder {
 
 @Component({
   selector: "rtp-maintenance-orders",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

@@ -69,7 +69,6 @@ interface VehicleAssignment {
 
 @Component({
   selector: "rtp-fleet-assignments",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

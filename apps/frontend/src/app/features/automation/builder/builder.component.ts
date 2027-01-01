@@ -58,7 +58,6 @@ interface Connection {
 
 @Component({
   selector: "rtp-automation-builder",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

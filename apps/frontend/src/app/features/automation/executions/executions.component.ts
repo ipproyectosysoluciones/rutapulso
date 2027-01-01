@@ -27,7 +27,6 @@ type ExecutionStatus =
 
 @Component({
   selector: "rtp-automation-executions",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

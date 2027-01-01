@@ -17,7 +17,6 @@ import { ButtonComponent } from "../../shared/components/ui/button/button.compon
 
 @Component({
   selector: "rtp-profile",
-  standalone: true,
   imports: [CommonModule, LucideAngularModule, CardComponent, ButtonComponent],
   template: `
     <div class="container mx-auto px-4 py-8 max-w-4xl">

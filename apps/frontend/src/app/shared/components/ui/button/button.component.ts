@@ -17,7 +17,6 @@ export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 @Component({
   selector: "rtp-button",
-  standalone: true,
   imports: [CommonModule, LucideAngularModule],
   template: `
     <button

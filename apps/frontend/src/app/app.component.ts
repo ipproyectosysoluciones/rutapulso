@@ -4,7 +4,6 @@ import { ToasterComponent } from "./shared/components/toaster/toaster.component"
 
 @Component({
   selector: "rtp-root",
-  standalone: true,
   imports: [RouterOutlet, ToasterComponent],
   template: `
     <router-outlet />

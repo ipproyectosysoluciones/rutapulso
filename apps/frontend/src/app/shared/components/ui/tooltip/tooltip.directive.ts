@@ -237,7 +237,6 @@ export class TooltipDirective {
 // Component version for more control
 @Component({
   selector: "rtp-tooltip",
-  standalone: true,
   imports: [CommonModule],
   template: `
     <div

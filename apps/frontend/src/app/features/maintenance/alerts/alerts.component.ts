@@ -80,7 +80,6 @@ interface MaintenanceAlert {
 
 @Component({
   selector: "rtp-maintenance-alerts",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

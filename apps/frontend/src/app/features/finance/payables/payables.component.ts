@@ -67,7 +67,6 @@ interface Payable {
 
 @Component({
   selector: "rtp-finance-payables",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

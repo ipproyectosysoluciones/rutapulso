@@ -59,7 +59,6 @@ interface TireInventory {
 
 @Component({
   selector: "rtp-tires-inventory",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

@@ -74,7 +74,6 @@ interface Geofence {
 
 @Component({
   selector: "rtp-telemetry-geofences",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

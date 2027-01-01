@@ -56,7 +56,6 @@ interface Contract {
 
 @Component({
   selector: "rtp-crm-contracts",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

@@ -57,7 +57,6 @@ interface Warehouse {
 
 @Component({
   selector: "rtp-inventory-warehouses",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

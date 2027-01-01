@@ -27,7 +27,6 @@ type UserStatus = "active" | "inactive" | "pending" | "locked";
 
 @Component({
   selector: "rtp-admin-users",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

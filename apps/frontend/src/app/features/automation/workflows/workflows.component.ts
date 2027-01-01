@@ -26,7 +26,6 @@ type WorkflowTrigger = "scheduled" | "event" | "manual" | "webhook";
 
 @Component({
   selector: "rtp-automation-workflows",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

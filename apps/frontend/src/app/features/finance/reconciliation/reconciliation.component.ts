@@ -66,7 +66,6 @@ interface ReconciliationMatch {
 
 @Component({
   selector: "rtp-finance-reconciliation",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

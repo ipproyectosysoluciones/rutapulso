@@ -68,7 +68,6 @@ interface QuoteItem {
 
 @Component({
   selector: "rtp-crm-quotes",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

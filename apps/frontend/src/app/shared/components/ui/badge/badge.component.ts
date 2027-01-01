@@ -9,7 +9,6 @@ export type BadgeStyle = "solid" | "outline" | "dot" | "pill";
 
 @Component({
   selector: "rtp-badge",
-  standalone: true,
   imports: [CommonModule],
   template: `
     <span [class]="computedClasses()" [attr.aria-label]="ariaLabel()">

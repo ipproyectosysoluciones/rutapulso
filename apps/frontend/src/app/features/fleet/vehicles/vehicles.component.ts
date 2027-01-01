@@ -68,7 +68,6 @@ interface Vehicle {
 
 @Component({
   selector: "rtp-fleet-vehicles",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

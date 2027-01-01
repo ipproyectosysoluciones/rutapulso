@@ -63,7 +63,6 @@ interface UpcomingEvent {
 
 @Component({
   selector: "rtp-dashboard",
-  standalone: true,
   imports: [CommonModule, LucideAngularModule, CardComponent, ButtonComponent],
   template: `
     <div class="container mx-auto px-4 py-8 max-w-7xl">

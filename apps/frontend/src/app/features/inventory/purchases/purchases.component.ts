@@ -74,7 +74,6 @@ interface PurchaseOrderItem {
 
 @Component({
   selector: "rtp-inventory-purchases",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

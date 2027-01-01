@@ -69,7 +69,6 @@ interface Customer {
 
 @Component({
   selector: "rtp-crm-customers",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

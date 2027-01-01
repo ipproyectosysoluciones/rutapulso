@@ -52,7 +52,6 @@ interface TirePressure {
 
 @Component({
   selector: "rtp-tires-pressure",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

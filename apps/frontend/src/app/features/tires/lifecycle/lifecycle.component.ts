@@ -61,7 +61,6 @@ interface Tire {
 
 @Component({
   selector: "rtp-tires-lifecycle",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

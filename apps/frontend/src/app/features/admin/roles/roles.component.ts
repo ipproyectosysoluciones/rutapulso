@@ -18,7 +18,6 @@ import { InputComponent } from "../../../shared/components/ui/input/input.compon
 
 @Component({
   selector: "rtp-admin-roles",
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,
