@@ -3,15 +3,14 @@
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
     "types": [
-      "jasmine",
+      "vitest/globals",
       "node"
     ]
   },
   "include": [
     "src/**/*.spec.ts",
     "src/**/*.test.ts",
-    "src/**/*.d.ts",
-    "src/test.ts"
+    "src/**/*.d.ts"
   ],
   "exclude": []
 }
