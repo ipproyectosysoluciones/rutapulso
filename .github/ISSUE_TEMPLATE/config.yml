@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and Discussions
+    url: https://github.com/ipproyectosysoluciones/rutapulso/discussions
+    about: Use discussions for questions, not issues
+  - name: Security Vulnerability
+    url: https://github.com/ipproyectosysoluciones/rutapulso/security/advisories/new
+    about: Report security vulnerabilities privately

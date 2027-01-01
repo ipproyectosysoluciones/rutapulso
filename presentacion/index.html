@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RUTAPULSO — Presentación del Proyecto / MVP</title>
+<meta name="description" content="Presentación del proyecto RUTAPULSO: plataforma de gestión de flotas y mantenimiento. Qué es, para qué sirve, objetivos, mercado e inversión estimada." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+<div class="deck-app">
+
+  <!-- ===== Topbar ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="none" stroke="#F59E0B" stroke-width="2.4"/>
+        <circle cx="20" cy="20" r="8" fill="none" stroke="#F8FAFC" stroke-width="2"/>
+        <path d="M8 20 h6 l2 -5 l4 10 l2 -5 h10" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-name">RUTA<span>PULSO</span></div>
+    </div>
+    <div class="deck-title">Presentación del Proyecto · MVP · 2026</div>
+  </header>
+
+  <div class="progress"><div class="progress-fill"></div></div>
+
+  <!-- ===== Stage ===== -->
+  <div class="stage-layout">
+
+    <nav class="rail" aria-label="Módulos de la presentación">
+      <div class="rail-module" data-module="0">
+        <button class="rail-title" data-first="0">1. El Proyecto</button>
+        <div class="rail-dots"></div>
+      </div>
+      <div class="rail-module" data-module="1">
+        <button class="rail-title" data-first="3">2. Objetivos</button>
+        <div class="rail-dots"></div>
+      </div>
+      <div class="rail-module" data-module="2">
+        <button class="rail-title" data-first="5">3. Mercado</button>
+        <div class="rail-dots"></div>
+      </div>
+      <div class="rail-module" data-module="3">
+        <button class="rail-title" data-first="7">4. Inversión</button>
+        <div class="rail-dots"></div>
+      </div>
+      <div class="rail-module" data-module="4">
+        <button class="rail-title" data-first="13">5. Cierre</button>
+        <div class="rail-dots"></div>
+      </div>
+    </nav>
+
+    <main class="viewport">
+
+      <!-- ============ SLIDE 0 · Portada ============ -->
+      <article class="slide" data-index="0" data-module="0" data-tone="amber">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>01 · El Proyecto</p>
+          <h2 data-reveal>RUTAPULSO</h2>
+          <p class="lead" data-reveal style="font-size:19px;color:var(--fg)">
+            «El latido de tu flota en tiempo real:<br/>mantenimiento predictivo, control total, cero sorpresas.»
+          </p>
+          <p class="note" data-reveal>Presentación del proyecto y del MVP · Plataforma SaaS/PWA de gestión de flotas de transporte de carga. · Cifras de inversión verificadas en fuentes reales 2026</p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk,sans-serif" fill="none" role="img" aria-label="Isotipo RUTAPULSO con línea de pulso animada">
+            <defs>
+              <filter id="s0-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6" result="blur"/>
+                <feFlood flood-color="#F59E0B" flood-opacity="0.35"/>
+                <feComposite in2="blur" operator="in"/>
+                <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g class="float-slow">
+              <polygon points="260,40 380,109 380,247 260,316 140,247 140,109" fill="#1E293B" stroke="#F59E0B" stroke-width="3"/>
+              <circle cx="260" cy="178" r="66" fill="none" stroke="#334155" stroke-width="2.5"/>
+              <circle cx="260" cy="178" r="66" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="12 10" opacity="0.55"/>
+            </g>
+            <path class="pulse-line" d="M40 178 H150 l14 -34 l22 68 l18 -50 l12 16 H300 l14 -26 l20 52 l16 -40 l10 14 H480"
+                  stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#s0-glow)"/>
+            <text x="260" y="345" text-anchor="middle" font-size="11" letter-spacing="4" fill="#94A3B8">RUTA + PULSO = CONTROL EN VIVO</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ============ SLIDE 1 · Qué es ============ -->
+      <article class="slide" data-index="1" data-module="0" data-tone="blue">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>02 · Qué es</p>
+          <h2 data-reveal>¿Qué es RUTAPULSO?</h2>
+          <p class="lead" data-reveal>
+            Es una <strong>plataforma digital (SaaS/PWA)</strong> que gestiona toda la operación de una
+            flota de transporte de carga: vehículos, mantenimiento, combustible, neumáticos, repuestos,
+            clientes, pagos y comunicaciones — todo en un solo lugar, con datos en tiempo real.
+          </p>
+          <div class="mini-grid">
+            <div class="mini-card" data-reveal>
+              <h4><span class="dot" style="background:var(--amber-500)"></span>En la nube y en tu bolsillo</h4>
+              <p>Se usa desde el navegador o el celular (PWA), incluso <strong>sin conexión</strong>: guarda datos y sincroniza después.</p>
+            </div>
+            <div class="mini-card" data-reveal>
+              <h4><span class="dot" style="background:var(--success-500)"></span>Tiempo real</h4>
+              <p>Telemetría GPS, sensores y alertas llegan al instante: velocidad, combustible, presión de neumáticos, motor.</p>
+            </div>
+            <div class="mini-card" data-reveal>
+              <h4><span class="dot" style="background:var(--info-500)"></span>Multicanal</h4>
+              <p>Notifica y opera por <strong>WhatsApp, Telegram y correo</strong>, los canales que la gente ya usa a diario.</p>
+            </div>
+            <div class="mini-card" data-reveal>
+              <h4><span class="dot" style="background:var(--slate-400)"></span>Pensado para crecer</h4>
+              <p>Diseñada para varios países y monedas, con seguridad y protección de datos por ley.</p>
+            </div>
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk,sans-serif" fill="none" role="img" aria-label="Plataforma central conectada a los módulos del negocio">
+            <defs>
+              <filter id="s1-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feFlood flood-color="#F59E0B" flood-opacity="0.3"/>
+                <feComposite in2="blur" operator="in"/>
+                <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <text x="260" y="26" text-anchor="middle" font-size="10" letter-spacing="3" fill="#94A3B8">UN SOLO CENTRO DE MANDO</text>
+            <!-- núcleo -->
+            <rect x="185" y="140" width="150" height="80" rx="14" fill="#1E293B" stroke="#F59E0B" stroke-width="2" filter="url(#s1-glow)"/>
+            <text x="260" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#F8FAFC">RUTAPULSO</text>
+            <text x="260" y="196" text-anchor="middle" font-size="10" fill="#94A3B8">plataforma única</text>
+            <!-- módulos alrededor -->
+            <g font-size="10.5" fill="#CBD5E1">
+              <g class="float"><rect x="30" y="52" width="118" height="40" rx="9" fill="#1E293B" stroke="#334155"/><text x="89" y="76" text-anchor="middle">🚚 Flotas</text></g>
+              <g class="float-slow"><rect x="200" y="42" width="120" height="40" rx="9" fill="#1E293B" stroke="#334155"/><text x="260" y="66" text-anchor="middle">🔧 Mantenimiento</text></g>
+              <g class="float"><rect x="372" y="52" width="118" height="40" rx="9" fill="#1E293B" stroke="#334155"/><text x="431" y="76" text-anchor="middle">📡 Telemetría</text></g>
+              <g class="float-slow"><rect x="30" y="160" width="118" height="40" rx="9" fill="#1E293B" stroke="#334155"/><text x="89" y="184" text-anchor="middle">⛽ Combustible</text></g>
+              <g class="float"><rect x="372" y="160" width="118" height="40" rx="9" fill="#1E293B" stroke="#334155"/><text x="431" y="184" text-anchor="middle">⭕ Neumáticos</text></g>
+              <g class="float-slow"><rect x="30" y="268" width="118" height="40" rx="9" fill="#1E293B" stroke="#334155"/><text x="89" y="292" text-anchor="middle">📦 Repuestos</text></g>
+              <g class="float"><rect x="200" y="278" width="120" height="40" rx="9" fill="#1E293B" stroke="#334155"/><text x="260" y="302" text-anchor="middle">👥 CRM clientes</text></g>
+              <g class="float-slow"><rect x="372" y="268" width="118" height="40" rx="9" fill="#1E293B" stroke="#334155"/><text x="431" y="292" text-anchor="middle">💳 Pagos</text></g>
+            </g>
+            <!-- conexiones -->
+            <g stroke="#334155" stroke-width="1.6">
+              <path d="M148 72 C 190 90, 200 120, 215 140"/>
+              <path d="M260 82 V 140"/>
+              <path d="M372 72 C 330 90, 320 120, 305 140"/>
+              <path d="M148 180 H 185"/>
+              <path d="M372 180 H 335"/>
+              <path d="M148 288 C 190 270, 200 240, 215 220"/>
+              <path d="M260 278 V 220"/>
+              <path d="M372 288 C 330 270, 320 240, 305 220"/>
+            </g>
+            <text x="260" y="348" text-anchor="middle" font-size="10" letter-spacing="2" fill="#8394A3">+ WHATSAPP · TELEGRAM · EMAIL · AUTOMATIZACIONES</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ============ SLIDE 2 · Para qué sirve ============ -->
+      <article class="slide" data-index="2" data-module="0" data-tone="red">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>03 · Para qué sirve</p>
+          <h2 data-reveal>Del "así se ha hecho siempre"<br/>al control total</h2>
+          <p class="lead" data-reveal>
+            Hoy muchas transportadoras llevan el control en cuadernos, Excels y grupos de WhatsApp.
+            El resultado: camiones parados sin aviso, combustible que se evapora, documentos vencidos
+            y decisiones a ciegas.
+          </p>
+          <p class="lead" data-reveal>
+            <strong style="color:var(--amber-400)">RUTAPULSO sirve para anticiparse:</strong> avisa antes de que
+            una falla inmovilice el camión, vigila el gasto de combustible, organiza talleres y clientes,
+            y pone todos los números del negocio en una sola pantalla.
+          </p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk,sans-serif" fill="none" role="img" aria-label="Problemas actuales convertidos en soluciones con RUTAPULSO">
+            <defs>
+              <marker id="s2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M0 0 L10 5 L0 10 z" fill="#F59E0B"/>
+              </marker>
+            </defs>
+            <text x="120" y="28" text-anchor="middle" font-size="10" letter-spacing="2.5" fill="#EF4444">SIN RUTAPULSO</text>
+            <text x="400" y="28" text-anchor="middle" font-size="10" letter-spacing="2.5" fill="#10B981">CON RUTAPULSO</text>
+            <g font-size="11" >
+              <!-- fila 1 -->
+              <rect x="24" y="46" width="192" height="52" rx="10" fill="#1E293B" stroke="#EF4444" stroke-opacity="0.5"/>
+              <text x="40" y="68" fill="#F8FAFC" font-weight="600">Camión parado sin aviso</text>
+              <text x="40" y="86" fill="#94A3B8" font-size="10">falla en ruta = flete perdido</text>
+              <path d="M222 72 H 288" stroke="#F59E0B" stroke-width="2" marker-end="url(#s2-arrow)"/>
+              <rect x="296" y="46" width="200" height="52" rx="10" fill="#1E293B" stroke="#10B981" stroke-opacity="0.55"/>
+              <text x="312" y="68" fill="#F8FAFC" font-weight="600">Mantenimiento predictivo</text>
+              <text x="312" y="86" fill="#94A3B8" font-size="10">avisa antes de la falla</text>
+              <!-- fila 2 -->
+              <rect x="24" y="114" width="192" height="52" rx="10" fill="#1E293B" stroke="#EF4444" stroke-opacity="0.5"/>
+              <text x="40" y="136" fill="#F8FAFC" font-weight="600">Combustible sin control</text>
+              <text x="40" y="154" fill="#94A3B8" font-size="10">desvíos y robos difíciles de ver</text>
+              <path d="M222 140 H 288" stroke="#F59E0B" stroke-width="2" marker-end="url(#s2-arrow)"/>
+              <rect x="296" y="114" width="200" height="52" rx="10" fill="#1E293B" stroke="#10B981" stroke-opacity="0.55"/>
+              <text x="312" y="136" fill="#F8FAFC" font-weight="600">Cada tanqueo medido</text>
+              <text x="312" y="154" fill="#94A3B8" font-size="10">alertas de consumo anómalo</text>
+              <!-- fila 3 -->
+              <rect x="24" y="182" width="192" height="52" rx="10" fill="#1E293B" stroke="#EF4444" stroke-opacity="0.5"/>
+              <text x="40" y="204" fill="#F8FAFC" font-weight="600">Papeles y documentos</text>
+              <text x="40" y="222" fill="#94A3B8" font-size="10">soat, revisiones, seguros vencidos</text>
+              <path d="M222 208 H 288" stroke="#F59E0B" stroke-width="2" marker-end="url(#s2-arrow)"/>
+              <rect x="296" y="182" width="200" height="52" rx="10" fill="#1E293B" stroke="#10B981" stroke-opacity="0.55"/>
+              <text x="312" y="204" fill="#F8FAFC" font-weight="600">Alertas de vencimiento</text>
+              <text x="312" y="222" fill="#94A3B8" font-size="10">nada se vence sin aviso</text>
+              <!-- fila 4 -->
+              <rect x="24" y="250" width="192" height="52" rx="10" fill="#1E293B" stroke="#EF4444" stroke-opacity="0.5"/>
+              <text x="40" y="272" fill="#F8FAFC" font-weight="600">Datos dispersos</text>
+              <text x="40" y="290" fill="#94A3B8" font-size="10">cuadernos, Excels, chats</text>
+              <path d="M222 276 H 288" stroke="#F59E0B" stroke-width="2" marker-end="url(#s2-arrow)"/>
+              <rect x="296" y="250" width="200" height="52" rx="10" fill="#1E293B" stroke="#10B981" stroke-opacity="0.55"/>
+              <text x="312" y="272" fill="#F8FAFC" font-weight="600">Un solo tablero</text>
+              <text x="312" y="290" fill="#94A3B8" font-size="10">decisiones con datos reales</text>
+            </g>
+            <text x="260" y="340" text-anchor="middle" font-size="10.5" fill="#94A3B8">Mismo trabajo diario · menos sorpresas · mejores decisiones</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ============ SLIDE 3 · Objetivos ============ -->
+      <article class="slide" data-index="3" data-module="1" data-tone="green">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>04 · Objetivos</p>
+          <h2 data-reveal>Objetivo general</h2>
+          <p class="lead" data-reveal style="border-left:3px solid var(--amber-500);padding-left:14px;">
+            Digitalizar la operación completa del transporte de carga para que cada empresa de flotas
+            <strong>reduzca costos, evite fallas y tome decisiones con información en tiempo real</strong>.
+          </p>
+          <h2 data-reveal style="font-size:20px;margin-top:18px;">Objetivos a cubrir</h2>
+          <div class="mini-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="mini-card" data-reveal><h4>1 · Flota visible</h4><p>Conocer en vivo dónde está cada vehículo y su estado.</p></div>
+            <div class="mini-card" data-reveal><h4>2 · Cero fallas sorpresa</h4><p>Mantenimiento preventivo y predictivo programado a tiempo.</p></div>
+            <div class="mini-card" data-reveal><h4>3 · Costos bajo control</h4><p>Combustible, neumáticos, repuestos y fletes medidos al centavo.</p></div>
+            <div class="mini-card" data-reveal><h4>4 · Negocio ordenado</h4><p>CRM de clientes y talleres, cotizaciones, facturas y pagos.</p></div>
+            <div class="mini-card" data-reveal><h4>5 · Comunicación automatizada</h4><p>Alertas y reportes por WhatsApp, Telegram y email sin esfuerzo manual.</p></div>
+            <div class="mini-card" data-reveal><h4>6 Escalar con seguridad</h4><p>Crecer a varios países cumpliendo las leyes de protección de datos.</p></div>
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk,sans-serif" fill="none" role="img" aria-label="Escalera de objetivos: de registrar a decidir">
+            <text x="260" y="26" text-anchor="middle" font-size="10" letter-spacing="3" fill="#94A3B8">EL CAMINO DEL DATO A LA DECISIÓN</text>
+            <g>
+              <rect x="40" y="286" width="130" height="44" rx="9" fill="#1E293B" stroke="#334155"/>
+              <text x="105" y="304" text-anchor="middle" font-size="11" font-weight="600" fill="#F8FAFC">REGISTRAR</text>
+              <text x="105" y="320" text-anchor="middle" font-size="9.5" fill="#94A3B8">camiones, tanqueos, órdenes</text>
+              <rect x="150" y="226" width="130" height="44" rx="9" fill="#1E293B" stroke="#334155"/>
+              <text x="215" y="244" text-anchor="middle" font-size="11" font-weight="600" fill="#F8FAFC">VIGILAR</text>
+              <text x="215" y="260" text-anchor="middle" font-size="9.5" fill="#94A3B8">telemetría y alertas en vivo</text>
+              <rect x="260" y="166" width="130" height="44" rx="9" fill="#1E293B" stroke="#F59E0B" stroke-opacity="0.7"/>
+              <text x="325" y="184" text-anchor="middle" font-size="11" font-weight="600" fill="#F8FAFC">ANTICIPARSE</text>
+              <text x="325" y="200" text-anchor="middle" font-size="9.5" fill="#94A3B8">mantenimiento predictivo</text>
+              <rect x="370" y="106" width="120" height="44" rx="9" fill="#1E293B" stroke="#10B981" stroke-opacity="0.7"/>
+              <text x="430" y="124" text-anchor="middle" font-size="11" font-weight="600" fill="#F8FAFC">DECIDIR</text>
+              <text x="430" y="140" text-anchor="middle" font-size="9.5" fill="#94A3B8">con datos, no corazonadas</text>
+            </g>
+            <path d="M105 286 C 130 260, 160 250, 180 248 M215 226 C 240 200, 270 192, 290 190 M325 166 C 350 142, 380 132, 400 128"
+                  stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 5" opacity="0.8"/>
+            <text x="260" y="60" text-anchor="middle" font-size="12" fill="#CBD5E1">Cada nivel usa los datos del anterior</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ============ SLIDE 4 · Objetivos en números ============ -->
+      <article class="slide" data-index="4" data-module="1" data-tone="blue">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>05 · Objetivos</p>
+          <h2 data-reveal>Objetivos en números</h2>
+          <p class="lead" data-reveal>
+            La plataforma se compromete con niveles de servicio medibles (SLO): si algo se sale de estos
+            números, el sistema avisa al equipo técnico antes de que el cliente lo note.
+          </p>
+          <div class="big-stats">
+            <div class="big-stat" data-reveal>
+              <div class="value"><span data-count="99.9" data-suffix="%">0%</span></div>
+              <div class="label">Disponibilidad de la API</div>
+            </div>
+            <div class="big-stat" data-reveal>
+              <div class="value">&lt;<span data-count="500">0</span>ms</div>
+              <div class="label">Respuesta típica (P99)</div>
+            </div>
+            <div class="big-stat" data-reveal>
+              <div class="value">&lt;<span data-count="200">0</span>ms</div>
+              <div class="label">Ingesta de telemetría</div>
+            </div>
+          </div>
+          <div class="mini-grid" style="margin-top:14px;">
+            <div class="mini-card" data-reveal><h4>🔔 Alertas en 24h</h4><p>99% de notificaciones push entregadas en menos de un día.</p></div>
+            <div class="mini-card" data-reveal><h4>🛡️ Datos protegidos</h4><p>Cifrado AES-256 en reposo y TLS 1.3 en tránsito; auditoría inmutable.</p></div>
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk,sans-serif" fill="none" role="img" aria-label="Medidores de los niveles de servicio">
+            <defs>
+              <filter id="s4-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feFlood flood-color="#F59E0B" flood-opacity="0.3"/>
+                <feComposite in2="blur" operator="in"/>
+                <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <text x="260" y="30" text-anchor="middle" font-size="10" letter-spacing="3" fill="#94A3B8">PULSO DEL SISTEMA</text>
+            <!-- medidor circular -->
+            <g transform="translate(260,180)">
+              <circle r="100" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+              <path d="M 0 -84 A 84 84 0 1 1 -72.7 42" fill="none" stroke="#F59E0B" stroke-width="9" stroke-linecap="round" filter="url(#s4-glow)"/>
+              <text y="-8" text-anchor="middle" font-size="34" font-weight="700" fill="#F8FAFC">99.9%</text>
+              <text y="20" text-anchor="middle" font-size="11" fill="#94A3B8">disponible siempre</text>
+              <circle class="blip" cx="0" cy="-84" r="6" fill="#F59E0B"/>
+            </g>
+            <!-- sparkline -->
+            <g transform="translate(60,300)">
+              <rect x="0" y="0" width="400" height="36" rx="8" fill="#0C1222" stroke="#334155"/>
+              <path d="M8 24 L60 22 L110 25 L160 18 L210 21 L260 14 L310 18 L360 12 L392 15" stroke="#10B981" stroke-width="2" fill="none"/>
+              <circle class="blip-2" cx="392" cy="15" r="4" fill="#10B981"/>
+              <text x="200" y="-8" text-anchor="middle" font-size="9.5" letter-spacing="2" fill="#8394A3">LATENCIA ESTABLE · MONITOREO 24/7</text>
+            </g>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ============ SLIDE 5 · Mercado ============ -->
+      <article class="slide" data-index="5" data-module="2" data-tone="purple">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>06 · Mercado</p>
+          <h2 data-reveal>¿Para quién es?<br/>El gremio del transporte de carga</h2>
+          <p class="lead" data-reveal>
+            RUTAPULSO nace para las <strong>empresas y operators de flotas de carga de Latinoamérica</strong>:
+            transportadores, distribuidores, canasteras y talleres que necesitan controlar vehículos de
+            <strong>pesados, livianos, NPR y estacas</strong>.
+          </p>
+          <div class="mini-grid" data-reveal>
+            <div class="mini-card"><h4>🇨🇴 Colombia</h4><p>Moneda COP · Ley 1581 de datos · facturación DIAN</p></div>
+            <div class="mini-card"><h4>🇨🇱 Chile</h4><p>Moneda CLP · Ley 19.628 · facturación SII</p></div>
+            <div class="mini-card"><h4>🇲🇽 México</h4><p>Moneda MXN · LFPDPPP · CFDI 4.0 (SAT)</p></div>
+            <div class="mini-card"><h4>🇦🇷 Argentina</h4><p>Moneda ARS · Ley 25.326 · AFIP</p></div>
+          </div>
+          <p class="note" data-reveal style="margin-top:12px;">Cada país con su moneda, residencia de datos y electronicidad fiscal: el producto se adapta, no se reimagina.</p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk,sans-serif" fill="none" role="img" aria-label="Tipos de vehículos de la flota objetivo">
+            <text x="260" y="28" text-anchor="middle" font-size="10" letter-spacing="3" fill="#94A3B8">TIPOS DE VEHÍCULO QUE GESTIONA</text>
+            <!-- camión pesado -->
+            <g class="float" transform="translate(40,70)">
+              <rect x="0" y="20" width="120" height="52" rx="8" fill="#1E293B" stroke="#A3B5D6" stroke-width="1.6"/>
+              <rect x="124" y="34" width="44" height="38" rx="7" fill="#243044" stroke="#A3B5D6" stroke-width="1.6"/>
+              <circle cx="30" cy="80" r="11" fill="#0C1222" stroke="#94A3B8" stroke-width="2"/>
+              <circle cx="70" cy="80" r="11" fill="#0C1222" stroke="#94A3B8" stroke-width="2"/>
+              <circle cx="146" cy="80" r="11" fill="#0C1222" stroke="#94A3B8" stroke-width="2"/>
+              <text x="86" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#F8FAFC">Pesado</text>
+              <text x="86" y="127" text-anchor="middle" font-size="9.5" fill="#94A3B8">tractocamiones · big data</text>
+            </g>
+            <!-- NPR -->
+            <g class="float-slow" transform="translate(300,70)">
+              <rect x="0" y="34" width="86" height="38" rx="7" fill="#1E293B" stroke="#7FB4CA" stroke-width="1.6"/>
+              <rect x="90" y="44" width="36" height="28" rx="6" fill="#243044" stroke="#7FB4CA" stroke-width="1.6"/>
+              <circle cx="24" cy="80" r="9" fill="#0C1222" stroke="#94A3B8" stroke-width="2"/>
+              <circle cx="108" cy="80" r="9" fill="#0C1222" stroke="#94A3B8" stroke-width="2"/>
+              <text x="63" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#F8FAFC">NPR</text>
+              <text x="63" y="127" text-anchor="middle" font-size="9.5" fill="#94A3B8">reparto urbano</text>
+            </g>
+            <!-- estacas -->
+            <g class="float" transform="translate(40,212)">
+              <path d="M0 30 h70 v40 h-70 z M74 40 h34 v30 h-34 z" fill="#1E293B" stroke="#B7CC85" stroke-width="1.6"/>
+              <path d="M6 30 v-12 M18 30 v-12 M30 30 v-12 M42 30 v-12 M54 30 v-12 M66 30 v-12" stroke="#B7CC85" stroke-width="1.4"/>
+              <circle cx="18" cy="78" r="9" fill="#0C1222" stroke="#94A3B8" stroke-width="2"/>
+              <circle cx="94" cy="78" r="9" fill="#0C1222" stroke="#94A3B8" stroke-width="2"/>
+              <text x="54" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="#F8FAFC">Estacas</text>
+              <text x="54" y="125" text-anchor="middle" font-size="9.5" fill="#94A3B8">carga a la intemperie</text>
+            </g>
+            <!-- liviano -->
+            <g class="float-slow" transform="translate(300,212)">
+              <path d="M0 46 q4 -22 22 -22 h40 q16 0 22 22 l6 24 h-96 z" fill="#1E293B" stroke="#DFBD76" stroke-width="1.6"/>
+              <rect x="24" y="30" width="30" height="14" rx="3" fill="#243044"/>
+              <circle cx="22" cy="74" r="9" fill="#0C1222" stroke="#94A3B8" stroke-width="2"/>
+              <circle cx="76" cy="74" r="9" fill="#0C1222" stroke="#94A3B8" stroke-width="2"/>
+              <text x="49" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#F8FAFC">Liviano</text>
+              <text x="49" y="123" text-anchor="middle" font-size="9.5" fill="#94A3B8">última milla · mensajería</text>
+            </g>
+            <text x="260" y="350" text-anchor="middle" font-size="10" fill="#8394A3">Desde una flota de 5 camiones hasta redes de +100 vehículos</text>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ============ SLIDE 6 · Actores ============ -->
+      <article class="slide" data-index="6" data-module="2" data-tone="cyan">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>07 · Mercado</p>
+          <h2 data-reveal>¿Quién lo usa en el día a día?</h2>
+          <p class="lead" data-reveal>
+            Seis roles trabajan sobre la misma información, cada uno desde su vista:
+          </p>
+          <div class="mini-grid" style="grid-template-columns:1fr;">
+            <div class="mini-card" data-reveal><h4>👔 Dueño de flota</h4><p>Ve rentabilidad, costos y alertas críticas para decidir.</p></div>
+            <div class="mini-card" data-reveal><h4>🗂️ Jefe de operaciones</h4><p>Asigna rutas y conductores, controla mantenimientos.</p></div>
+            <div class="mini-card" data-reveal><h4>🚛 Conductor</h4><p>App móvil con checklists y reportes de novedades, aún sin señal.</p></div>
+            <div class="mini-card" data-reveal><h4>🔧 Talleres</h4><p>Órdenes de trabajo, historial del vehículo y repuestos usados.</p></div>
+            <div class="mini-card" data-reveal><h4>💼 Clientes (CRM)</h4><p>Cotizaciones, facturas y seguimiento de su carga.</p></div>
+            <div class="mini-card" data-reveal><h4>🧾 Finanzas</h4><p>Pagos, conciliación y reportes contables por país.</p></div>
+          </div>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk,sans-serif" fill="none" role="img" aria-label="Los seis roles alrededor de la plataforma">
+            <circle cx="260" cy="180" r="52" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/>
+            <text x="260" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#F8FAFC">RUTAPULSO</text>
+            <text x="260" y="194" text-anchor="middle" font-size="9" fill="#94A3B8">datos compartidos</text>
+            <g font-size="10.5" fill="#CBD5E1" text-anchor="middle">
+              <g class="float"><circle cx="110" cy="80" r="34" fill="#1E293B" stroke="#A3B5D6" stroke-width="1.5"/><text x="110" y="77">👔</text><text x="110" y="93" font-size="8.5">Dueño</text></g>
+              <g class="float-slow"><circle cx="260" cy="56" r="34" fill="#1E293B" stroke="#7FB4CA" stroke-width="1.5"/><text x="260" y="53">🗂️</text><text x="260" y="69" font-size="8.5">Operaciones</text></g>
+              <g class="float"><circle cx="410" cy="80" r="34" fill="#1E293B" stroke="#B7CC85" stroke-width="1.5"/><text x="410" y="77">🚛</text><text x="410" y="93" font-size="8.5">Conductor</text></g>
+              <g class="float-slow"><circle cx="110" cy="280" r="34" fill="#1E293B" stroke="#DFBD76" stroke-width="1.5"/><text x="110" y="277">🔧</text><text x="110" y="293" font-size="8.5">Talleres</text></g>
+              <g class="float"><circle cx="260" cy="304" r="34" fill="#1E293B" stroke="#FF8DD7" stroke-width="1.5"/><text x="260" y="301">💼</text><text x="260" y="317" font-size="8.5">Clientes</text></g>
+              <g class="float-slow"><circle cx="410" cy="280" r="34" fill="#1E293B" stroke="#7AA89F" stroke-width="1.5"/><text x="410" y="277">🧾</text><text x="410" y="293" font-size="8.5">Finanzas</text></g>
+            </g>
+            <g stroke="#334155" stroke-width="1.5" stroke-dasharray="4 5">
+              <path d="M140 100 L215 150"/><path d="M260 90 V 128"/><path d="M380 100 L305 150"/>
+              <path d="M140 260 L215 210"/><path d="M260 270 V 232"/><path d="M380 260 L305 210"/>
+            </g>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- ============ SLIDE 7 · Desarrollo corregido ============ -->
+      <article class="slide wide" data-index="7" data-module="3" data-tone="amber">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>08 · Inversión · Desarrollo</p>
+          <h2 data-reveal>Desarrollo — construir el producto (corregido)</h2>
+          <div class="wide-head">
+            <p class="lead" data-reveal>
+              El estimado original usaba una tarifa de <strong>$10.000 USD por persona-mes</strong>
+              (mercado US/agencia, no LATAM) y un esfuerzo calculado <strong>sin AI</strong>.
+              La corrección 2026 aplica la tarifa real de un perfil senior LATAM —
+              <strong>$5.000/pers-mes</strong> (rango $4.500–6.000) — y desarrollo asistido por AI con
+              <strong>−35% de esfuerzo</strong> (supuesto conservador; rango industria 25–50%).
+              Mismas 8 fases, mismos entregables:
+            </p>
+          </div>
+          <div class="price-table-wrap" data-reveal>
+            <table class="prices">
+              <caption>Tabla 1 · Costo de desarrollo por fase (estimado, USD)</caption>
+              <thead>
+                <tr><th>Fase</th><th>Qué se construye</th><th>Duración</th><th style="text-align:right">Pers-mes original</th><th style="text-align:right">Pers-mes con AI</th><th style="text-align:right">Costo est.</th></tr>
+              </thead>
+              <tbody>
+                <tr data-reveal><td>F0 · Foundation</td><td>Base técnica: monorepo, CI/CD, entorno de datos</td><td>4 sem</td><td class="money">4,5</td><td class="money">3</td><td class="money">$15.000</td></tr>
+                <tr data-reveal><td>F1 · Dominios núcleo</td><td>Flotas, mantenimiento, combustible, neumáticos, repuestos</td><td>12 sem</td><td class="money">9</td><td class="money">6</td><td class="money">$30.000</td></tr>
+                <tr data-reveal><td>F2 · Telemetría</td><td>GPS y sensores en tiempo real, mapas, alertas</td><td>8 sem</td><td class="money">7</td><td class="money">4,5</td><td class="money">$22.500</td></tr>
+                <tr data-reveal><td>F3 · Comunicaciones</td><td>WhatsApp, Telegram, email y automatizaciones</td><td>8 sem</td><td class="money">6</td><td class="money">4</td><td class="money">$20.000</td></tr>
+                <tr data-reveal><td>F4 · CRM + Finanzas</td><td>Clientes, talleres, cotizaciones, facturas, pagos</td><td>8 sem</td><td class="money">6,5</td><td class="money">4</td><td class="money">$20.000</td></tr>
+                <tr data-reveal><td>F5 · Móvil + PWA</td><td>Apps iOS/Android y modo sin conexión</td><td>6 sem</td><td class="money">6</td><td class="money">4</td><td class="money">$20.000</td></tr>
+                <tr data-reveal><td>F6 · Multi-país</td><td>Monedas, impuestos y leyes de datos de 4 países</td><td>6 sem</td><td class="money">6,5</td><td class="money">4</td><td class="money">$20.000</td></tr>
+                <tr data-reveal><td>F7 · Hardening + Launch</td><td>Pruebas de carga, seguridad y puesta en marcha</td><td>4 sem</td><td class="money">7</td><td class="money">4,5</td><td class="money">$22.500</td></tr>
+                <tr class="total" data-reveal><td>Total desarrollo</td><td>56 semanas</td><td></td><td class="money">52,5</td><td class="money">34</td><td class="money">≈ $170.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" data-reveal style="margin-top:10px;">Ruta lean: Fases 0–3 + PWA (~17 pers-mes con AI ≈ $85.000) y financiar las fases restantes con los ingresos del MVP. Fuente: presentacion/fuentes-precios-2026.md.</p>
+        </div>
+      </article>
+
+      <!-- ============ SLIDE 8 · Comparativa proveedores ============ -->
+      <article class="slide wide" data-index="8" data-module="3" data-tone="cyan">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>09 · Inversión · Proveedores</p>
+          <h2 data-reveal>¿Dónde se aloja? Comparativa real 2026</h2>
+          <div class="wide-head">
+            <p class="lead" data-reveal>
+              Seis proveedores verificados en sus webs oficiales (dic. 2026). Para un MVP la respuesta es
+              sencilla: un VPS económico + Cloudflare Free; los clouds grandes solo tienen sentido al escalar.
+            </p>
+          </div>
+          <div class="price-table-wrap" data-reveal>
+            <table class="prices">
+              <caption>Hosting y cloud — precios reales 2026 (USD salvo indicación)</caption>
+              <thead>
+                <tr><th>Proveedor</th><th>Qué ofrece</th><th>Precio real (2026)</th><th>¿Para quién?</th></tr>
+              </thead>
+              <tbody>
+                <tr data-reveal><td>Hostinger</td><td>VPS KVM 2 (2 vCPU, 8 GB RAM, 100 GB NVMe): corre TODO el stack en Docker Compose</td><td class="money">$8.99/mes promo (24 meses) · renovación $14.99/mes</td><td><strong>Recomendado para el MVP</strong></td></tr>
+                <tr data-reveal><td>HostGator</td><td>VPS NVMe con data centers en América Latina (menor latencia LATAM)</td><td class="money">desde ~$4–6/mes (promo); renovaciones mayores</td><td>Alternativa regional</td></tr>
+                <tr data-reveal><td>Cloudflare</td><td>DNS, CDN, SSL, WAF, DDoS + plataforma de desarrollo (Workers, R2, KV, D1, Workers AI)</td><td class="money">Free $0 · Pro $25/mes · Business $200/mes (anual)</td><td>Free tiers de plataforma para todo el MVP</td></tr>
+                <tr data-reveal><td>AWS</td><td>EC2, RDS, S3/CloudFront — el estándar enterprise</td><td class="money">t4g.small $12.26/mes · RDS db.t4g.medium $47.45/mes · producción pequeña real ~$100–150/mes</td><td>Cuando el producto escale</td></tr>
+                <tr data-reveal><td>Google Cloud Compute</td><td>Compute Engine (e2-medium 2 vCPU/4 GB) + Cloud SQL</td><td class="money">e2-medium $24.46/mes · spot −54% · CUD −37%/−55%</td><td>Alternativa cloud con descuentos por compromiso</td></tr>
+                <tr data-reveal><td>DonDominio</td><td>Registro .com/.es; WHOIS privacy, DNS Anycast y parking incluidos</td><td class="money">.com €16.95/año · .es €6.95/año (~$17/año ≈ $1.41/mes)</td><td>Identidad en internet del producto</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" data-reveal style="margin-top:10px;">El estimado original ($7.450/mes) equivalía a infraestructura enterprise (EKS con 20 nodos + RDS r6g.2xlarge + ElastiCache cluster): fuera de contexto para un MVP.</p>
+        </div>
+      </article>
+
+      <!-- ============ SLIDE 9 · Producción real ============ -->
+      <article class="slide wide" data-index="9" data-module="3" data-tone="green">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>10 · Inversión · Producción</p>
+          <h2 data-reveal>Producción real mes a mes (MVP)</h2>
+          <div class="wide-head">
+            <p class="lead" data-reveal>
+              El stack recomendado es <strong>todo open source en Docker Compose sobre un VPS + Cloudflare
+              Free</strong>: una sola máquina corre la app, la base de datos, la caché, la mensajería, la
+              autenticación y la observabilidad. Esto es todo lo que se paga cada mes:
+            </p>
+          </div>
+          <div class="price-table-wrap" data-reveal>
+            <table class="prices">
+              <caption>Tabla 3 · Producción mensual real (MVP, stack recomendado)</caption>
+              <thead>
+                <tr><th>Servicio</th><th>Para qué sirve</th><th style="text-align:right">USD/mes</th></tr>
+              </thead>
+              <tbody>
+                <tr data-reveal><td>VPS Hostinger KVM 2</td><td>App, BD, caché, mensajería, auth, automatizaciones y observabilidad (todo el stack en Docker Compose)</td><td class="money">$8.99 (renov. $14.99)</td></tr>
+                <tr data-reveal><td>Cloudflare Free</td><td>DNS, CDN, SSL, WAF y DDoS</td><td class="money">$0</td></tr>
+                <tr data-reveal><td>Dominio .com (DonDominio)</td><td>Identidad en internet (~$17/año)</td><td class="money">~$1.41</td></tr>
+                <tr data-reveal><td>Cloudflare R2 (free tier 10 GB)</td><td>Documentos y telemetría pesada, sin cargos de egress</td><td class="money">$0 (luego $0.015/GB)</td></tr>
+                <tr data-reveal><td>Resend (free tier)</td><td>3.000 emails/mes</td><td class="money">$0</td></tr>
+                <tr data-reveal><td>WhatsApp Cloud API</td><td>Notificaciones a clientes, cobro por mensaje entregado</td><td class="money">~$5–15</td></tr>
+                <tr data-reveal><td>AI API (DeepSeek/Qwen/Haiku/Gemini Flash)</td><td>Clasificación, resúmenes y soporte</td><td class="money">~$5–25</td></tr>
+                <tr data-reveal><td>Grafana OSS self-hosted</td><td>Métricas, logs y traces</td><td class="money">$0</td></tr>
+                <tr class="total" data-reveal><td>Total MVP</td><td>≈ $250–600 al año</td><td class="money">≈ $21–50/mes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" data-reveal style="margin-top:10px;">Al crecer: AWS small-production ~$100–150/mes; GCP 2× e2-medium + Cloud SQL ~$60–90/mes. El original ($7.450/mes + $15k licencias/año) era escala enterprise; las licencias del stack son $0 (ver siguiente slide).</p>
+        </div>
+      </article>
+
+      <!-- ============ SLIDE 10 · Licencias ============ -->
+      <article class="slide wide" data-index="10" data-module="3" data-tone="purple">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>11 · Inversión · Licencias</p>
+          <h2 data-reveal>Tecnología y licencias — todo lo que se usa y cuánto cuesta</h2>
+          <div class="wide-head">
+            <p class="lead" data-reveal>
+              El stack completo del MVP es <strong>open source o de free tier</strong>: no hay licencias que
+              comprar, ni royalties, ni cobros por asiento. Solo se paga lo que se consume.
+            </p>
+            <div class="mini-grid" style="grid-template-columns:1fr;margin-top:14px;">
+              <div class="mini-card" data-reveal>
+                <h4>💚 A · Open source / gratis — licencias $0</h4>
+                <p>Angular 18+, TanStack Query/Router, Tailwind CSS 4, Capacitor, NestJS, Fastify, sqlc, pgx, Socket.io, pnpm, Turborepo, Baileys, Node.js → <strong>MIT</strong> · Go 1.22+ → <strong>BSD-3</strong> · TypeScript → <strong>Apache 2.0</strong> · PostgreSQL 16 → <strong>PostgreSQL License</strong> · TimescaleDB → community edition gratis (source-available) · Redis 8+ → AGPLv3 (alternativa: Valkey, BSD-3) · NATS JetStream, Keycloak, OpenTelemetry, ArgoCD, Kubernetes, Docker Engine → <strong>Apache 2.0</strong> · Grafana OSS + Loki + Tempo, MinIO → AGPLv3 · Prisma → Apache 2.0 · OpenTofu → MPL-2.0 (Terraform: BUSL-1.1) · n8n self-hosted → Sustainable Use License (gratis para uso interno).</p>
+              </div>
+              <div class="mini-card" data-reveal>
+                <h4>🆓 B · Servicios free tier — $0 en el MVP</h4>
+                <p>Telegram Bot API (gratis, sin límite de bots) · GitHub Actions (2.000 min/mes + 500 MB en repos privados) · Cloudflare plan Free ($0) · Resend (3.000 emails/mes, 100/día) · Grafana Cloud / Sentry / UptimeRobot (free tiers) · Cloudflare Workers AI (10.000 neurons/día) · Google AI Studio / Gemini API (free tier en modelos Flash).</p>
+              </div>
+              <div class="mini-card" data-reveal>
+                <h4>💳 C · De pago — solo lo que se consume</h4>
+                <p>Dominio .com (DonDominio) ~$17/año · VPS Hostinger KVM 2 $8.99–14.99/mes · WhatsApp Cloud API por mensaje entregado · AI API por token · Apple Developer Program $99/año (publicar app iOS) · Google Play Console $25 único (publicar app Android) · Cloudflare Pro opcional $25/mes · Docker Desktop solo para empresas grandes (&gt;250 empleados y &gt;$10M de facturación); Docker Engine (Apache 2.0) gratis.</p>
+              </div>
+            </div>
+          </div>
+          <p class="note" data-reveal style="margin-top:12px;">Licencias de software: <strong>$0/año</strong>. Sin royalties ni licencias por asiento: se paga solo hosting, dominio, mensajería y AI por consumo.</p>
+        </div>
+      </article>
+
+      <!-- ============ SLIDE 11 · AI precios ============ -->
+      <article class="slide wide" data-index="11" data-module="3" data-tone="magenta">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>12 · Inversión · AI</p>
+          <h2 data-reveal>AI: planes y precios reales 2026</h2>
+          <div class="wide-head">
+            <p class="lead" data-reveal>
+              La AI se paga por suscripción personal o por consumo (tokens). Con una estrategia de modelos
+              económicos para la mayor parte de las tareas, el presupuesto realista del MVP es de
+              <strong>$10–50/mes</strong> — no cientos de dólares.
+            </p>
+            <div class="price-table-wrap" data-reveal style="margin-top:14px;">
+              <table class="prices">
+                <caption>Suscripciones AI por persona/mes</caption>
+                <thead>
+                  <tr><th>Proveedor</th><th>Free</th><th>Planes de pago</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-reveal><td>Claude (Anthropic)</td><td class="money">$0</td><td>Pro $20 ($17 anual) · Max $100 (5× + $100/mes en créditos API) · Ultra $200 (10× + $200 créditos)</td></tr>
+                  <tr data-reveal><td>ChatGPT (OpenAI)</td><td class="money">$0</td><td>Go ~$8 (con ads) · Plus $20 · Pro (tiers con créditos API) · Business por seat</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="price-table-wrap" data-reveal style="margin-top:14px;">
+              <table class="prices">
+                <caption>API por millón de tokens (input / output)</caption>
+                <thead>
+                  <tr><th>Modelo</th><th style="text-align:right">Input</th><th style="text-align:right">Output</th><th>Notas</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-reveal><td>Claude Haiku 5.5</td><td class="money">$0.10</td><td class="money">$0.20</td><td>Batch −50% · prompts ≤100k</td></tr>
+                  <tr data-reveal><td>Claude Sonnet 5</td><td class="money">$2</td><td class="money">$10</td><td>Batch $1/$5 · equilibrio calidad/costo</td></tr>
+                  <tr data-reveal><td>Claude Opus 5.6</td><td class="money">$4</td><td class="money">$20</td><td>Batch $2/$10 · razonamiento avanzado</td></tr>
+                  <tr data-reveal><td>GPT-6 Luna</td><td class="money">$0.10</td><td class="money">$0.50</td><td>OpenAI low-cost</td></tr>
+                  <tr data-reveal><td>GPT-6.1 Terra / GPT-6.2 Sol</td><td class="money">$1 / $2</td><td class="money">$5 / $10</td><td>Gama media OpenAI</td></tr>
+                  <tr data-reveal><td>GPT-6.3 Astra</td><td class="money">$8</td><td class="money">$40</td><td>Frontier OpenAI</td></tr>
+                  <tr data-reveal><td>DeepSeek V4.1 Flash</td><td class="money">$0.15</td><td class="money">$0.60</td><td>Off-peak (pico $0.30/$1.20) · cache hit $0.003–0.006 · contexto 1M</td></tr>
+                  <tr data-reveal><td>DeepSeek V4 Pro</td><td class="money">$0.66</td><td class="money">$1.98</td><td>Off-peak (pico $1.32/$3.96)</td></tr>
+                  <tr data-reveal><td>Qwen3.8 Flash</td><td class="money">$0.15</td><td class="money">$0.47</td><td>Pesos abiertos (Apache 2.0): self-host $0</td></tr>
+                  <tr data-reveal><td>Gemini 3.8 Flash</td><td class="money">$0.75</td><td class="money">$3.75</td><td>Intro hasta 31-dic-2026; estándar 2027: $1.50/$7.50 · free tier</td></tr>
+                  <tr data-reveal><td>Gemini 3.1 Pro</td><td class="money">$2</td><td class="money">$12</td><td>Multimodal · grounding 5k búsquedas/mes gratis</td></tr>
+                  <tr data-reveal><td>Cloudflare Workers AI</td><td class="money">—</td><td class="money">—</td><td>Por neuronas: 10k/día gratis, luego $0.011/1k</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="note" data-reveal style="margin-top:10px;">Batch −50% y cache de prompts 0.025–0.1× en todos los providers. Estrategia: modelo barato para ~90% de las tareas, frontier solo cuando importa. Presupuesto AI realista MVP: $10–50/mes.</p>
+        </div>
+      </article>
+
+      <!-- ============ SLIDE 12 · Total corregido ============ -->
+      <article class="slide wide" data-index="12" data-module="3" data-tone="blue">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>13 · Inversión · Total</p>
+          <h2 data-reveal>La imagen completa, corregida</h2>
+          <div class="wide-head">
+            <div class="price-table-wrap" data-reveal style="margin-top:14px;">
+              <table class="prices">
+                <caption>Pre-lanzamiento corregido (original: $45.000)</caption>
+                <thead>
+                  <tr><th>Concepto</th><th style="text-align:right">Costo</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-reveal><td>Staging 3 meses (VPS KVM 2)</td><td class="money">~$30</td></tr>
+                  <tr data-reveal><td>Revisión legal externa opcional (4 países; el cumplimiento técnico va en desarrollo)</td><td class="money">~$3.000</td></tr>
+                  <tr data-reveal><td>Pilotaje clientes semilla (onboarding/capacitación)</td><td class="money">~$2.000</td></tr>
+                  <tr data-reveal><td>Marketing de lanzamiento</td><td class="money">~$1.500</td></tr>
+                  <tr data-reveal><td>Contingencia 15%</td><td class="money">~$975</td></tr>
+                  <tr class="total" data-reveal><td>Total pre-lanzamiento</td><td class="money">≈ $7.500</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:18px;">
+              <div class="bar-row" data-reveal>
+                <div class="bar-label"><span>🏗️ Desarrollo</span><strong>$525.000 → $170.000</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="--w:32.4%;background:var(--amber-500)"></div></div>
+              </div>
+              <div class="bar-row" data-reveal>
+                <div class="bar-label"><span>🚀 Pre-lanzamiento</span><strong>$45.000 → $7.500</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="--w:16.7%;background:var(--success-500)"></div></div>
+              </div>
+              <div class="bar-row" data-reveal>
+                <div class="bar-label"><span>🖥️ Producción año 1 (infra + licencias + AI)</span><strong>$104.400 → ~$1.000</strong></div>
+                <div class="bar-track"><div class="bar-fill" style="--w:2%;background:var(--info-500)"></div></div>
+              </div>
+            </div>
+            <div class="big-stats" style="margin-top:20px;">
+              <div class="big-stat" data-reveal>
+                <div class="value">≈ $<span data-count="205">0</span>k</div>
+                <div class="label">Total año 1 corregido (con contingencia 15%)</div>
+              </div>
+              <div class="big-stat" data-reveal>
+                <div class="value">−<span data-count="73">0</span>%</div>
+                <div class="label">Reducción vs original ($756k → $205k)</div>
+              </div>
+              <div class="big-stat" data-reveal>
+                <div class="value">~<span data-count="12">0</span> meses</div>
+                <div class="label">Plazo (equipo de 3–4 personas AI-augmented)</div>
+              </div>
+            </div>
+            <p class="note" data-reveal style="margin-top:16px;">
+              Por qué el estimado original estaba fuera de contexto: tarifa US de $10.000/pers-mes (no LATAM),
+              infraestructura enterprise (EKS con 20 nodos) para un MVP, y $15.000/año en licencias cuando el
+              stack completo es open source y cuesta $0.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ SLIDE 13 · Cierre ============ -->
+      <article class="slide" data-index="13" data-module="4" data-tone="amber">
+        <div class="slide-content">
+          <p class="slide-kicker" data-reveal>14 · Cierre</p>
+          <h2 data-reveal>El latido de tu flota,<br/>en tiempo real</h2>
+          <p class="lead" data-reveal>
+            RUTAPULSO convierte la operación del transporte de carga en algo visible, medible y a tiempo:
+            <strong>menos camiones parados, menos gasto perdido y mejores decisiones</strong> — desde el
+            cuaderno del conductor hasta el tablero del dueño.
+          </p>
+          <div class="mini-grid" data-reveal>
+            <div class="mini-card"><h4>✅ Próximo paso 1</h4><p>Aprobar el alcance del MVP y el presupuesto de la Fase 0.</p></div>
+            <div class="mini-card"><h4>✅ Próximo paso 2</h4><p>Formar el equipo núcleo y arrancar las 8 fases (~12 meses, equipo AI-augmented).</p></div>
+          </div>
+          <p class="note" data-reveal style="margin-top:14px;">Gracias · Preguntas · Fuentes: docs/PAPER.md, README.md, docs/BRAND_DESIGN.md, presentacion/fuentes-precios-2026.md</p>
+        </div>
+        <figure class="slide-figure">
+          <svg viewBox="0 0 520 360" xmlns="http://www.w3.org/2000/svg" font-family="Space Grotesk,sans-serif" fill="none" role="img" aria-label="Latido final de la flota">
+            <g class="float-slow">
+              <polygon points="260,60 366,121 366,243 260,304 154,243 154,121" fill="#1E293B" stroke="#F59E0B" stroke-width="2.5"/>
+              <circle cx="260" cy="182" r="52" fill="none" stroke="#334155" stroke-width="2"/>
+              <text x="260" y="176" text-anchor="middle" font-size="26">🚚</text>
+              <text x="260" y="204" text-anchor="middle" font-size="10" fill="#94A3B8">flota viva</text>
+            </g>
+            <path class="pulse-line" d="M30 182 H140 l12 -28 l20 56 l16 -42 l10 14 H330 l12 -22 l18 44 l14 -34 l8 12 H490"
+                  stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+            <text x="260" y="344" text-anchor="middle" font-size="10.5" letter-spacing="3" fill="#94A3B8">RUTAPULSO · MANTENIMIENTO PREDICTIVO · CERO SORPRESAS</text>
+          </svg>
+        </figure>
+      </article>
+
+      <div class="hint">← → navegar · F modo foco</div>
+    </main>
+  </div>
+
+  <!-- ===== Controles ===== -->
+  <footer class="controls">
+    <button class="ctrl-btn btn-prev" aria-label="Diapositiva anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="counter">01 / 14</div>
+    <button class="ctrl-btn btn-next" aria-label="Siguiente diapositiva">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+    <button class="ctrl-btn btn-focus" aria-label="Modo foco (ocultar panel)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+    </button>
+  </footer>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

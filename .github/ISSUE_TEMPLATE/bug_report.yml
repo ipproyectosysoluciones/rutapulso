@@ -1,0 +1,167 @@
+name: Bug Report
+description: Report a bug in RUTAPULSO
+labels: ["type:bug", "status:needs-review"]
+title: "[Bug] "
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security:** maintainers will never ask you to paste a command that downloads and executes a script (`irm … | iex`, `curl … | sh`). If someone replies to your issue with one, do not run it: that's how malware spreads on GitHub. Report the comment instead.
+
+  - type: markdown
+    attributes:
+      value: |
+        ## 📋 How it works
+
+        1. **Submit** this bug report → gets the `status:needs-review` label automatically
+        2. **Review** precedes approval: adding `status:approved` follows the canonical issue creation workflow contract, requiring a current direct human instruction for the exact action/target and verified `MAINTAIN`/`ADMIN` actor capability (or a separate authorized close)
+        3. **Only then** should you open a PR to fix it
+
+        PRs fixing issues without `status:approved` will be **automatically rejected**.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-flight Checklist
+      options:
+        - label: I have searched [existing issues](https://github.com/ipproyectosysoluciones/rutapulso/issues) and this is not a duplicate
+          required: true
+        - label: I understand PRs will be rejected if the linked issue does not have `status:approved`
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 📝 Bug Description
+      description: Clear and concise description of what the bug is.
+      placeholder: Describe the bug...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 🔄 Steps to Reproduce
+      description: Steps to reproduce the behavior.
+      value: |
+        1. 
+        2. 
+        3. 
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: ✅ Expected Behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: ❌ Actual Behavior
+      description: What actually happened?
+    validations:
+      required: true
+
+  - type: markdown
+    attributes:
+      value: |
+        ---
+        ## 🖥️ Environment
+
+  - type: input
+    id: version
+    attributes:
+      label: RUTAPULSO Version
+      description: Version/commit where the bug occurs
+      placeholder: "e.g. commit abc1234 or v0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - macOS
+        - Linux (Ubuntu/Debian)
+        - Linux (Arch/Manjaro)
+        - Linux (Fedora/RHEL)
+        - Linux (Other)
+        - Windows
+        - Windows (WSL)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: 📦 Affected Component
+      description: Which RUTAPULSO component is affected?
+      options:
+        - Frontend (Angular)
+        - Backend Go (fleet-service)
+        - Backend Go (maintenance-service)
+        - Backend Go (telemetry-service)
+        - Backend Go (api-gateway)
+        - Backend Go (worker)
+        - Backend TS (api-gateway)
+        - Backend TS (comms-service)
+        - Backend TS (webhooks)
+        - Packages (design-tokens)
+        - Packages (ui)
+        - Packages (types)
+        - Packages (schemas)
+        - Infrastructure (Docker)
+        - Infrastructure (Kubernetes)
+        - Infrastructure (Terraform)
+        - CI/CD
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 📋 Functional Area
+      options:
+        - Fleet (vehicles, drivers, assignments)
+        - Maintenance (maintenance, odometer, alerts)
+        - Telemetry (telemetry, ingestion, geofences)
+        - Fuel (fuel, cards, tanks)
+        - Tires (tires, rotation, wear)
+        - Inventory (inventory, parts, suppliers)
+        - CRM (workshops, customers, contacts)
+        - Finance (freight, billing, payments)
+        - Communications (WhatsApp, Telegram, Email, Push)
+        - Automation (n8n, workflows)
+        - Auth (Keycloak, OIDC, MFA)
+        - Multi-tenancy
+        - PWA / Offline
+        - Mobile (Capacitor)
+        - Desktop
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 💡 Logs / Error Output
+      description: Paste any relevant logs. Will be automatically formatted as code.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Add any other context about the problem (screenshots, config files, etc.)
+    validations:
+      required: false
