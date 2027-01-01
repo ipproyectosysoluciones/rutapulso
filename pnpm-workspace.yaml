@@ -50,3 +50,7 @@ allowBuilds:
   lmdb: true
   msgpackr-extract: true
   nice-napi: true
+  # @parcel/watcher ships a native build script; the Angular 20 toolchain
+  # (@angular/build -> esbuild watcher) pulls it in. Without this entry a
+  # fresh CI install fails with ERR_PNPM_IGNORED_BUILDS.
+  '@parcel/watcher': true

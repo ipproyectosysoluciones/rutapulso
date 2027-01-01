@@ -476,7 +476,9 @@ jobs:
         working-directory: ./apps/frontend
 
       - name: Run Go vulnerability check
-        run: go install golang.org/x/vuln/cmd/govulncheck@latest && govulncheck ./...
+        # $GOPATH/bin is not on the runner PATH; invoke the installed binary
+        # by its explicit path (the bare `govulncheck` was command-not-found).
+        run: go install golang.org/x/vuln/cmd/govulncheck@latest && "$(go env GOPATH)/bin/govulncheck" ./...
         working-directory: ./apps/backend-go
 
   # =============================================================================
