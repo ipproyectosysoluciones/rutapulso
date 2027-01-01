@@ -15,6 +15,11 @@ jobs:
     name: Validate PR Rules
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # gh CLI needs an explicit token inside Actions; several steps read
+      # PR labels/milestone/assignees with it (previously failed silently
+      # with an empty label list).
+      GH_TOKEN: ${{ github.token }}
 
     steps:
       - name: Checkout repository
