@@ -302,7 +302,7 @@ jobs:
              [[ "${{ steps.validate-milestone.outcome }}" != "success" ]] || \
              [[ "${{ steps.validate-assignee.outcome }}" != "success" ]] || \
              [[ "${{ steps.validate-size.outcome }}" != "success" ]] || \
-             [[ "${{ steps.validate-chained.outcome }}" != "success" ]] || \
+             { [[ "${{ steps.validate-chained.outcome }}" != "success" ]] && [[ "${{ steps.validate-chained.outcome }}" != "skipped" ]]; } || \
              [[ "${{ steps.validate-commits.outcome }}" != "success" ]]; then
             echo "❌ **VALIDATION FAILED** - Fix errors above before merge"
             exit 1
