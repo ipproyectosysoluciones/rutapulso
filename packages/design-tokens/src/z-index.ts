@@ -87,29 +87,14 @@ export const semanticZIndex = {
   tour: zIndex.tour,
 } as const;
 
-// CSS Variable mappings
+// CSS Variable mappings - values must be strings for CSS
 export const zIndexCssVariables = Object.fromEntries(
-  Object.entries(zIndex).map(([key, value]) => [`--z-${key}`, value])
+  Object.entries(zIndex).map(([key, value]) => [`--z-${key}`, String(value)])
 ) as Record<string, string>;
 
-export const semanticZIndexCssVariables = {
-  '--z-content': semanticZIndex.content,
-  '--z-nav': semanticZIndex.nav,
-  '--z-sidebar': semanticZIndex.sidebar,
-  '--z-sidebar-overlay': semanticZIndex.sidebarOverlay,
-  '--z-dropdown': semanticZIndex.dropdown,
-  '--z-select': semanticZIndex.select,
-  '--z-picker': semanticZIndex.picker,
-  '--z-modal': semanticZIndex.modal,
-  '--z-modal-backdrop': semanticZIndex.modalBackdrop,
-  '--z-drawer': semanticZIndex.drawer,
-  '--z-drawer-backdrop': semanticZIndex.drawerBackdrop,
-  '--z-popover': semanticZIndex.popover,
-  '--z-tooltip': semanticZIndex.tooltip,
-  '--z-toast': semanticZIndex.toast,
-  '--z-loading': semanticZIndex.loading,
-  '--z-tour': semanticZIndex.tour,
-} as const;
+export const semanticZIndexCssVariables = Object.fromEntries(
+  Object.entries(semanticZIndex).map(([key, value]) => [`--z-${key}`, String(value)])
+) as Record<string, string>;
 
 export type ZIndexKey = keyof typeof zIndex;
 

@@ -4,7 +4,7 @@
  * Source: docs/BRAND_DESIGN.md
  *
  * Usage:
- * import { colors, spacing, typography, shadows, motion, breakpoints, zIndex } from '@rutapulso/design-tokens';
+ * import { colors, spacing, fontSizes, shadows, durations, breakpoints, zIndex } from '@rutapulso/design-tokens';
  * import '@rutapulso/design-tokens/css-variables.css'; // For global CSS variables
  */
 
@@ -27,10 +27,10 @@ export * from './z-index';
 
 import { colors } from './colors';
 import { spacing, semanticSpacing } from './spacing';
-import { typography, semanticTypography, fontFamilies, fontWeights, lineHeights, letterSpacings } from './typography';
+import { fontSizes, fontFamilies, fontWeights, lineHeights, letterSpacings, semanticTypography } from './typography';
 import { borderRadius, semanticBorderRadius } from './border-radius';
 import { shadows, semanticShadows } from './shadows';
-import { motion, durations, easings, motionPatterns, componentMotion } from './motion';
+import { durations, easings, motionPatterns, componentMotion } from './motion';
 import { breakpoints, semanticBreakpoints, containerMaxWidths } from './breakpoints';
 import { zIndex, semanticZIndex } from './z-index';
 
@@ -44,7 +44,7 @@ export const designTokens = {
   colors,
   spacing,
   semanticSpacing,
-  typography,
+  fontSizes,
   semanticTypography,
   fontFamilies,
   fontWeights,
@@ -54,7 +54,6 @@ export const designTokens = {
   semanticBorderRadius,
   shadows,
   semanticShadows,
-  motion,
   durations,
   easings,
   motionPatterns,
@@ -355,7 +354,7 @@ export const figmaTokens = {
       Object.entries(letterSpacings).map(([key, value]) => [key, { $value: value, $type: 'letterSpacing' }])
     ),
     fontSizes: Object.fromEntries(
-      Object.entries(typography).filter(([key]) => typeof typography[key as keyof typeof typography] === 'object' && 'value' in typography[key as keyof typeof typography])
+      Object.entries(fontSizes).filter(([key]) => typeof fontSizes[key as keyof typeof fontSizes] === 'object' && 'value' in fontSizes[key as keyof typeof fontSizes])
         .map(([key, value]) => [key, { $value: (value as any).value, $type: 'fontSize' }])
     ),
   },
