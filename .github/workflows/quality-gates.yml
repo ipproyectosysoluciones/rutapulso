@@ -41,11 +41,15 @@ jobs:
           echo "Checking file size limits (max 400 lines per file)..."
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             DIFF_RANGE="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+            HEAD_SHA="${{ github.event.pull_request.head.sha }}"
           else
             DIFF_RANGE="${{ github.event.before }}..${{ github.event.after }}"
+            HEAD_SHA="${{ github.event.after }}"
           fi
-          OVERSIZED=$(git diff --stat $DIFF_RANGE | awk -F'|' '{print $1}' | sed 's/^[[:space:]]*//' | while read -r file; do
-            lines=$(git show $DIFF_RANGE:"$file" 2>/dev/null | wc -l)
+          # Lockfiles and generated artifacts are excluded from the budget.
+          GENERATED='^(pnpm-lock[.]yaml|package-lock[.]json|yarn[.]lock)$|^(dist|coverage|node_modules|[.]angular)/'
+          OVERSIZED=$(git diff --name-only $DIFF_RANGE | grep -vE "$GENERATED" | while read -r file; do
+            lines=$(git show "$HEAD_SHA:$file" 2>/dev/null | wc -l)
             if [ "$lines" -gt 400 ]; then
               echo "$file: $lines lines"
             fi
@@ -77,7 +81,8 @@ jobs:
         run: |
           echo "Verifying PR size limit (~400 lines per PR)..."
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            TOTAL=$(git diff --stat ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }} | tail -1 | awk '{print $4}' | tr -d '+')
+            GENERATED='^(pnpm-lock[.]yaml|package-lock[.]json|yarn[.]lock)$|^(dist|coverage|node_modules|[.]angular)/'
+            TOTAL=$(git diff --numstat ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }} | awk -v gen="$GENERATED" '$3 !~ gen {s += $1; d += $2} END {print s + d + 0}')
             echo "Total changed lines: $TOTAL"
             if [ "$TOTAL" -gt 400 ]; then
               echo "::warning::PR exceeds ~400 lines limit. Consider splitting into chained PRs."

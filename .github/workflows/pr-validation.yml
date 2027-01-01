@@ -144,24 +144,33 @@ jobs:
         run: |
           BASE_SHA="${{ steps.pr-info.outputs.pr_base_sha }}"
           HEAD_SHA="${{ steps.pr-info.outputs.pr_head_sha }}"
+          PR_NUMBER="${{ steps.pr-info.outputs.pr_number }}"
 
-          # Get total changed lines
-          TOTAL_LINES=$(git diff --stat "$BASE_SHA..$HEAD_SHA" | tail -1 | awk '{print $4}' | tr -d '+')
+          # The review budget applies to authored code: lockfiles and
+          # generated artifacts are excluded from both size checks.
+          GENERATED='^(pnpm-lock[.]yaml|package-lock[.]json|yarn[.]lock)$|^(dist|coverage|node_modules|[.]angular)/'
+
+          # Total changed lines (additions + deletions), excluding generated files
+          # (numstat carries the path in field 3, so filter the field, not the line)
+          TOTAL_LINES=$(git diff --numstat "$BASE_SHA..$HEAD_SHA" | awk -v gen="$GENERATED" '$3 !~ gen {s += $1; d += $2} END {print s + d + 0}')
           echo "Total changed lines: $TOTAL_LINES"
 
-          if [ -z "$TOTAL_LINES" ] || [ "$TOTAL_LINES" -eq 0 ]; then
-            echo "::warning::No changed lines detected"
-            TOTAL_LINES=0
-          fi
+          # size:exception: documented human-approved exception route
+          # (.github/PULL_REQUEST_TEMPLATE.md, docs/CONTRIBUTING.md).
+          HAS_SIZE_EXCEPTION=$(gh pr view "$PR_NUMBER" --json labels --jq '.labels[].name' | grep -cx 'size:exception' || true)
 
-          if [ "$TOTAL_LINES" -gt 400 ]; then
-            echo "::error::PR exceeds 400 lines limit ($TOTAL_LINES lines). Split into chained PRs."
+          if [ "$TOTAL_LINES" -gt 400 ] && [ "$HAS_SIZE_EXCEPTION" -ne 1 ]; then
+            echo "::error::PR exceeds 400 lines limit ($TOTAL_LINES lines). Split into chained PRs, or apply size:exception with documented rationale."
             echo "Consider splitting into multiple PRs of ≤400 lines each."
             exit 1
           fi
 
-          # Check individual file sizes
-          OVERSIZED_FILES=$(git diff --stat "$BASE_SHA..$HEAD_SHA" | awk -F'|' '{print $1}' | sed 's/^[[:space:]]*//' | while read -r file; do
+          if [ "$TOTAL_LINES" -gt 400 ]; then
+            echo "::warning::PR exceeds 400 lines ($TOTAL_LINES) under size:exception — rationale must be documented in the PR body."
+          fi
+
+          # Check individual file sizes (authored files only)
+          OVERSIZED_FILES=$(git diff --name-only "$BASE_SHA..$HEAD_SHA" | grep -vE "$GENERATED" | while read -r file; do
             lines=$(git show "$HEAD_SHA:$file" 2>/dev/null | wc -l)
             if [ "$lines" -gt 400 ]; then
               echo "$file: $lines lines"
