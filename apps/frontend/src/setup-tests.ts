@@ -4,5 +4,5 @@
 // The shared ProxyZone, the Vitest global wrappers and the Angular TestBed
 // initialization live in src/test-init.ts, which every spec file imports
 // first (docs/VITEST_MIGRATION_EPIC.md "Working Pattern").
-import 'zone.js';
-import 'zone.js/testing';
+import "zone.js";
+import "zone.js/testing";
