@@ -138,4 +138,4 @@ logs/
 
 # Misc
 *.local
-.local/apps/frontend/.angular/cache/
+.angular/
