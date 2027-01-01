@@ -47,9 +47,19 @@ jobs:
             HEAD_SHA="${{ github.event.after }}"
           fi
           # Lockfiles and generated artifacts are excluded from the budget.
+          # A NEW file may not exceed 400 lines total; a MODIFIED file may
+          # not change more than 400 lines (total-size-only flagged
+          # pre-existing large files like ci.yml on any touch).
           GENERATED='^(pnpm-lock[.]yaml|package-lock[.]json|yarn[.]lock)$|^(dist|coverage|node_modules|[.]angular)/'
-          OVERSIZED=$(git diff --name-only $DIFF_RANGE | grep -vE "$GENERATED" | while read -r file; do
-            lines=$(git show "$HEAD_SHA:$file" 2>/dev/null | wc -l)
+          OVERSIZED=$(git diff --name-status $DIFF_RANGE | awk -F'\t' -v gen="$GENERATED" '$2 !~ gen' | while IFS=$'\t' read -r status path_old path_new; do
+            case "$status" in
+              R*) file="$path_new" ;;
+              *) file="$path_old" ;;
+            esac
+            case "$status" in
+              A*) lines=$(git show "$HEAD_SHA:$file" 2>/dev/null | wc -l) ;;
+              *) lines=$(git diff --numstat $DIFF_RANGE -- "$file" | awk '{s += $1; d += $2} END {print s + d + 0}') ;;
+            esac
             if [ "$lines" -gt 400 ]; then
               echo "$file: $lines lines"
             fi
