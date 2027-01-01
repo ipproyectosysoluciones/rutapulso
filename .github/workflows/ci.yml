@@ -191,19 +191,24 @@ jobs:
           name: frontend-dist
           path: dist/
 
-      - name: Start preview server
-        run: npx http-server dist -p 4200 -s &
-        env:
-          PORT: 4200
-
-      - name: Wait for server
-        run: sleep 5 && curl -f http://localhost:4200
-
-      - name: Run E2E tests
+      - name: Run E2E suite
         run: |
+          # Single shell step (no new if expressions: hashFiles-based job
+          # guards broke workflow compilation on this repo). Skips while the
+          # suite is absent; otherwise starts the preview server with a retry
+          # loop (npx http-server may need time to fetch) and runs the tests.
           if [ "${E2E_SUITE_MISSING}" = "true" ]; then
             echo "E2E suite absent - nothing to run (activates automatically when a Playwright config is added)."
             exit 0
+          fi
+          npx http-server dist -p 4200 -s >/dev/null 2>&1 &
+          for _ in $(seq 1 30); do
+            curl -sf http://localhost:4200 >/dev/null && break
+            sleep 2
+          done
+          if ! curl -sf http://localhost:4200 >/dev/null; then
+            echo "::error::Preview server did not start on port 4200"
+            exit 1
           fi
           pnpm test:e2e
 
