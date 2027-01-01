@@ -165,7 +165,7 @@ Workflow semantics verified by live probe: `pull_request` workflows resolve from
 3. ~~Fix test-init.ts~~ — done (see corrections above)
 4. ~~Add more test files~~ — done: app, button, badge, card, toaster service + component (32 tests)
 5. ~~Update CI~~ — already wired to `pnpm test:ci`; coverage path fixed
-6. **Remaining**: chained delivery in progress — PR #212 (migration + CI repair) awaiting merge, then PR 2 (coverage, `size:exception`) and PR 3 (docs) land in order on `dev`; further coverage (e.g. `InputComponent` CVA, auth guards, `AuthService`); Security Scan dependency debt (separate epic); optionally evaluating AOT test compilation to retire the JIT `@Input` registration workaround.
+6. **Chain delivery**: PR #212 (migration + CI repair) MERGED (`bca3d71`); PR #214 (coverage, `size:exception`) MERGED (`6c244a4`); PR #215 (docs) — final slice, awaiting merge. Remaining after the chain: further coverage (e.g. `InputComponent` CVA, auth guards, `AuthService`); Security Scan dependency debt (separate security epic); optionally evaluating AOT test compilation to retire the JIT `@Input` registration workaround.
 
 ---
 
