@@ -150,6 +150,10 @@ jobs:
     name: Frontend E2E Tests
     runs-on: ubuntu-latest
     needs: frontend-build
+    # The E2E suite does not exist yet (no Playwright config or specs in the
+    # repo), so running it fails with "no tests found". The guard activates
+    # the job automatically once a config or spec files are added.
+    if: hashFiles('apps/frontend/playwright.config.*', 'apps/frontend/e2e/**/*.spec.ts', 'apps/frontend/tests/**/*.spec.ts') != ''
     defaults:
       run:
         working-directory: ./apps/frontend
